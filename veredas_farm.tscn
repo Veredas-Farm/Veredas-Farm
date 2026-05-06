@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bfka7tuesaosc" path="res://jogador.gd" id="3_kcbiw"]
 [ext_resource type="Texture2D" uid="uid://cci4g6h2c122s" path="res://assets/Player/Player.png" id="3_vtumg"]
 [ext_resource type="Texture2D" uid="uid://ssoxhfe01ovi" path="res://assets/Player/Player_Actions.png" id="4_kcbiw"]
+[ext_resource type="Script" uid="uid://cehskwhpmqjq6" path="res://inventory_ui.gd" id="7_752k8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aibjm"]
 texture = ExtResource("1_8bfbm")
@@ -1167,3 +1168,38 @@ animation = &"idle_down"
 y_sort_enabled = true
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_vtumg")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1412528608]
+
+[node name="InventoryUI" type="Control" parent="HUD" unique_id=1562259415]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_752k8")
+
+[node name="Background" type="PanelContainer" parent="HUD/InventoryUI" unique_id=1612304910]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/InventoryUI/Background" unique_id=109072457]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Slots" type="HBoxContainer" parent="HUD/InventoryUI/Background/Margin" unique_id=1361441812]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[connection signal="visibility_changed" from="HUD" to="Camera2D" method="_on_hud_visibility_changed"]
