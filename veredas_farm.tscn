@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://cap4f2johs71i"]
 
-[ext_resource type="Texture2D" uid="uid://bqrbbpjyn6qfc" path="res://assets/Tilemap/spritesheet.png" id="1_8bfbm"]
+[ext_resource type="Texture2D" uid="uid://cs70jqqj6vkqf" path="res://assets/Tilemap/spritesheet.png" id="1_8bfbm"]
+[ext_resource type="Script" uid="uid://c1s2c7ws5rtxt" path="res://camera_zoom.gd" id="1_ppa62"]
 [ext_resource type="Script" uid="uid://pck7ykq64r0t" path="res://gerador_mundo.gd" id="2_aibjm"]
 [ext_resource type="Script" uid="uid://bfka7tuesaosc" path="res://jogador.gd" id="3_kcbiw"]
-[ext_resource type="Texture2D" uid="uid://8tpqw6blt4g0" path="res://assets/Player/Player.png" id="3_vtumg"]
-[ext_resource type="Texture2D" uid="uid://d0yn4ktcpb4qy" path="res://assets/Player/Player_Actions.png" id="4_kcbiw"]
+[ext_resource type="Texture2D" uid="uid://cci4g6h2c122s" path="res://assets/Player/Player.png" id="3_vtumg"]
+[ext_resource type="Texture2D" uid="uid://ssoxhfe01ovi" path="res://assets/Player/Player_Actions.png" id="4_kcbiw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aibjm"]
 texture = ExtResource("1_8bfbm")
@@ -1137,6 +1138,7 @@ y_sort_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166177273]
 zoom = Vector2(3, 3)
+script = ExtResource("1_ppa62")
 
 [node name="BaseInicial" type="TileMapLayer" parent="." unique_id=944212243]
 unique_name_in_owner = true
