@@ -12,7 +12,6 @@ var normal_style = StyleBoxFlat.new()
 var active_style = StyleBoxFlat.new()
 
 func _ready() -> void:
-	print ("Começo do inventário ready")
 	_setup_styles()
 	_create_slots()
 	
@@ -24,7 +23,6 @@ func _ready() -> void:
 	background_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 16)
 	
 	select_slot(0)
-	print ("Fim do invetário ready")
 
 func _setup_styles() -> void:
 	# Fundo da barra inteira (translúcido escuro)
@@ -84,8 +82,7 @@ func _create_slots() -> void:
 			"panel": panel,
 			"icon": icon,
 			"label": label_amount,
-			"item_name": "", 
-			"item_type": ""
+			"item_name": ""
 		})
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -133,7 +130,6 @@ func set_slot_item(index: int, item_name: String, item_type: String, amount: int
 		
 	var slot_data = slots[index]
 	slot_data["item_name"] = item_name
-	slot_data["item_type"] = item_type
 	
 	if item_name == "":
 		slot_data["label"].text = ""
@@ -144,10 +140,7 @@ func set_slot_item(index: int, item_name: String, item_type: String, amount: int
 		else:
 			slot_data["label"].text = ""
 			
-		# Monta o caminho dinâmico para buscar o ícone na pasta do tipo
 		var path = "res://assets/" + item_type + "/" + item_name + ".png"
-		
-		# Verifica se o arquivo de imagem realmente existe antes de carregar para não quebrar o jogo
 		if ResourceLoader.exists(path):
 			slot_data["icon"].texture = load(path)
 		else:

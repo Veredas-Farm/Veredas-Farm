@@ -18,9 +18,9 @@ func _ready() -> void:
 
 func setup_new_world() -> void:
 	if _inventario:
-		_inventario.set_slot_item(0, "hoe", "ferramentas", 1)
-		_inventario.set_slot_item(1, "watering_can", "ferramentas", 1)
-		print("Ferramentas iniciais entregues para o Novo Mundo.")
+		_inventario.set_slot_item(0, "hoe", "tools", 1)
+		_inventario.set_slot_item(1, "watering_can", "tools", 1)
+		_inventario.set_slot_item(2, "knife", "tools", 1)
 
 func load_game() -> void:
 	pass
