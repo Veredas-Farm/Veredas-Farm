@@ -82,7 +82,8 @@ func _create_slots() -> void:
 			"panel": panel,
 			"icon": icon,
 			"label": label_amount,
-			"item_name": ""
+			"item_name": "",
+			"item_type": ""
 		})
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -130,6 +131,7 @@ func set_slot_item(index: int, item_name: String, item_type: String, amount: int
 		
 	var slot_data = slots[index]
 	slot_data["item_name"] = item_name
+	slot_data["item_type"] = item_type
 	
 	if item_name == "":
 		slot_data["label"].text = ""
@@ -146,3 +148,26 @@ func set_slot_item(index: int, item_name: String, item_type: String, amount: int
 		else:
 			slot_data["icon"].texture = null
 			print("Aviso: Textura não encontrada em: ", path)
+
+func get_inventory_data() -> Array:
+	var data = []
+	for slot in slots:
+		var amount_value = 1
+		if slot["label"].text != "":
+			amount_value = int(slot["label"].text)
+		elif slot["item_name"] == "":
+			amount_value = 0
+			
+		data.append({
+			"item_name": slot["item_name"],
+			"amount": amount_value,
+			"type": slot["item_type"]
+		})
+	return data
+
+func load_inventory_data(inventory_data: Array) -> void:
+	for i in range(inventory_data.size()):
+		if i >= slots.size(): break
+		
+		var slot_info = inventory_data[i]
+		set_slot_item(i, slot_info["item_name"], slot_info["type"], slot_info["amount"])
