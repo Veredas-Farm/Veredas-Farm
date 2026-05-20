@@ -2,7 +2,7 @@ extends Node
 
 func execute_action(item_name: String, map: TileMapLayer, grid_position: Vector2i, player, dir: String) -> bool:
 	if not ItemDatabase.DATA.has(item_name):
-		print ("Não foi encontrado na database o item: ", item_name)
+		print ("Item not found in database: ", item_name)
 		return false
 		
 	var info = ItemDatabase.DATA[item_name]
@@ -11,7 +11,6 @@ func execute_action(item_name: String, map: TileMapLayer, grid_position: Vector2
 		ItemDatabase.ActionType.TILE_ALTER:
 			return await _on_alter_soil(info, map, grid_position, player, dir)
 	
-	print ("Sem implementação para este tipo de item")
 	return false
 
 func _on_alter_soil(info: Dictionary, map: TileMapLayer, grid_position: Vector2i, player, dir: String) -> bool:
