@@ -19,7 +19,9 @@ var cur_tree_seeds = 0
 func _ready():
 	randomize()
 	if _tilemap:
+		print("Gerando chão base")
 		gerar_chao_base()
+		print("Gerando vegetação orgânica")
 		gerar_vegetacao_organica()
 	#posicionar_player()
 

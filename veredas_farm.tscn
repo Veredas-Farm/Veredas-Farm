@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cap4f2johs71i"]
 
 [ext_resource type="Texture2D" uid="uid://cs70jqqj6vkqf" path="res://assets/Tilemap/spritesheet.png" id="1_8bfbm"]
+[ext_resource type="Script" uid="uid://dfto1go22pds5" path="res://game_manager.gd" id="1_fac8f"]
 [ext_resource type="Script" uid="uid://c1s2c7ws5rtxt" path="res://camera_zoom.gd" id="1_ppa62"]
 [ext_resource type="Script" uid="uid://pck7ykq64r0t" path="res://gerador_mundo.gd" id="2_aibjm"]
 [ext_resource type="Script" uid="uid://bfka7tuesaosc" path="res://jogador.gd" id="3_kcbiw"]
@@ -1136,6 +1137,7 @@ size = Vector2(13, 6)
 
 [node name="veredasFarm" type="Node2D" unique_id=152788408]
 y_sort_enabled = true
+script = ExtResource("1_fac8f")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166177273]
 zoom = Vector2(3, 3)

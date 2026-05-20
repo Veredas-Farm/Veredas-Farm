@@ -12,6 +12,7 @@ var normal_style = StyleBoxFlat.new()
 var active_style = StyleBoxFlat.new()
 
 func _ready() -> void:
+	print ("Começo do inventário ready")
 	_setup_styles()
 	_create_slots()
 	
@@ -23,6 +24,7 @@ func _ready() -> void:
 	background_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 16)
 	
 	select_slot(0)
+	print ("Fim do invetário ready")
 
 func _setup_styles() -> void:
 	# Fundo da barra inteira (translúcido escuro)
@@ -81,7 +83,9 @@ func _create_slots() -> void:
 		slots.append({
 			"panel": panel,
 			"icon": icon,
-			"label": label_amount
+			"label": label_amount,
+			"item_name": "", 
+			"item_type": ""
 		})
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -117,3 +121,35 @@ func update_slot(index: int, texture: Texture2D, amount: int) -> void:
 		slot_data["label"].text = str(amount)
 	else:
 		slot_data["label"].text = ""
+		
+func get_active_item_name() -> String:
+	if active_slot_index >= 0 and active_slot_index < slots.size():
+		return slots[active_slot_index]["item_name"]
+	return ""
+
+func set_slot_item(index: int, item_name: String, item_type: String, amount: int = 1) -> void:
+	if index < 0 or index >= slots.size():
+		return
+		
+	var slot_data = slots[index]
+	slot_data["item_name"] = item_name
+	slot_data["item_type"] = item_type
+	
+	if item_name == "":
+		slot_data["label"].text = ""
+		slot_data["icon"].texture = null
+	else:
+		if amount > 1:
+			slot_data["label"].text = str(amount)
+		else:
+			slot_data["label"].text = ""
+			
+		# Monta o caminho dinâmico para buscar o ícone na pasta do tipo
+		var path = "res://assets/" + item_type + "/" + item_name + ".png"
+		
+		# Verifica se o arquivo de imagem realmente existe antes de carregar para não quebrar o jogo
+		if ResourceLoader.exists(path):
+			slot_data["icon"].texture = load(path)
+		else:
+			slot_data["icon"].texture = null
+			print("Aviso: Textura não encontrada em: ", path)
