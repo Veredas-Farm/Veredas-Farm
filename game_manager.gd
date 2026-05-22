@@ -8,11 +8,11 @@ const SAVE_PATH = "user://veredasFarm.json"
 
 func _ready() -> void:	
 	if not _inventory:
-		print("CRITICAL ERROR: Inventory node path is incorret!")
+		print("CRITICAL ERROR: Inventory node path is incorrect!")
 		return
 		
 	if not _generator:
-		print ("CRITICAL ERROR: Genertor node path is incorret!")
+		print ("CRITICAL ERROR: Generator node path is incorrect!")
 		return
 	
 	if FileAccess.file_exists(SAVE_PATH):
