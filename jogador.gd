@@ -8,7 +8,7 @@ const vel = 40.0
 var ultima_direcao = Vector2.DOWN
 
 func _physics_process(_delta: float) -> void:
-	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direcao = Input.get_vector("ui_A", "ui_D", "ui_W", "ui_S")
 	
 	if direcao:
 		velocity = direcao * vel
