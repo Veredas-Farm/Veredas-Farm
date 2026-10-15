@@ -2,21 +2,30 @@ class_name RelogioUI
 extends Control
 
 ## Widget de HUD elegante e temático de fazenda que exibe o dia, a hora e o período do dia.
-## Integra-se automaticamente ao CicloDiaNoite.
+## Utiliza fonte com tema de pixel art e sem emojis.
+
+@export var fonte_pixel: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
 
 var painel_fundo: PanelContainer
 var label_dia: Label
 var label_hora: Label
 var label_periodo: Label
 var label_debug: Label
-var barra_progresso: ProgressBar
 
 var ciclo: CicloDiaNoite
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_configurar_fonte_pixel()
 	_criar_interface()
 	call_deferred("_conectar_ciclo")
+
+func _configurar_fonte_pixel() -> void:
+	if fonte_pixel is FontFile:
+		var ff: FontFile = fonte_pixel as FontFile
+		ff.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+		ff.generate_mipmaps = false
+		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 
 func _criar_interface() -> void:
 	# Ajusta o Control para cobrir a viewport inteira como container transparente
@@ -37,10 +46,10 @@ func _criar_interface() -> void:
 	painel_fundo = PanelContainer.new()
 	painel_fundo.name = "PainelRelogio"
 	painel_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	painel_fundo.custom_minimum_size = Vector2(104, 60)
+	painel_fundo.custom_minimum_size = Vector2(108, 56)
 	
 	var style_box = StyleBoxFlat.new()
-	style_box.bg_color = Color(0.18, 0.12, 0.08, 0.85) # Fundo translúcido escuro de madeira
+	style_box.bg_color = Color(0.18, 0.12, 0.08, 0.88) # Fundo translúcido escuro de madeira
 	style_box.border_width_left = 2
 	style_box.border_width_top = 2
 	style_box.border_width_right = 2
@@ -76,41 +85,37 @@ func _criar_interface() -> void:
 	
 	label_dia = Label.new()
 	label_dia.text = "Dia 1"
-	label_dia.add_theme_font_size_override("font_size", 10)
-	label_dia.add_theme_color_override("font_color", Color(0.96, 0.84, 0.46)) # Dourado
-	label_dia.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	label_dia.add_theme_constant_override("outline_size", 2)
+	_aplicar_estilo_label(label_dia, 9, Color(0.96, 0.84, 0.46)) # Dourado
 	hbox_topo.add_child(label_dia)
 	
 	label_debug = Label.new()
 	label_debug.text = ""
 	label_debug.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label_debug.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	label_debug.add_theme_font_size_override("font_size", 9)
-	label_debug.add_theme_color_override("font_color", Color(1.0, 0.6, 0.4))
-	label_debug.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	label_debug.add_theme_constant_override("outline_size", 2)
+	_aplicar_estilo_label(label_debug, 8, Color(1.0, 0.55, 0.35))
 	hbox_topo.add_child(label_debug)
 	
 	# Linha central: Horário principal grande
 	label_hora = Label.new()
 	label_hora.text = "06:00"
 	label_hora.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label_hora.add_theme_font_size_override("font_size", 15)
-	label_hora.add_theme_color_override("font_color", Color(1.0, 0.98, 0.94)) # Marfim
-	label_hora.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
-	label_hora.add_theme_constant_override("outline_size", 3)
+	_aplicar_estilo_label(label_hora, 14, Color(1.0, 0.98, 0.94), 2) # Marfim
 	vbox.add_child(label_hora)
 	
-	# Linha inferior: Período do dia (ex: ☀️ Manhã)
+	# Linha inferior: Período do dia (sem emojis)
 	label_periodo = Label.new()
-	label_periodo.text = "☀️ Manhã"
+	label_periodo.text = "Manhã"
 	label_periodo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label_periodo.add_theme_font_size_override("font_size", 9)
-	label_periodo.add_theme_color_override("font_color", Color(0.85, 0.88, 0.92))
-	label_periodo.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	label_periodo.add_theme_constant_override("outline_size", 2)
+	_aplicar_estilo_label(label_periodo, 8, Color(0.85, 0.88, 0.92))
 	vbox.add_child(label_periodo)
+
+func _aplicar_estilo_label(label: Label, tamanho: int, cor: Color, outline: int = 1) -> void:
+	if fonte_pixel != null:
+		label.add_theme_font_override("font", fonte_pixel)
+	label.add_theme_font_size_override("font_size", tamanho)
+	label.add_theme_color_override("font_color", cor)
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	label.add_theme_constant_override("outline_size", outline)
 
 func _conectar_ciclo() -> void:
 	if CicloDiaNoite.instancia != null:
@@ -155,8 +160,8 @@ func _atualizar_indicador_debug() -> void:
 		return
 	
 	if ciclo.pausado:
-		label_debug.text = "⏸️"
+		label_debug.text = "[PAUSA]"
 	elif ciclo.escala_velocidade > 1.0:
-		label_debug.text = "%dx" % int(ciclo.escala_velocidade)
+		label_debug.text = "[%dx]" % int(ciclo.escala_velocidade)
 	else:
 		label_debug.text = ""

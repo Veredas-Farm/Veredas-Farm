@@ -276,23 +276,7 @@ func obter_dia_formatado() -> String:
 	return "Dia %d" % dia_atual
 
 func obter_periodo_formatado() -> String:
-	var icone: String = ""
-	match periodo_atual:
-		"Madrugada":
-			icone = "🌙 "
-		"Amanhecer":
-			icone = "🌅 "
-		"Manhã":
-			icone = "☀️ "
-		"Meio-dia":
-			icone = "☀️ "
-		"Tarde":
-			icone = "🌤️ "
-		"Pôr do Sol":
-			icone = "🌇 "
-		"Noite":
-			icone = "🌙 "
-	return icone + periodo_atual
+	return periodo_atual
 
 func obter_progresso_dia() -> float:
 	return minutos_do_dia / MINUTOS_TOTAIS_DIA
