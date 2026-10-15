@@ -139,44 +139,56 @@ func _aplicar_cor_iluminacao() -> void:
 	
 	var progresso_dia: float = minutos_do_dia / MINUTOS_TOTAIS_DIA
 	# O CanvasModulate modula todo o CanvasItem da cena 2D
-	self.color = gradiente_dia.sample(progresso_dia)
+	var cor_atual: Color = gradiente_dia.sample(progresso_dia)
+	self.color = cor_atual
+	_aplicar_tom_sutil_jogador(cor_atual)
+
+func _aplicar_tom_sutil_jogador(cor_ambiente: Color) -> void:
+	if jogador == null:
+		return
+	
+	# Aplica uma tonalidade sutil do ambiente ao jogador para que pareça mais coeso
+	# Garante que o jogador acompanhe a luz do amanhecer, entardecer e noite suavemente
+	var tom_ambiente_base = cor_ambiente.clamp(Color(0.35, 0.35, 0.45), Color(1.0, 1.0, 1.0))
+	var tom_sutil: Color = Color.WHITE.lerp(tom_ambiente_base, 0.25)
+	jogador.modulate = tom_sutil
 
 func _configurar_gradiente_padrao() -> void:
 	if gradiente_dia != null:
 		return
 	
-	# Cria uma transição rica e suave de 24 horas
+	# Cria uma transição rica de 24 horas com noite bem escura e desafiadora
 	gradiente_dia = Gradient.new()
 	gradiente_dia.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CUBIC
 	
 	gradiente_dia.offsets = PackedFloat32Array([
-		0.000, # 00:00 - Noite profunda / Azul Índigo
-		0.187, # 04:30 - Fim da madrugada
+		0.000, # 00:00 - Noite profunda bem escura
+		0.187, # 04:30 - Madrugada escura
 		0.229, # 05:30 - Primeiras luzes / Aurora suave
 		0.281, # 06:45 - Nascer do sol dourado / pêssego
 		0.354, # 08:30 - Manhã ensolarada aconchegante
 		0.500, # 12:00 - Pleno dia / Meio-dia limpo
 		0.645, # 15:30 - Tarde aquecida
 		0.729, # 17:30 - Golden hour / Pôr do sol dourado-alaranjado
-		0.781, # 18:45 - Crepúsculo magenta e roxo
-		0.833, # 20:00 - Início da noite azul marinho
-		0.916, # 22:00 - Noite escura
+		0.781, # 18:45 - Crepúsculo escurecendo
+		0.833, # 20:00 - Início da noite escura
+		0.916, # 22:00 - Noite profunda fechada
 		1.000  # 24:00 - Fechamento contínuo perfeito com 00:00
 	])
 	
 	gradiente_dia.colors = PackedColorArray([
-		Color(0.20, 0.22, 0.42, 1.0),
-		Color(0.25, 0.25, 0.46, 1.0),
-		Color(0.60, 0.44, 0.58, 1.0),
-		Color(1.00, 0.78, 0.58, 1.0),
+		Color(0.04, 0.05, 0.10, 1.0),
+		Color(0.05, 0.06, 0.12, 1.0),
+		Color(0.35, 0.22, 0.38, 1.0),
+		Color(0.98, 0.72, 0.52, 1.0),
 		Color(1.00, 0.96, 0.90, 1.0),
 		Color(1.00, 1.00, 1.00, 1.0),
 		Color(1.00, 0.96, 0.88, 1.0),
-		Color(1.00, 0.70, 0.45, 1.0),
-		Color(0.62, 0.38, 0.55, 1.0),
-		Color(0.28, 0.27, 0.48, 1.0),
-		Color(0.20, 0.22, 0.42, 1.0),
-		Color(0.20, 0.22, 0.42, 1.0)
+		Color(1.00, 0.65, 0.38, 1.0),
+		Color(0.38, 0.18, 0.35, 1.0),
+		Color(0.07, 0.08, 0.15, 1.0),
+		Color(0.04, 0.05, 0.10, 1.0),
+		Color(0.04, 0.05, 0.10, 1.0)
 	])
 
 func _configurar_lanterna_jogador() -> void:
@@ -191,38 +203,42 @@ func _configurar_lanterna_jogador() -> void:
 	var luz_existente: PointLight2D = jogador.find_child("LanternaJogador", false, false) as PointLight2D
 	if luz_existente != null:
 		lanterna_jogador = luz_existente
-		return
+	else:
+		lanterna_jogador = PointLight2D.new()
+		lanterna_jogador.name = "LanternaJogador"
+		jogador.add_child(lanterna_jogador)
 	
-	# Cria uma PointLight2D suave programaticamente com textura radial
-	lanterna_jogador = PointLight2D.new()
-	lanterna_jogador.name = "LanternaJogador"
 	lanterna_jogador.energy = 0.0
-	lanterna_jogador.color = Color(1.0, 0.88, 0.65, 1.0) # Luz quente de lampião
-	lanterna_jogador.texture_scale = 1.6
-	lanterna_jogador.position = Vector2(0, 0)
+	lanterna_jogador.color = Color(1.0, 0.86, 0.60, 1.0) # Luz quente de lampião
+	# Alcance reduzido para apenas 1 bloco de distância (~38-42px ao redor do jogador)
+	lanterna_jogador.texture_scale = 0.65
+	lanterna_jogador.position = Vector2(0, 2)
 	
-	# Textura com gradiente radial sem bordas duras
+	# Textura com gradiente radial que atinge apenas 1 bloco de raio
 	var grad_tex = GradientTexture2D.new()
 	grad_tex.fill = GradientTexture2D.FILL_RADIAL
 	grad_tex.fill_from = Vector2(0.5, 0.5)
 	grad_tex.fill_to = Vector2(1.0, 0.5)
-	grad_tex.width = 256
-	grad_tex.height = 256
+	grad_tex.width = 128
+	grad_tex.height = 128
 	
 	var grad = Gradient.new()
-	grad.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.0)])
-	grad.offsets = PackedFloat32Array([0.0, 1.0])
+	grad.offsets = PackedFloat32Array([0.0, 0.30, 0.65, 1.0])
+	grad.colors = PackedColorArray([
+		Color(1.0, 0.94, 0.72, 1.0), # Centro claro no jogador
+		Color(1.0, 0.82, 0.55, 0.75), # Até ~1 bloco de distância
+		Color(0.80, 0.55, 0.25, 0.20), # Queda acentuada na borda do bloco
+		Color(0.0, 0.0, 0.0, 0.0)      # Escuridão além de 1 bloco
+	])
 	grad_tex.gradient = grad
 	
 	lanterna_jogador.texture = grad_tex
-	jogador.add_child(lanterna_jogador)
 
 func _atualizar_lanterna_jogador(delta: float) -> void:
 	if lanterna_jogador == null:
 		return
 	
-	# Calcula a intensidade alvo da lanterna com base no horário
-	# A lanterna deve acender suavemente entre 18:00 e 20:00, e apagar entre 05:00 e 07:00
+	# A lanterna acende suavemente entre 18:00 e 20:00, e apaga entre 05:00 e 07:00
 	var alvo_energia: float = 0.0
 	var hora_com_minutos: float = float(hora_atual) + (float(minuto_atual) / 60.0)
 	
@@ -242,6 +258,7 @@ func _atualizar_lanterna_jogador(delta: float) -> void:
 		alvo_energia = 0.0
 	
 	lanterna_jogador.energy = lerp(lanterna_jogador.energy, alvo_energia, delta * 3.0)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not debug_atalhos_ativos:
