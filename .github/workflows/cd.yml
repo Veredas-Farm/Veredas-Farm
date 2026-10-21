@@ -1,0 +1,78 @@
+name: "Deploy Pipeline"
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  GODOT_VERSION: "4.3.6"
+  EXPORT_NAME: "VeredasFarm"
+  PROJECT_PATH: "."
+
+jobs:
+  export-linux:
+    name: "Build Linux"
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.6.3
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Configurar Templates de Exportação
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Compilar para Linux
+        run: |
+          mkdir -v -p build/linux
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
+
+      - name: Compactar build em ZIP
+        run: |
+          apt-get update && apt-get install -y zip
+          cd build/linux
+          zip -r ../../linux-build.zip .
+
+      - name: Upload do Artefato Temporário
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-build
+          path: linux-build.zip
+
+  create-release:
+    name: "Criar Release e Anexar Arquivo"
+    needs: export-linux
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Baixar Build do Linux
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-build
+          path: .
+
+      - name: Gerar Tag Única
+        id: tag
+        run: echo "TAG_NAME=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Criar Release no GitHub com Arquivo
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ steps.tag.outputs.TAG_NAME }}
+          name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
+          body: "Release automática com versão executável para Linux inclusa!"
+          artifacts: "linux-build.zip"
+          draft: false
+          prerelease: false
