@@ -1,0 +1,31 @@
+name: "Deploy Pipeline"
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test-release:
+    name: "1. Testar Criação de Release"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Gerar Tag Única
+        id: tag
+        run: echo "TAG_NAME=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Criar Release no GitHub
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ steps.tag.outputs.TAG_NAME }}
+          name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
+          body: "Release de teste gerada automaticamente pelo GitHub Actions."
+          draft: false
+          prerelease: false
