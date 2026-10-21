@@ -15,6 +15,10 @@ run/main_scene="uid://cap4f2johs71i"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+godot_mcp_runtime="*res://addons/godot-mcp/runtime_bridge.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -61,7 +65,3 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-
-[autoload]
-
-godot_mcp_runtime="*res://addons/godot-mcp/runtime_bridge.gd"
