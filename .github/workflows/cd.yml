@@ -1,0 +1,135 @@
+name: "Deploy Pipeline"
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  GODOT_VERSION: "4.6.3"
+  EXPORT_NAME: "VeredasFarm"
+  PROJECT_PATH: "."
+  ITCH_USERNAME: "klmurussi"
+  ITCH_GAME_SLUG: "veredas-farm"
+
+jobs:
+  export-linux:
+    name: "Build Linux"
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.6.3
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Configurar Templates de Exportação
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Compilar para Linux
+        run: |
+          mkdir -v -p build/linux
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
+
+      - name: Compactar build em ZIP
+        run: |
+          apt-get update && apt-get install -y zip
+          cd build/linux
+          zip -r ../../linux-build.zip .
+
+      - name: Upload do Artefato Linux
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-build
+          path: linux-build.zip
+
+  export-web:
+    name: "Build Web"
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.6.3
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Configurar Templates de Exportação
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Compilar para Web
+        run: |
+          mkdir -v -p build/web
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
+
+      - name: Compactar build Web em ZIP
+        run: |
+          apt-get update && apt-get install -y zip
+          cd build/web
+          zip -r ../../web-build.zip .
+
+      - name: Upload do Artefato Web
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: web-build.zip
+
+  deploy-and-release:
+    name: "Release no GitHub (Linux) e Deploy Web no itch.io"
+    needs: [export-linux, export-web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Baixar Build do Linux
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-build
+          path: .
+
+      - name: Baixar Build do Web
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: .
+
+      - name: Gerar Tag Única
+        id: tag
+        run: echo "TAG_NAME=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Criar Release no GitHub (Apenas Linux)
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ steps.tag.outputs.TAG_NAME }}
+          name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
+          body: "Release automática contendo o executável para Linux."
+          artifacts: "linux-build.zip"
+          draft: false
+          prerelease: false
+
+      - name: Instalar Butler (URL Oficial do Broth)
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip
+          chmod +x butler
+
+      - name: Publicar Versão Web no itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCHIO_BUTLER_API_KEY }}
+        run: |
+          ./butler push web-build.zip ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_SLUG }}:html5
