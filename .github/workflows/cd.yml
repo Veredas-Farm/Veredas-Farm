@@ -6,7 +6,7 @@ on:
       - main
 
 env:
-  GODOT_VERSION: "4.3.6"
+  GODOT_VERSION: "4.6.3"
   EXPORT_NAME: "VeredasFarm"
   PROJECT_PATH: "."
 
