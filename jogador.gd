@@ -5,32 +5,35 @@ extends CharacterBody2D
 
 const vel = 40.0
 
-var ultima_direcao = Vector2.DOWN
+var last_dir = Vector2.DOWN
 
 func _physics_process(_delta: float) -> void:
-	var direcao = Input.get_vector("ui_A", "ui_D", "ui_W", "ui_S")
+	var input_dir = Input.get_vector("ui_A", "ui_D", "ui_W", "ui_S")
 	
-	if direcao:
-		velocity = direcao * vel
-		ultima_direcao = direcao
+	if input_dir != Vector2.ZERO:
+		var iso_x = input_dir.x - input_dir.y
+		var iso_y = (input_dir.x + input_dir.y) * 0.5
 		
-		if direcao.y > 0:
+		var screen_direction = Vector2(iso_x, iso_y).normalized()
+		velocity = screen_direction * vel
+		last_dir = input_dir
+		
+		if input_dir.y > 0:
 			_animated_sprite.play("walk_down")
-		elif direcao.y < 0:
+		elif input_dir.y < 0:
 			_animated_sprite.play("walk_up")
-		elif direcao.x != 0:
+		elif input_dir.x != 0:
 			_animated_sprite.play("walk_side")
-			_animated_sprite.flip_h = direcao.x < 0
+			_animated_sprite.flip_h = input_dir.x < 0
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, vel)
 		
-		if ultima_direcao.y > 0:
+		if last_dir.y > 0:
 			_animated_sprite.play("idle_down")
-		elif ultima_direcao.y < 0:
+		elif last_dir.y < 0:
 			_animated_sprite.play("idle_up")
-		elif ultima_direcao.x != 0:
+		elif last_dir.x != 0:
 			_animated_sprite.play("idle_side")
-			_animated_sprite.flip_h = ultima_direcao.x < 0
-
+			_animated_sprite.flip_h = last_dir.x < 0
 
 	move_and_slide()
