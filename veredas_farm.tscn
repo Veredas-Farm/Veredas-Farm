@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cs70jqqj6vkqf" path="res://assets/Tilemap/spritesheet.png" id="1_8bfbm"]
 [ext_resource type="Script" uid="uid://c1s2c7ws5rtxt" path="res://camera_zoom.gd" id="1_ppa62"]
-[ext_resource type="Script" uid="uid://pck7ykq64r0t" path="res://gerador_mundo.gd" id="2_aibjm"]
-[ext_resource type="Script" uid="uid://bfka7tuesaosc" path="res://jogador.gd" id="3_kcbiw"]
+[ext_resource type="Script" path="res://gerador_mundo.gd" id="2_aibjm"]
+[ext_resource type="Script" path="res://jogador.gd" id="3_kcbiw"]
 [ext_resource type="Texture2D" uid="uid://cci4g6h2c122s" path="res://assets/Player/Player.png" id="3_vtumg"]
 [ext_resource type="Texture2D" uid="uid://ssoxhfe01ovi" path="res://assets/Player/Player_Actions.png" id="4_kcbiw"]
 [ext_resource type="Script" uid="uid://cehskwhpmqjq6" path="res://inventory_ui.gd" id="7_752k8"]
@@ -1139,10 +1139,6 @@ size = Vector2(13, 6)
 [node name="veredasFarm" type="Node2D" unique_id=152788408]
 y_sort_enabled = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=166177273]
-zoom = Vector2(3, 3)
-script = ExtResource("1_ppa62")
-
 [node name="BaseInicial" type="TileMapLayer" parent="." unique_id=944212243]
 unique_name_in_owner = true
 y_sort_enabled = true
@@ -1160,6 +1156,10 @@ script = ExtResource("2_aibjm")
 z_index = 4
 y_sort_enabled = true
 script = ExtResource("3_kcbiw")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=166177273]
+zoom = Vector2(3, 3)
+script = ExtResource("1_ppa62")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1430969729]
 y_sort_enabled = true
@@ -1216,4 +1216,4 @@ script = ExtResource("8_or870")
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024]
 script = ExtResource("8_fac8f")
 
-[connection signal="visibility_changed" from="HUD" to="Camera2D" method="_on_hud_visibility_changed"]
+[connection signal="visibility_changed" from="HUD" to="CharacterBody2D/Camera2D" method="_on_hud_visibility_changed"]
