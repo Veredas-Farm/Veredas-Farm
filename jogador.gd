@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @onready var _animated_sprite = $"AnimatedSprite2D"
-@onready var _tilemap = $"../BaseInicial"
+@onready var _tilemap = get_node_or_null("../BaseInicial")
 
 const vel = 40.0
 

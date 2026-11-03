@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="VeredasFarm"
-run/main_scene="uid://cap4f2johs71i"
+run/main_scene="res://jogo.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
