@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://bi6pv2hrwpbek"]
 
-[ext_resource type="Texture2D" uid="uid://dhiagqi221bub" path="res://assets/Green trees/Tree 6.png" id="1_p0bex"]
+[ext_resource type="Texture2D" uid="uid://lmwq0dpfx2sg" path="res://assets/Green trees/arvore_pequi.png" id="1_p0bex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p0bex"]
-size = Vector2(26, 26)
+size = Vector2(26, 16)
 
 [node name="Node2D" type="StaticBody2D" unique_id=677145417]
 y_sort_enabled = true
 
 [node name="tree6" type="Sprite2D" parent="." unique_id=1763978658]
-position = Vector2(-1, -36)
+texture_filter = 1
+position = Vector2(7, -45)
 texture = ExtResource("1_p0bex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=940502816]
-position = Vector2(0, 8)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_p0bex")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rvgrande001"]
+
+[ext_resource type="Texture2D" uid="uid://bwjo8ku1w8wk" path="res://assets/Green trees/arvore_baru.png" id="1_arvg1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arvg"]
+size = Vector2(34, 18)
+
+[node name="ArvoreGrande" type="StaticBody2D"]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4, -50)
+texture = ExtResource("1_arvg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_arvg")
