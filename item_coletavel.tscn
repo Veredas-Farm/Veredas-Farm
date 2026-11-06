@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://itemcol001"]
+
+[ext_resource type="Script" path="res://item_coletavel.gd" id="1_icol"]
+[ext_resource type="Texture2D" path="res://assets/Items/pequi.png" id="2_ipng"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icol"]
+radius = 12.0
+
+[node name="ItemColetavel" type="Area2D"]
+y_sort_enabled = true
+input_pickable = true
+script = ExtResource("1_icol")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_ipng")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_icol")

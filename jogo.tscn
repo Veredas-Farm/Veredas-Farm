@@ -29,6 +29,9 @@
 [ext_resource type="PackedScene" path="res://vitoria_regia.tscn" id="27_vitr"]
 [ext_resource type="PackedScene" uid="uid://buriti002" path="res://palmeira_buriti_var.tscn" id="28_buva"]
 [ext_resource type="PackedScene" uid="uid://rvseca001" path="res://arvore_seca_caida.tscn" id="29_seca"]
+[ext_resource type="Script" path="res://dados_jogo.gd" id="30_dado"]
+[ext_resource type="Script" path="res://celular_ui.gd" id="31_celu"]
+[ext_resource type="PackedScene" uid="uid://itemcol001" path="res://item_coletavel.tscn" id="32_icol"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hqns4"]
 resource_name = "Fence"
@@ -1547,6 +1550,57 @@ position = Vector2(510, 610)
 [node name="ArvorePequiSul" parent="." instance=ExtResource("16_arv6")]
 position = Vector2(710, 590)
 
+[node name="ColetaPequi1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(675, 495)
+item_id = "pequi"
+
+[node name="ColetaPequi2" parent="." instance=ExtResource("32_icol")]
+position = Vector2(525, 615)
+item_id = "pequi"
+
+[node name="ColetaBaru1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(555, 570)
+item_id = "castanha_baru"
+
+[node name="ColetaBaru2" parent="." instance=ExtResource("32_icol")]
+position = Vector2(735, 270)
+item_id = "castanha_baru"
+
+[node name="ColetaBuriti1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(520, 495)
+item_id = "buriti"
+
+[node name="ColetaBuriti2" parent="." instance=ExtResource("32_icol")]
+position = Vector2(225, 138)
+item_id = "buriti"
+
+[node name="ColetaCagaita1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(545, 420)
+item_id = "cagaita"
+
+[node name="ColetaMilho1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(465, 250)
+item_id = "milho"
+quantidade = 2
+
+[node name="ColetaMandioca1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(415, 240)
+item_id = "mandioca"
+quantidade = 2
+
+[node name="ColetaOvos1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(385, 230)
+item_id = "ovos"
+quantidade = 2
+
+[node name="ColetaLeite1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(495, 215)
+item_id = "leite"
+
+[node name="ColetaMel1" parent="." instance=ExtResource("32_icol")]
+position = Vector2(640, 300)
+item_id = "mel_silvestre"
+
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1590382236]
 y_sort_enabled = true
 position = Vector2(587, 446)
@@ -1607,6 +1661,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_relo1")
+
+[node name="CelularUI" type="Control" parent="HUD" unique_id=1848576999]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("31_celu")
+
+[node name="DadosJogo" type="Node" parent="." unique_id=1948576888]
+script = ExtResource("30_dado")
 
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024]
 script = ExtResource("13_cicl1")
