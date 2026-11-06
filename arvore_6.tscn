@@ -2,8 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://lmwq0dpfx2sg" path="res://assets/Green trees/arvore_pequi.png" id="1_p0bex"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0bex"]
-size = Vector2(26, 16)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p0bex"]
+radius = 9.0
+height = 18.0
 
 [node name="Node2D" type="StaticBody2D" unique_id=677145417]
 y_sort_enabled = true
@@ -15,4 +16,4 @@ texture = ExtResource("1_p0bex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=940502816]
 position = Vector2(2, -11)
-shape = SubResource("RectangleShape2D_p0bex")
+shape = SubResource("CapsuleShape2D_p0bex")
