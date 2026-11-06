@@ -81,18 +81,18 @@ func _criar_label_item_ativo() -> void:
 	label_item_ativo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if fonte_pixel != null:
 		label_item_ativo.add_theme_font_override("font", fonte_pixel)
-	label_item_ativo.add_theme_font_size_override("font_size", 11)
+	label_item_ativo.add_theme_font_size_override("font_size", 13)
 	label_item_ativo.add_theme_color_override("font_color", Color("#e8c170"))
 	label_item_ativo.add_theme_color_override("font_outline_color", Color("#10141f"))
 	label_item_ativo.add_theme_constant_override("outline_size", 2)
 	add_child(label_item_ativo)
-	label_item_ativo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 66)
+	label_item_ativo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 72)
 	label_item_ativo.grow_horizontal = Control.GROW_DIRECTION_BOTH
 
 func _create_slots() -> void:
 	for i in range(10):
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(36, 36)
+		panel.custom_minimum_size = Vector2(42, 42)
 		panel.add_theme_stylebox_override("panel", normal_style)
 		panel.mouse_filter = Control.MOUSE_FILTER_STOP
 		var idx_capturado = i
@@ -112,7 +112,7 @@ func _create_slots() -> void:
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(28, 28)
+		icon.custom_minimum_size = Vector2(32, 32)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(icon)
 		
@@ -123,10 +123,10 @@ func _create_slots() -> void:
 		label_key.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		if fonte_pixel != null:
 			label_key.add_theme_font_override("font", fonte_pixel)
-		label_key.add_theme_font_size_override("font_size", 8)
+		label_key.add_theme_font_size_override("font_size", 10)
 		label_key.add_theme_color_override("font_color", Color("#a8b5b2"))
 		label_key.add_theme_color_override("font_outline_color", Color("#10141f"))
-		label_key.add_theme_constant_override("outline_size", 1)
+		label_key.add_theme_constant_override("outline_size", 2)
 		panel.add_child(label_key)
 		
 		# Quantidade no canto inferior direito
@@ -136,7 +136,7 @@ func _create_slots() -> void:
 		label_amount.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		if fonte_pixel != null:
 			label_amount.add_theme_font_override("font", fonte_pixel)
-		label_amount.add_theme_font_size_override("font_size", 9)
+		label_amount.add_theme_font_size_override("font_size", 11)
 		label_amount.add_theme_color_override("font_color", Color("#ffffff"))
 		label_amount.add_theme_color_override("font_outline_color", Color("#10141f"))
 		label_amount.add_theme_constant_override("outline_size", 2)
