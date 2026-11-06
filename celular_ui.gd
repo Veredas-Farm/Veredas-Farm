@@ -45,13 +45,13 @@ var label_status_clima: Label
 var label_banner_notificacao: Label
 var container_tela_interna: Control
 
-# Geometria base da moldura em pixel art horizontal (187x95)
-const FRAME_W: float = 187.0
-const FRAME_H: float = 95.0
-const SCREEN_X: float = 22.0
-const SCREEN_Y: float = 12.0
-const SCREEN_W: float = 139.0
-const SCREEN_H: float = 72.0
+# Geometria base da moldura em pixel art horizontal iPhone 4 Prata (196x88)
+const FRAME_W: float = 196.0
+const FRAME_H: float = 88.0
+const SCREEN_X: float = 28.0
+const SCREEN_Y: float = 7.0
+const SCREEN_W: float = 141.0
+const SCREEN_H: float = 73.0
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -376,8 +376,8 @@ func _ajustar_escala_responsiva() -> void:
 			ch.size = scr_size
 	
 	if btn_home_fisico != null:
-		btn_home_fisico.position = Vector2(roundf(162.0 * escala), roundf(34.0 * escala))
-		btn_home_fisico.size = Vector2(roundf(22.0 * escala), roundf(27.0 * escala))
+		btn_home_fisico.position = Vector2(roundf(172.0 * escala), roundf(34.0 * escala))
+		btn_home_fisico.size = Vector2(roundf(19.0 * escala), roundf(20.0 * escala))
 
 func abrir_app(nome_app: String) -> void:
 	app_atual = nome_app
