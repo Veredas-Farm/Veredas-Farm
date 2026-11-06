@@ -14,5 +14,5 @@ position = Vector2(7, -45)
 texture = ExtResource("1_p0bex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=940502816]
-position = Vector2(0, 4)
+position = Vector2(2, -11)
 shape = SubResource("RectangleShape2D_p0bex")

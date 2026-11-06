@@ -6,15 +6,15 @@
 radius = 7.0
 height = 44.0
 
-[node name="ArvoreSecaCaida" type="StaticBody2D"]
+[node name="ArvoreSecaCaida" type="StaticBody2D" unique_id=369423503]
 y_sort_enabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=764291207]
 texture_filter = 1
-position = Vector2(0, -12)
+position = Vector2(1, -3)
 texture = ExtResource("1_seca")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-rotation = 1.5708
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1966769810]
 position = Vector2(0, 2)
+rotation = 1.5708
 shape = SubResource("CapsuleShape2D_seca")

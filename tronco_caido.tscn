@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bau001"]
+
+[ext_resource type="Texture2D" uid="uid://bcohl3nsfgpt8" path="res://assets/Tilemap/separated images/tile_049.png" id="1_bau01"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bau"]
+size = Vector2(22, 14)
+
+[node name="Bau" type="StaticBody2D" unique_id=964699316]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1616154531]
+texture_filter = 1
+position = Vector2(0, -6)
+texture = ExtResource("1_bau01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=666914693]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_bau")
