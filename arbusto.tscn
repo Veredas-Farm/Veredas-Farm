@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://rbusto001"]
 
-[ext_resource type="Texture2D" path="res://assets/Tilemap/separated images/tile_045.png" id="1_arb01"]
+[ext_resource type="Texture2D" uid="uid://ck2jv22apxdpb" path="res://assets/Tilemap/separated images/tile_045.png" id="1_arb01"]
 
-[node name="Arbusto" type="Sprite2D"]
+[node name="Arbusto" type="Sprite2D" unique_id=1874430847]
+y_sort_enabled = true
 texture_filter = 1
-position = Vector2(0, -6)
 texture = ExtResource("1_arb01")
+centered = false

@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://vitregia001"]
-
-[ext_resource type="Texture2D" path="res://assets/Tilemap/separated images/tile_082.png" id="1_vr01"]
-
-[node name="VitoriaRegia" type="Sprite2D"]
-texture_filter = 1
-position = Vector2(0, -3)
-texture = ExtResource("1_vr01")
-
