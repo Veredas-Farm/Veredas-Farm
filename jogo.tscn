@@ -1063,21 +1063,21 @@ item_id = "leite"
 position = Vector2(640, 300)
 item_id = "mel_silvestre"
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1590382236]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1590382236]
 y_sort_enabled = true
-position = Vector2(587, 446)
+position = Vector2(545, 281)
 script = ExtResource("5_01kpq")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1439472523]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1439472523]
 zoom = Vector2(3, 3)
 script = ExtResource("6_2ka1p")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=88260401]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=88260401]
 y_sort_enabled = true
 sprite_frames = SubResource("SpriteFrames_0h7mo")
 animation = &"idle_down"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1589896379]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1589896379]
 y_sort_enabled = true
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_nr8wp")
