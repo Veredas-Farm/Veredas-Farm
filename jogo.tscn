@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://barris001" path="res://tronco_caido2.tscn" id="20_barr"]
 [ext_resource type="PackedScene" uid="uid://bau001" path="res://tronco_caido.tscn" id="21_bauu"]
 [ext_resource type="PackedScene" uid="uid://carroca001" path="res://tronco_caido3.tscn" id="22_carr"]
-[ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://house.gd" id="23_l5ha6"]
+[ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://opacidade.gd" id="23_l5ha6"]
 [ext_resource type="PackedScene" uid="uid://sacos001" path="res://tronco_caido4.tscn" id="23_saco"]
 [ext_resource type="Script" uid="uid://cmp2p3vqgqe4a" path="res://pier.gd" id="24_2lt7e"]
 [ext_resource type="Texture2D" uid="uid://b4xk3qhchjqul" path="res://assets/Tilemap/separated images/tile_044.png" id="28_l5ha6"]

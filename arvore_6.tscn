@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bi6pv2hrwpbek"]
 
 [ext_resource type="Texture2D" uid="uid://csrtqdvt15oft" path="res://assets/Green trees/arvore_pequi.png" id="1_p0bex"]
-[ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://house.gd" id="1_wrehb"]
+[ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://opacidade.gd" id="1_wrehb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrehb"]
 size = Vector2(81, 59)
