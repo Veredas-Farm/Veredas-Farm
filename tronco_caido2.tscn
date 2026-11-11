@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://barris001"]
+
+[ext_resource type="Texture2D" uid="uid://dk0ppdwktwvog" path="res://assets/Tilemap/separated images/tile_048.png" id="1_bar01"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar"]
+size = Vector2(22, 16)
+
+[node name="CaixotesBarris" type="StaticBody2D" unique_id=1277769981]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=300666656]
+texture_filter = 1
+position = Vector2(-2, -5)
+texture = ExtResource("1_bar01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=762934248]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_bar")

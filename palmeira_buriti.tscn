@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://buriti001"]
+
+[ext_resource type="Texture2D" uid="uid://lpdrw3micraw" path="res://assets/Green trees/arvore_buriti2.png" id="1_bur01"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bur"]
+radius = 6.0
+
+[node name="PalmeiraBuriti" type="StaticBody2D" unique_id=156566787]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=483530698]
+texture_filter = 1
+position = Vector2(1, -33)
+texture = ExtResource("1_bur01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2029655707]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_bur")

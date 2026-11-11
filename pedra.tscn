@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://pedra001"]
+
+[ext_resource type="Texture2D" uid="uid://dkln5xvasa7dg" path="res://assets/Tilemap/separated images/tile_062.png" id="1_ped01"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ped"]
+radius = 8.0
+height = 24.000008
+
+[node name="Pedra" type="StaticBody2D" unique_id=1623203121]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=836464698]
+texture_filter = 1
+position = Vector2(0, -6)
+texture = ExtResource("1_ped01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1739311768]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ped")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="VeredasFarm"
-run/main_scene="uid://cap4f2johs71i"
+run/main_scene="res://jogo.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -21,11 +21,15 @@ godot_mcp_runtime="*res://addons/godot-mcp/runtime_bridge.gd"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=2
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/godot-mcp/plugin.cfg")
 
 [input]
 
