@@ -548,7 +548,7 @@ func _adicionar_cabecalho_app(titulo: String, cor_fundo: Color) -> void:
 # APP 1: MOCHILA / INVENTÁRIO COMPLETO (LAYOUT DIVIDIDO ESQUERDA/DIREITA)
 # ==========================================
 func _construir_app_inventario() -> void:
-	_adicionar_cabecalho_app("MOCHILA & INVENTÁRIO DA FAZENDA", Color("#25562e"))
+	_adicionar_cabecalho_app("MOCHILA & ARMAZÉM DA FAZENDA", Color("#25562e"))
 	var dj = DadosJogo
 	
 	var hbox_split = HBoxContainer.new()
@@ -557,7 +557,7 @@ func _construir_app_inventario() -> void:
 	hbox_split.add_theme_constant_override("separation", 14)
 	container_tela_interna.add_child(hbox_split)
 	
-	# Coluna Esquerda: Grade de Slots (5 colunas)
+	# Coluna Esquerda: Grade de Slots (5 colunas) com Mochila + Armazém
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -565,12 +565,19 @@ func _construir_app_inventario() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	hbox_split.add_child(scroll)
 	
-	var grid = GridContainer.new()
-	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(grid)
+	var vbox_grades = VBoxContainer.new()
+	vbox_grades.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox_grades.add_theme_constant_override("separation", 10)
+	scroll.add_child(vbox_grades)
+	
+	# --- SEÇÃO 1: MOCHILA / INVENTÁRIO PESSOAL ---
+	vbox_grades.add_child(_criar_label("MOCHILA PESSOAL (HOTBAR):", 12, Color("#73bed3")))
+	var grid_mochila = GridContainer.new()
+	grid_mochila.columns = 5
+	grid_mochila.add_theme_constant_override("h_separation", 8)
+	grid_mochila.add_theme_constant_override("v_separation", 8)
+	grid_mochila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox_grades.add_child(grid_mochila)
 	
 	for i in range(dj.slots.size()):
 		var slot_data = dj.slots[i]
@@ -580,45 +587,26 @@ func _construir_app_inventario() -> void:
 			continue
 		if item_selecionado_id == "" or dj.contar_item(item_selecionado_id) <= 0:
 			item_selecionado_id = id_item
+		grid_mochila.add_child(_criar_botao_slot_celular(id_item, qtd, i, true))
 		
-		var selecionado: bool = (id_item == item_selecionado_id)
-		var btn_slot = Button.new()
-		btn_slot.custom_minimum_size = Vector2(58, 50)
-		var cor_borda = Color("#e8c170") if selecionado else Color("#7a4841")
-		var cor_bg = Color("#4d2b32") if selecionado else Color("#341c27")
-		btn_slot.add_theme_stylebox_override("normal", _criar_stylebox(cor_bg, cor_borda, 2 if selecionado else 1, 5))
-		btn_slot.add_theme_stylebox_override("hover", _criar_stylebox(Color("#602c2c"), Color("#e8c170"), 2, 5))
-		var id_cap = id_item
-		var idx_cap = i
-		btn_slot.pressed.connect(func():
-			item_selecionado_id = id_cap
-			if idx_cap < 10:
-				dj.selecionar_slot(idx_cap)
-			_renderizar_tela_atual()
-		)
-		
-		var tex_r = TextureRect.new()
-		tex_r.texture = dj.obter_textura_item(id_item)
-		tex_r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tex_r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tex_r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tex_r.set_anchors_preset(Control.PRESET_FULL_RECT)
-		tex_r.offset_left = 8
-		tex_r.offset_top = 6
-		tex_r.offset_right = -8
-		tex_r.offset_bottom = -14
-		tex_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		btn_slot.add_child(tex_r)
-		
-		var lbl_q = _criar_label("x%d" % qtd, 12, Color("#ffffff"))
-		lbl_q.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		lbl_q.offset_left = -46
-		lbl_q.offset_top = -20
-		lbl_q.offset_right = -5
-		lbl_q.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		btn_slot.add_child(lbl_q)
-		
-		grid.add_child(btn_slot)
+	# --- SEÇÃO 2: ARMAZÉM DA CASA ---
+	vbox_grades.add_child(_criar_label("ARMAZÉM DA CASA:", 12, Color("#e8c170")))
+	var grid_armazem = GridContainer.new()
+	grid_armazem.columns = 5
+	grid_armazem.add_theme_constant_override("h_separation", 8)
+	grid_armazem.add_theme_constant_override("v_separation", 8)
+	grid_armazem.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox_grades.add_child(grid_armazem)
+	
+	for i in range(dj.armazem_slots.size()):
+		var slot_data = dj.armazem_slots[i]
+		var id_item: String = slot_data["id"]
+		var qtd: int = int(slot_data["qtd"])
+		if id_item == "" or qtd <= 0:
+			continue
+		if item_selecionado_id == "" or dj.contar_item(item_selecionado_id) <= 0:
+			item_selecionado_id = id_item
+		grid_armazem.add_child(_criar_botao_slot_celular(id_item, qtd, i, false))
 	
 	# Coluna Direita: Painel Amplo de Detalhes e Ações do Item Selecionado
 	if item_selecionado_id != "" and dj.catalogo_itens.has(item_selecionado_id):
@@ -657,7 +645,11 @@ func _construir_app_inventario() -> void:
 		vb_tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb_item_top.add_child(vb_tit)
 		vb_tit.add_child(_criar_label(info["nome"], 15, Color("#e8c170")))
-		vb_tit.add_child(_criar_label("Categoria: %s  |  Em estoque: %d" % [info["categoria"], dj.contar_item(item_selecionado_id)], 12, Color("#a4dddb")))
+		
+		var na_mochila: int = dj.contar_item(item_selecionado_id, false)
+		var total_geral: int = dj.contar_item(item_selecionado_id, true)
+		var no_armazem: int = total_geral - na_mochila
+		vb_tit.add_child(_criar_label("Mochila: %d  |  Armazém: %d" % [na_mochila, no_armazem], 12, Color("#a4dddb")))
 		
 		var lbl_desc = _criar_label(info["descricao"], 12, Color("#ffffff"))
 		lbl_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -689,6 +681,52 @@ func _construir_app_inventario() -> void:
 				_renderizar_tela_atual()
 			)
 			hbox_acoes.add_child(btn_vender)
+
+
+func _criar_botao_slot_celular(id_item: String, qtd: int, indice: int, da_mochila: bool) -> Button:
+	var dj = DadosJogo
+	var selecionado: bool = (id_item == item_selecionado_id)
+	var btn_slot = Button.new()
+	btn_slot.custom_minimum_size = Vector2(58, 50)
+	
+	# Azul escuro para itens da Mochila, Bordô para itens do Armazém
+	var cor_padrao = Color("#172038") if da_mochila else Color("#341c27")
+	var borda_padrao = Color("#4f8fba") if da_mochila else Color("#7a4841")
+	var cor_borda = Color("#e8c170") if selecionado else borda_padrao
+	var cor_bg = Color("#4d2b32") if selecionado else cor_padrao
+	
+	btn_slot.add_theme_stylebox_override("normal", _criar_stylebox(cor_bg, cor_borda, 2 if selecionado else 1, 5))
+	btn_slot.add_theme_stylebox_override("hover", _criar_stylebox(Color("#602c2c"), Color("#e8c170"), 2, 5))
+	
+	btn_slot.pressed.connect(func():
+		item_selecionado_id = id_item
+		if da_mochila and indice < 10:
+			dj.selecionar_slot(indice)
+		_renderizar_tela_atual()
+	)
+	
+	var tex_r = TextureRect.new()
+	tex_r.texture = dj.obter_textura_item(id_item)
+	tex_r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tex_r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex_r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tex_r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tex_r.offset_left = 8
+	tex_r.offset_top = 6
+	tex_r.offset_right = -8
+	tex_r.offset_bottom = -14
+	tex_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn_slot.add_child(tex_r)
+	
+	var lbl_q = _criar_label("x%d" % qtd, 12, Color("#ffffff"))
+	lbl_q.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	lbl_q.offset_left = -46
+	lbl_q.offset_top = -20
+	lbl_q.offset_right = -5
+	lbl_q.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	btn_slot.add_child(lbl_q)
+	
+	return btn_slot
 
 # ==========================================
 # APP 2: FINANÇAS & SISTEMA MONETÁRIO (A.6.2 - 2 COLUNAS)

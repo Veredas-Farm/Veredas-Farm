@@ -30,6 +30,7 @@ func salvar_jogo() -> bool:
 			"entregas_correio_pendentes": DadosJogo.entregas_correio_pendentes,
 			"historico_transacoes": DadosJogo.historico_transacoes,
 			"slots": DadosJogo.slots,
+			"armazem_slots": DadosJogo.armazem_slots,
 			"slot_ativo": DadosJogo.slot_ativo,
 			"contratos_encomendas": DadosJogo.contratos_encomendas
 		},
@@ -84,6 +85,7 @@ func carregar_jogo() -> bool:
 	DadosJogo.entregas_correio_pendentes = dj.get("entregas_correio_pendentes", [])
 	DadosJogo.historico_transacoes = dj.get("historico_transacoes", [])
 	DadosJogo.slots = dj.get("slots", [])
+	DadosJogo.armazem_slots = dj.get("armazem_slots", [])
 	DadosJogo.slot_ativo = int(dj.get("slot_ativo", 0))
 	if dj.has("contratos_encomendas"):
 		DadosJogo.contratos_encomendas = dj["contratos_encomendas"]

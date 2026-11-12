@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cehskwhpmqjq6" path="res://inventory_ui.gd" id="12_inve1"]
 [ext_resource type="Script" uid="uid://xdyosrv8nmk1" path="res://ciclo_dia_noite.gd" id="13_cicl1"]
 [ext_resource type="Script" uid="uid://lywe7glmsaw1" path="res://relogio_ui.gd" id="14_relo1"]
+[ext_resource type="Script" uid="uid://ba6hrnrs283kx" path="res://portaarmazem.gd" id="18_lhjgb"]
 [ext_resource type="PackedScene" uid="uid://fogueira001" path="res://fogueira.tscn" id="19_fogu"]
 [ext_resource type="Script" uid="uid://ckpigkp530fui" path="res://portacasa.gd" id="19_g8jh4"]
 [ext_resource type="PackedScene" uid="uid://barris001" path="res://tronco_caido2.tscn" id="20_barr"]
@@ -1180,15 +1181,32 @@ region_enabled = true
 region_rect = Rect2(196.125, 4.0629883, 141.75, 132.75)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Shed" unique_id=1232097416]
-visible = false
-polygon = PackedVector2Array(-59, -24, 5, 10, 58, -17, -11, -51)
+polygon = PackedVector2Array(-59, -24, -47, -18, -41, -15, -36, -18, -22, -12, -23, -5, 5, 10, 58, -17, -11, -51)
 
 [node name="OpacityArea" type="Area2D" parent="Structures/Shed" unique_id=1033458854]
+visible = false
 position = Vector2(-193, -418)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Shed/OpacityArea" unique_id=426103254]
 position = Vector2(118, 396)
 polygon = PackedVector2Array(10, -37, 4, -41, 30, -100, 113, -59, 139, -34, 131, -28, 134, 7, 122, -2, 134, 7, 10, -3)
+
+[node name="Porta" type="Area2D" parent="Structures/Shed" unique_id=1494198866]
+position = Vector2(-168, -80)
+script = ExtResource("18_lhjgb")
+
+[node name="Porta" type="CollisionPolygon2D" parent="Structures/Shed/Porta" unique_id=121224721]
+position = Vector2(284, 471)
+polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -169, -404)
+
+[node name="DicaInteracao" type="Label" parent="Structures/Shed/Porta" unique_id=1609238066]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[Ação] Dormir e Salvar"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="House" type="StaticBody2D" parent="Structures" unique_id=1259245802]
 y_sort_enabled = true
@@ -1220,6 +1238,7 @@ script = ExtResource("19_g8jh4")
 polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -169, -404)
 
 [node name="DicaInteracao" type="Label" parent="Structures/House/Porta" unique_id=2075543311]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 text = "[Ação] Dormir e Salvar"

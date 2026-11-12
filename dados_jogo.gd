@@ -33,8 +33,10 @@ var receita_varejo_pendente: int = 0
 var entregas_correio_pendentes: Array = [] # Array de {id, qtd, nome}
 var historico_transacoes: Array = [] # Array de Strings
 
-# Inventário (24 slots na mochila, os 10 primeiros são a Hotbar 1..0)
-const TOTAL_SLOTS: int = 24
+# Inventário (50 slots no armazem, 10 Hotbar 1..0)
+const TOTAL_SLOTS_INVENTARIO: int = 10
+const TOTAL_SLOTS_ARMAZEM: int = 50
+var armazem_slots: Array = [] # Array de {id: String, qtd: int} (24 slots do armazém)
 var slots: Array = [] # Array de {id: String, qtd: int}
 var slot_ativo: int = 0
 
@@ -448,17 +450,23 @@ var contratos_encomendas: Array = [
 var _cache_texturas: Dictionary = {}
 
 func _ready() -> void:
-	_inicializar_inventario()
-	registrar_transacao("Saldo inicial da propriedade: R$ %d" % saldo_reais)
+	_criar_slots_vazios()
 	
+	if not SistemaSave.existe_save():
+		_inicializar_inventario()
+		registrar_transacao("Saldo inicial da propriedade: R$ %d" % saldo_reais)
 
-func _inicializar_inventario() -> void:
+func _criar_slots_vazios() -> void:
 	slots.clear()
-	for i in range(TOTAL_SLOTS):
+	for i in range(TOTAL_SLOTS_INVENTARIO):
 		slots.append({"id": "", "qtd": 0})
+		
+	armazem_slots.clear()
+	for i in range(TOTAL_SLOTS_ARMAZEM):
+		armazem_slots.append({"id": "", "qtd": 0})
 	
-	# Kit Inicial de Ferramentas e Itens da Fazenda (Slots 0..9 aparecem na Hotbar!)
-	adicionar_item("enxada", 1)
+func _inicializar_inventario() -> void:
+	# Primeiros 10 itens vão para o Inventário Pessoal (Hotbar 1..0)	adicionar_item("enxada", 1)
 	adicionar_item("regador", 1)
 	adicionar_item("machado", 1)
 	adicionar_item("picareta", 1)
@@ -468,6 +476,8 @@ func _inicializar_inventario() -> void:
 	adicionar_item("castanha_baru", 2)
 	adicionar_item("milho", 3)
 	adicionar_item("feijao", 3)
+	
+	# Itens excedentes vão automaticamente para o Armazém da Casa!
 	adicionar_item("mandioca", 2)
 	adicionar_item("cana", 2)
 	adicionar_item("leite", 2)
@@ -495,7 +505,7 @@ func obter_textura_item(item_id: String) -> Texture2D:
 func obter_dados_item(item_id: String) -> Dictionary:
 	return catalogo_itens.get(item_id, {})
 
-func adicionar_item(item_id: String, qtd: int = 1) -> bool:
+func adicionar_item(item_id: String, qtd: int = 1, apenas_inventario: bool = false) -> bool:
 	if qtd <= 0 or not catalogo_itens.has(item_id):
 		return false
 	# Primeiro tenta empilhar se já existir
@@ -511,8 +521,29 @@ func adicionar_item(item_id: String, qtd: int = 1) -> bool:
 			slot["qtd"] = qtd
 			inventario_atualizado.emit()
 			return true
-	return false
+			
+	if apenas_inventario:
+		return false
+		
+	# 3. Se o inventário pessoal (10 slots) estiver cheio, guarda no Armazém
+	return adicionar_item_armazem(item_id, qtd)
 
+func adicionar_item_armazem(item_id: String, qtd: int = 1) -> bool:
+	if qtd <= 0 or not catalogo_itens.has(item_id):
+		return false
+	for slot in armazem_slots:
+		if slot["id"] == item_id:
+			slot["qtd"] += qtd
+			inventario_atualizado.emit()
+			return true
+	for slot in armazem_slots:
+		if slot["id"] == "" or slot["qtd"] <= 0:
+			slot["id"] = item_id
+			slot["qtd"] = qtd
+			inventario_atualizado.emit()
+			return true
+	return false
+	
 func remover_item(item_id: String, qtd: int = 1) -> bool:
 	if contar_item(item_id) < qtd:
 		return false
@@ -530,12 +561,61 @@ func remover_item(item_id: String, qtd: int = 1) -> bool:
 	inventario_atualizado.emit()
 	return true
 
-func contar_item(item_id: String) -> int:
+func contar_item(item_id: String, incluir_armazem: bool = true) -> int:
 	var total: int = 0
 	for slot in slots:
 		if slot["id"] == item_id:
 			total += slot["qtd"]
+	if incluir_armazem:
+		for slot in armazem_slots:
+			if slot["id"] == item_id:
+				total += slot["qtd"]
 	return total
+	
+# Transfere itens entre Inventário Pessoal ("inventario") e Armazém ("armazem")
+func transferir_item(origem: String, indice_slot: int, quantidade: int) -> bool:
+	var lista_origem: Array = slots if origem == "inventario" else armazem_slots
+	var lista_destino: Array = armazem_slots if origem == "inventario" else slots
+	
+	if indice_slot < 0 or indice_slot >= lista_origem.size():
+		return false
+		
+	var slot_orig: Dictionary = lista_origem[indice_slot]
+	var item_id: String = slot_orig["id"]
+	var qtd_disponivel: int = int(slot_orig["qtd"])
+	
+	if item_id == "" or qtd_disponivel <= 0:
+		return false
+		
+	var mover: int = clampi(quantidade, 1, qtd_disponivel)
+	var movido_com_sucesso: bool = false
+	
+	# 1. Tenta empilhar no destino
+	for slot_dest in lista_destino:
+		if slot_dest["id"] == item_id:
+			slot_dest["qtd"] += mover
+			movido_com_sucesso = true
+			break
+			
+	# 2. Senão procura espaço vazio no destino
+	if not movido_com_sucesso:
+		for slot_dest in lista_destino:
+			if slot_dest["id"] == "" or slot_dest["qtd"] <= 0:
+				slot_dest["id"] = item_id
+				slot_dest["qtd"] = mover
+				movido_com_sucesso = true
+				break
+				
+	if not movido_com_sucesso:
+		return false # Destino completamente cheio!
+		
+	slot_orig["qtd"] -= mover
+	if slot_orig["qtd"] <= 0:
+		slot_orig["id"] = ""
+		slot_orig["qtd"] = 0
+		
+	inventario_atualizado.emit()
+	return true
 
 func selecionar_slot(indice: int) -> void:
 	if indice < 0 or indice >= 10:
