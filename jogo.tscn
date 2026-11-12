@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://xdyosrv8nmk1" path="res://ciclo_dia_noite.gd" id="13_cicl1"]
 [ext_resource type="Script" uid="uid://lywe7glmsaw1" path="res://relogio_ui.gd" id="14_relo1"]
 [ext_resource type="PackedScene" uid="uid://fogueira001" path="res://fogueira.tscn" id="19_fogu"]
+[ext_resource type="Script" uid="uid://ckpigkp530fui" path="res://portacasa.gd" id="19_g8jh4"]
 [ext_resource type="PackedScene" uid="uid://barris001" path="res://tronco_caido2.tscn" id="20_barr"]
 [ext_resource type="PackedScene" uid="uid://bau001" path="res://tronco_caido.tscn" id="21_bauu"]
 [ext_resource type="PackedScene" uid="uid://carroca001" path="res://tronco_caido3.tscn" id="22_carr"]
@@ -24,7 +25,6 @@
 [ext_resource type="Script" uid="uid://cmp2p3vqgqe4a" path="res://pier.gd" id="24_2lt7e"]
 [ext_resource type="Texture2D" uid="uid://b4xk3qhchjqul" path="res://assets/Tilemap/separated images/tile_044.png" id="28_l5ha6"]
 [ext_resource type="Texture2D" uid="uid://ck2jv22apxdpb" path="res://assets/Tilemap/separated images/tile_045.png" id="29_2lt7e"]
-[ext_resource type="Script" uid="uid://chtnv0iwgqyh3" path="res://dados_jogo.gd" id="30_dado"]
 [ext_resource type="Texture2D" uid="uid://okbu12o4xpln" path="res://assets/Tilemap/separated images/tile_082.png" id="30_g8jh4"]
 [ext_resource type="Script" uid="uid://bwk44ugi8arps" path="res://celular_ui.gd" id="31_celu"]
 [ext_resource type="Texture2D" uid="uid://b64o1pceynntj" path="res://assets/Green trees/arvore_buriti2.png" id="31_lr568"]
@@ -401,7 +401,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_o31wa")
 }],
 "loop": false,
-"name": &"facao_down",
+"name": &"foice_down",
 "speed": 2.0
 }, {
 "frames": [{
@@ -418,7 +418,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_6ajqv")
 }],
 "loop": false,
-"name": &"facao_side",
+"name": &"foice_side",
 "speed": 2.0
 }, {
 "frames": [{
@@ -435,7 +435,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_aaw5s")
 }],
 "loop": false,
-"name": &"facao_up",
+"name": &"foice_up",
 "speed": 2.0
 }, {
 "frames": [{
@@ -1072,12 +1072,14 @@ script = ExtResource("6_2ka1p")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=88260401]
 y_sort_enabled = true
 sprite_frames = SubResource("SpriteFrames_0h7mo")
-animation = &"idle_down"
+animation = &"walk_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1589896379]
 y_sort_enabled = true
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_nr8wp")
+
+[node name="RayCast2D" type="RayCast2D" parent="Player" unique_id=1302031687]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1412528608]
 
@@ -1132,7 +1134,6 @@ mouse_filter = 2
 script = ExtResource("31_celu")
 
 [node name="DadosJogo" type="Node" parent="." unique_id=1948576888]
-script = ExtResource("30_dado")
 
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024]
 script = ExtResource("13_cicl1")
@@ -1201,7 +1202,7 @@ polygon = PackedVector2Array(3, -2, 2, -34, 43, -72, 70, -69, 127, -40, 127, -32
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/House" unique_id=904397017]
 position = Vector2(-131, -441)
-polygon = PackedVector2Array(-68, 19, -2, 55, 62, 19, 2, -17)
+polygon = PackedVector2Array(-68, 19, -33, 37, -20, 32, -5, 38, -2, 55, 62, 19, 2, -17)
 
 [node name="Sprite2D" type="Sprite2D" parent="Structures/House" unique_id=52478926]
 y_sort_enabled = true
@@ -1211,6 +1212,20 @@ centered = false
 offset = Vector2(0, -75)
 region_enabled = true
 region_rect = Rect2(0, 8.5, 125.5, 105)
+
+[node name="Porta" type="Area2D" parent="Structures/House" unique_id=585616934]
+script = ExtResource("19_g8jh4")
+
+[node name="Porta" type="CollisionPolygon2D" parent="Structures/House/Porta" unique_id=1650477040]
+polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -169, -404)
+
+[node name="DicaInteracao" type="Label" parent="Structures/House/Porta" unique_id=2075543311]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[Ação] Dormir e Salvar"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="Pier" type="Area2D" parent="Structures" unique_id=1847641609]
 y_sort_enabled = true

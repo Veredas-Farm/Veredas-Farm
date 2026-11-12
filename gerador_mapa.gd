@@ -36,6 +36,22 @@ var posicoes_cercas: Array[Vector2] = []
 var posicoes_ocupadas: Array[Vector2] = []
 
 func _ready() -> void:
+	# Salva automaticamente sempre que o jogador dormir ou desmaiar
+	DadosJogo.dia_avancou.connect(_ao_avancar_dia)
+	
+	if SistemaSave.existe_save():
+		print("Save encontrado! Restaurando fazenda...")
+		SistemaSave.carregar_jogo()
+		_restaurar_flora_do_save()
+	else:
+		print("Novo jogo! Gerando vegetação do Cerrado...")
+		_gerar_novo_mundo()
+		_salvar_estado_atual()
+
+# ==============================================================================
+# GERAÇÃO DE NOVO MUNDO E RESTAURAÇÃO DO SAVE
+# ==============================================================================
+func _gerar_novo_mundo() -> void:
 	coletar_posicoes_existentes()
 	
 	# 1. Geração de árvores em clusters
@@ -50,10 +66,49 @@ func _ready() -> void:
 	if cena_tronco_caido3: gerar_elementos_aleatorios(cena_tronco_caido3, 15)
 	if cena_tronco_caido4: gerar_elementos_aleatorios(cena_tronco_caido4, 15)
 	
-	# 3. Arbustos espalhados (com todas as regras de distância ativas)
+	# 3. Arbustos espalhados
 	if cena_arbusto: gerar_elementos_aleatorios(cena_arbusto, 500)
 	if cena_arbusto_flor: gerar_elementos_aleatorios(cena_arbusto_flor, 300)
 
+func _restaurar_flora_do_save() -> void:
+	var itens_salvos: Array = SistemaSave.estado_fazenda.get("flora_ativa", [])
+	var cache_cenas: Dictionary = {}
+	
+	for item in itens_salvos:
+		var caminho: String = item.get("cena", "")
+		if caminho == "" or not ResourceLoader.exists(caminho):
+			continue
+			
+		# Usa cache para carregar os ~900 objetos instantaneamente sem travar
+		if not cache_cenas.has(caminho):
+			cache_cenas[caminho] = load(caminho)
+			
+		var cena: PackedScene = cache_cenas[caminho]
+		var objeto = cena.instantiate()
+		if objeto is Node2D:
+			objeto.global_position = Vector2(float(item["x"]), float(item["y"]))
+		flora_container.add_child(objeto)
+
+func _ao_avancar_dia(_dia: int, _estacao: String, _clima: String) -> void:
+	_salvar_estado_atual()
+
+func _salvar_estado_atual() -> void:
+	print("Salvando o dia")
+	var lista_flora: Array = []
+	for filho in flora_container.get_children():
+		if filho is Node2D and not filho.is_queued_for_deletion() and filho.scene_file_path != "":
+			lista_flora.append({
+				"cena": filho.scene_file_path,
+				"x": filho.global_position.x,
+				"y": filho.global_position.y
+			})
+			
+	SistemaSave.estado_fazenda["flora_ativa"] = lista_flora
+	SistemaSave.salvar_jogo()
+
+# ==============================================================================
+# LÓGICA ORIGINAL DE SPAWN PROCEDURAL
+# ==============================================================================
 func coletar_posicoes_existentes() -> void:
 	posicoes_estruturas.clear()
 	posicoes_buritis.clear()
@@ -79,8 +134,8 @@ func gerar_clusters(cena: PackedScene, qtd_clusters: int, itens_por_cluster: int
 			continue
 			
 		for i in range(itens_por_cluster):
-			#var offset = Vector2(randf_range(-15, 15), randf_range(-15, 15))
-			var pos_candidata = centro
+			var offset = Vector2(randf_range(-64, 64), randf_range(-64, 64))
+			var pos_candidata = centro + offset
 			
 			if eh_posicao_valida(pos_candidata):
 				instanciar_objeto(cena, pos_candidata)
@@ -89,6 +144,7 @@ func gerar_elementos_aleatorios(cena: PackedScene, quantidade: int) -> void:
 	var gerados = 0
 	var tentativas = 0
 	
+	# Corrigido: quantidade * 10 (estava sem o * antes)
 	while gerados < quantidade and tentativas < quantidade * 10:
 		tentativas += 1
 		var pos = Vector2(
@@ -120,11 +176,9 @@ func obter_posicao_valida() -> Vector2:
 	return Vector2.ZERO
 
 func eh_posicao_valida(pos: Vector2) -> bool:
-	# 1. Checa limites do mapa
 	if pos.x < limite_min.x or pos.x > limite_max.x or pos.y < limite_min.y or pos.y > limite_max.y:
 		return false
 		
-	# 2. Regra do TerrainLayer: Deve ser o Custom Data "grama"
 	if terrain_layer:
 		var cell_coords = terrain_layer.local_to_map(terrain_layer.to_local(pos))
 		var tile_data: TileData = terrain_layer.get_cell_tile_data(cell_coords)
@@ -132,22 +186,18 @@ func eh_posicao_valida(pos: Vector2) -> bool:
 		if tile_data == null or tile_data.get_custom_data("a") != "grama":
 			return false
 
-	# 3. Regra da Cerca
 	for pos_cerca in posicoes_cercas:
 		if pos.distance_to(pos_cerca) < raio_distancia_cerca:
 			return false
 
-	# 4. Regra dos Buritis
 	for pos_buriti in posicoes_buritis:
 		if pos.distance_to(pos_buriti) < raio_distancia_buriti:
 			return false
 
-	# 5. Regra das Estruturas
 	for pos_struct in posicoes_estruturas:
 		if pos.distance_to(pos_struct) < raio_distancia_estruturas:
 			return false
 				
-	# 6. Evita sobreposição com outros elementos dinâmicos já gerados
 	for pos_ocupada in posicoes_ocupadas:
 		if pos.distance_to(pos_ocupada) < distancia_minima:
 			return false

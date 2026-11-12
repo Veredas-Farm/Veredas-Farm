@@ -58,7 +58,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_configurar_nitidez_fonte()
 	
-	_garantir_dados_jogo()
 	_construir_hud_superior()
 	_construir_celular_horizontal()
 	
@@ -75,24 +74,18 @@ func _configurar_nitidez_fonte() -> void:
 		ff.generate_mipmaps = false
 		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 
-func _garantir_dados_jogo() -> void:
-	if DadosJogo.instancia == null:
-		var dj = DadosJogo.new()
-		dj.name = "DadosJogo"
-		get_tree().root.call_deferred("add_child", dj)
-
 func _conectar_sinais() -> void:
-	if DadosJogo.instancia != null:
-		if not DadosJogo.instancia.saldo_alterado.is_connected(_on_saldo_alterado):
-			DadosJogo.instancia.saldo_alterado.connect(_on_saldo_alterado)
-		if not DadosJogo.instancia.inventario_atualizado.is_connected(_on_inventario_atualizado):
-			DadosJogo.instancia.inventario_atualizado.connect(_on_inventario_atualizado)
-		if not DadosJogo.instancia.atributos_alterados.is_connected(_on_atributos_alterados):
-			DadosJogo.instancia.atributos_alterados.connect(_on_atributos_alterados)
-		if not DadosJogo.instancia.notificacao_celular.is_connected(_on_notificacao_celular):
-			DadosJogo.instancia.notificacao_celular.connect(_on_notificacao_celular)
-		if not DadosJogo.instancia.dia_avancou.is_connected(_on_dia_avancou):
-			DadosJogo.instancia.dia_avancou.connect(_on_dia_avancou)
+	if DadosJogo != null:
+		if not DadosJogo.saldo_alterado.is_connected(_on_saldo_alterado):
+			DadosJogo.saldo_alterado.connect(_on_saldo_alterado)
+		if not DadosJogo.inventario_atualizado.is_connected(_on_inventario_atualizado):
+			DadosJogo.inventario_atualizado.connect(_on_inventario_atualizado)
+		if not DadosJogo.atributos_alterados.is_connected(_on_atributos_alterados):
+			DadosJogo.atributos_alterados.connect(_on_atributos_alterados)
+		if not DadosJogo.notificacao_celular.is_connected(_on_notificacao_celular):
+			DadosJogo.notificacao_celular.connect(_on_notificacao_celular)
+		if not DadosJogo.dia_avancou.is_connected(_on_dia_avancou):
+			DadosJogo.dia_avancou.connect(_on_dia_avancou)
 		_atualizar_hud()
 	
 	if CicloDiaNoite.instancia != null:
@@ -391,7 +384,7 @@ func _limpar_tela_interna() -> void:
 
 func _renderizar_tela_atual() -> void:
 	_limpar_tela_interna()
-	if DadosJogo.instancia == null or container_tela_interna == null:
+	if DadosJogo == null or container_tela_interna == null:
 		return
 	
 	match app_atual:
@@ -415,7 +408,7 @@ func _renderizar_tela_atual() -> void:
 # TELA HOME DO CELULAR HORIZONTAL (BARRA FINANCEIRA + GRADE 3x2 LARGA)
 # ==========================================
 func _construir_tela_home() -> void:
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	# Banner superior com resumo financeiro, energia e botão rápido de fechar
 	var card_resumo = PanelContainer.new()
@@ -556,7 +549,7 @@ func _adicionar_cabecalho_app(titulo: String, cor_fundo: Color) -> void:
 # ==========================================
 func _construir_app_inventario() -> void:
 	_adicionar_cabecalho_app("MOCHILA & INVENTÁRIO DA FAZENDA", Color("#25562e"))
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	var hbox_split = HBoxContainer.new()
 	hbox_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -702,7 +695,7 @@ func _construir_app_inventario() -> void:
 # ==========================================
 func _construir_app_financas() -> void:
 	_adicionar_cabecalho_app("FINANÇAS, CAIXA & CRÉDITO RURAL", Color("#253a5e"))
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	var hbox_fin = HBoxContainer.new()
 	hbox_fin.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -834,7 +827,7 @@ func _construir_app_financas() -> void:
 # ==========================================
 func _construir_app_mercado() -> void:
 	_adicionar_cabecalho_app("AGROSHOP — INSUMOS & SEMENTES (ENTREGA EM 1 DIA)", Color("#752438"))
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -898,7 +891,7 @@ func _construir_app_mercado() -> void:
 # ==========================================
 func _construir_app_encomendas() -> void:
 	_adicionar_cabecalho_app("CONTRATOS DE ENCOMENDAS & EXPORTAÇÃO", Color("#3c5e8b"))
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -972,7 +965,7 @@ func _construir_app_encomendas() -> void:
 # ==========================================
 func _construir_app_artesanal() -> void:
 	_adicionar_cabecalho_app("AGROINDÚSTRIA CAIPIRA & MANUFATURA", Color("#4d2b32"))
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1046,7 +1039,7 @@ func _construir_app_artesanal() -> void:
 # ==========================================
 func _construir_app_clima() -> void:
 	_adicionar_cabecalho_app("BIOMA CERRADO, CLIMA EMBRAPA & ROTINA", Color("#394a50"))
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	
 	var hbox_clima = HBoxContainer.new()
 	hbox_clima.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1118,7 +1111,7 @@ func _construir_app_clima() -> void:
 # UTILITÁRIOS DE ESTILO E ATUALIZAÇÃO
 # ==========================================
 func _atualizar_hud() -> void:
-	var dj = DadosJogo.instancia
+	var dj = DadosJogo
 	if dj == null:
 		return
 	if label_hud_saldo != null:

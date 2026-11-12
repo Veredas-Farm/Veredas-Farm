@@ -14,7 +14,6 @@ var active_style = StyleBoxFlat.new()
 var fonte_pixel: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
 
 func _ready() -> void:
-	_garantir_dados_jogo()
 	_setup_styles()
 	_create_slots()
 	_criar_label_item_ativo()
@@ -24,18 +23,12 @@ func _ready() -> void:
 	background_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	background_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 16)
 	
-	if DadosJogo.instancia != null:
-		DadosJogo.instancia.inventario_atualizado.connect(_sincronizar_com_dados)
-		DadosJogo.instancia.slot_ativo_alterado.connect(_on_slot_ativo_alterado)
+	if DadosJogo != null:
+		DadosJogo.inventario_atualizado.connect(_sincronizar_com_dados)
+		DadosJogo.slot_ativo_alterado.connect(_on_slot_ativo_alterado)
 	
 	select_slot(0)
 	_sincronizar_com_dados()
-
-func _garantir_dados_jogo() -> void:
-	if DadosJogo.instancia == null:
-		var node = DadosJogo.new()
-		node.name = "DadosJogo"
-		get_tree().root.call_deferred("add_child", node)
 
 func _setup_styles() -> void:
 	# Fundo da barra na paleta rústica de spritesheet.png (#151d28 / #341c27)
@@ -100,9 +93,9 @@ func _create_slots() -> void:
 			if ev is InputEventMouseButton and ev.pressed:
 				if ev.button_index == MOUSE_BUTTON_LEFT:
 					select_slot(idx_capturado)
-				elif ev.button_index == MOUSE_BUTTON_RIGHT and DadosJogo.instancia != null:
+				elif ev.button_index == MOUSE_BUTTON_RIGHT and DadosJogo != null:
 					select_slot(idx_capturado)
-					var msg = DadosJogo.instancia.usar_item_slot_ativo()
+					var msg = DadosJogo.usar_item_slot_ativo()
 					if label_item_ativo != null and msg != "":
 						label_item_ativo.text = msg
 		)
@@ -157,8 +150,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_0:
 			select_slot(9)
 		elif event.keycode == KEY_E or event.keycode == KEY_F:
-			if DadosJogo.instancia != null:
-				var msg = DadosJogo.instancia.usar_item_slot_ativo()
+			if DadosJogo != null:
+				var msg = DadosJogo.usar_item_slot_ativo()
 				if label_item_ativo != null and msg != "":
 					label_item_ativo.text = msg
 
@@ -172,8 +165,8 @@ func select_slot(index: int) -> void:
 	var current_panel = slots[active_slot_index]["panel"]
 	current_panel.add_theme_stylebox_override("panel", active_style)
 	
-	if DadosJogo.instancia != null and DadosJogo.instancia.slot_ativo != index:
-		DadosJogo.instancia.selecionar_slot(index)
+	if DadosJogo != null and DadosJogo.slot_ativo != index:
+		DadosJogo.selecionar_slot(index)
 	_atualizar_texto_item_ativo()
 
 func _on_slot_ativo_alterado(indice: int) -> void:
@@ -181,27 +174,27 @@ func _on_slot_ativo_alterado(indice: int) -> void:
 		select_slot(indice)
 
 func _sincronizar_com_dados() -> void:
-	if DadosJogo.instancia == null:
+	if DadosJogo == null:
 		return
-	for i in range(min(10, DadosJogo.instancia.slots.size())):
-		var item_slot = DadosJogo.instancia.slots[i]
+	for i in range(min(10, DadosJogo.slots.size())):
+		var item_slot = DadosJogo.slots[i]
 		var item_id: String = item_slot["id"]
 		var qtd: int = int(item_slot["qtd"])
 		if item_id != "" and qtd > 0:
-			var tex = DadosJogo.instancia.obter_textura_item(item_id)
+			var tex = DadosJogo.obter_textura_item(item_id)
 			update_slot(i, tex, qtd)
 		else:
 			update_slot(i, null, 0)
 	_atualizar_texto_item_ativo()
 
 func _atualizar_texto_item_ativo() -> void:
-	if label_item_ativo == null or DadosJogo.instancia == null:
+	if label_item_ativo == null or DadosJogo == null:
 		return
-	if active_slot_index >= 0 and active_slot_index < DadosJogo.instancia.slots.size():
-		var slot_data = DadosJogo.instancia.slots[active_slot_index]
+	if active_slot_index >= 0 and active_slot_index < DadosJogo.slots.size():
+		var slot_data = DadosJogo.slots[active_slot_index]
 		var item_id: String = slot_data["id"]
 		if item_id != "" and slot_data["qtd"] > 0:
-			var info = DadosJogo.instancia.obter_dados_item(item_id)
+			var info = DadosJogo.obter_dados_item(item_id)
 			var extra = ""
 			if int(info.get("energia_recupera", 0)) > 0:
 				extra = " [E/Clique Dir: Consumir +%d Energia]" % int(info["energia_recupera"])

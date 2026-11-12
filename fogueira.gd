@@ -36,4 +36,3 @@ func _process(delta: float) -> void:
 	tempo += delta * 7.0
 	if luz:
 		luz.energy = 0.85 + (sin(tempo) * 0.08) + (sin(tempo * 2.7) * 0.04)
-

@@ -1,4 +1,3 @@
-class_name DadosJogo
 extends Node
 
 ## Sistema Central de Itens, Inventário, Atributos (Energia/Sono),
@@ -448,12 +447,10 @@ var contratos_encomendas: Array = [
 
 var _cache_texturas: Dictionary = {}
 
-func _enter_tree() -> void:
-	instancia = self
-
 func _ready() -> void:
 	_inicializar_inventario()
 	registrar_transacao("Saldo inicial da propriedade: R$ %d" % saldo_reais)
+	
 
 func _inicializar_inventario() -> void:
 	slots.clear()
@@ -774,8 +771,29 @@ func dormir_e_salvar() -> String:
 	notificacao_celular.emit(msg_final)
 	return msg_final
 
+func processar_desmaio(por_sono: bool, por_energia: bool) -> String:
+	# Chama dormir_e_salvar() para avançar o dia, restaurar energia/sono, pagar vendas e entregar correio
+	dormir_e_salvar()
+	
+	var penalidades: PackedStringArray = []
+	
+	# Se desmaiou por sono, perde 4 horas da manhã (acorda às 10:00 em vez de 06:00)
+	if por_sono:
+		if CicloDiaNoite.instancia != null:
+			CicloDiaNoite.instancia.definir_horario(10, 0)
+		penalidades.append("acordou atrasado às 10:00")
+		
+	# Se desmaiou por exaustão física, acorda com apenas 50% da energia
+	if por_energia:
+		energia = energia_maxima * 0.5
+		atributos_alterados.emit(energia, sono)
+		penalidades.append("acordou cansado com 50% de energia")
+		
+	var aviso: String = "Você desmaiou! " + " e ".join(penalidades).capitalize() + "."
+	notificacao_celular.emit(aviso)
+	return aviso
+
 func registrar_transacao(texto: String) -> void:
 	historico_transacoes.push_front("[Dia %d] %s" % [dia_atual, texto])
 	if historico_transacoes.size() > 30:
 		historico_transacoes.resize(30)
-

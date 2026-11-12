@@ -52,4 +52,3 @@ func _coletar() -> void:
 func _on_dia_avancou(_dia: int, _estacao: String, _clima: String) -> void:
 	coletado_hoje = false
 	visible = true
-
