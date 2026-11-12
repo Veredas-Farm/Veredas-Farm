@@ -26,7 +26,7 @@ extends Node2D
 
 @onready var terrain_layer: TileMapLayer = $MapLayers/TerrainLayer
 @onready var fence_layer: TileMapLayer = $MapLayers/FenceLayer
-@onready var buritis_layer: TileMapLayer = $Flora/Buritis
+@onready var buritis_layer: TileMapLayer = $MapLayers/Buritis
 @onready var flora_container: Node2D = $Flora
 @onready var structures_container: Node2D = $Structures
 
@@ -79,7 +79,7 @@ func gerar_clusters(cena: PackedScene, qtd_clusters: int, itens_por_cluster: int
 			continue
 			
 		for i in range(itens_por_cluster):
-			var offset = Vector2(randf_range(-15, 15), randf_range(-15, 15))
+			#var offset = Vector2(randf_range(-15, 15), randf_range(-15, 15))
 			var pos_candidata = centro
 			
 			if eh_posicao_valida(pos_candidata):

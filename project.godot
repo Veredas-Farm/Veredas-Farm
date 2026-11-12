@@ -13,11 +13,6 @@ config_version=5
 config/name="VeredasFarm"
 run/main_scene="res://jogo.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://icon.svg"
-
-[autoload]
-
-godot_mcp_runtime="*res://addons/godot-mcp/runtime_bridge.gd"
 
 [display]
 

@@ -1179,7 +1179,15 @@ region_enabled = true
 region_rect = Rect2(196.125, 4.0629883, 141.75, 132.75)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Shed" unique_id=1232097416]
+visible = false
 polygon = PackedVector2Array(-59, -24, 5, 10, 58, -17, -11, -51)
+
+[node name="OpacityArea" type="Area2D" parent="Structures/Shed" unique_id=1033458854]
+position = Vector2(-193, -418)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Shed/OpacityArea" unique_id=426103254]
+position = Vector2(118, 396)
+polygon = PackedVector2Array(10, -37, 4, -41, 30, -100, 113, -59, 139, -34, 131, -28, 134, 7, 122, -2, 134, 7, 10, -3)
 
 [node name="House" type="StaticBody2D" parent="Structures" unique_id=1259245802]
 y_sort_enabled = true
