@@ -85,7 +85,7 @@ func _processar_acao_secundaria(alvo: Object, pos: Vector2) -> void:
 	if int(info.get("energia_recupera", 0)) > 0:
 		DadosJogo.usar_item_por_id(item_id)
 
-func _processar_caminhada(delta: float) -> void:
+func _processar_caminhada() -> void:
 	DadosJogo.consumir_energia(0.01)
 
 func _verificar_desmaio(energia: float, sono: float) -> void:

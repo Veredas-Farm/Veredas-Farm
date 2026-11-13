@@ -1168,8 +1168,9 @@ script = ExtResource("31_celu")
 
 [node name="DadosJogo" type="Node" parent="." unique_id=1948576888]
 
-[node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024]
+[node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cicl1")
+jogador = NodePath("../Player")
 
 [node name="Structures" type="Node2D" parent="." unique_id=664282454]
 y_sort_enabled = true

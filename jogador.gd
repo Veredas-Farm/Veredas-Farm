@@ -31,7 +31,7 @@ func _ready() -> void:
 	dir_tela = _converter_dir(dir)
 	_atualizar_detector()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if estado != Estado.LIVRE:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -44,9 +44,7 @@ func _physics_process(delta: float) -> void:
 	var pos_antiga: Vector2 = global_position
 
 	if entrada != Vector2.ZERO:
-		dir = entrada
-		dir_tela = _converter_dir(dir)
-		velocity = dir_tela * vel
+		velocity = entrada * vel
 		_atualizar_detector()
 		animar("walk")
 	else:
@@ -56,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if not global_position.is_equal_approx(pos_antiga):
-		andou.emit(delta)
+		andou.emit()
 
 func _converter_dir(direcao: Vector2) -> Vector2:
 	var iso_x: float = direcao.x - direcao.y
