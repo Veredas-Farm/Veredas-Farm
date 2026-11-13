@@ -22,16 +22,14 @@ const TEMPO_DESMAIO: float = 1.5
 var estado: Estado = Estado.LIVRE
 var vel: float = 120.0
 var dir: Vector2 = Vector2.DOWN
-var dir_tela: Vector2 = Vector2.ZERO
 var pos_inicial: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	pos_inicial = global_position
 	ControladorMundo.registrar_jogador(self)
-	dir_tela = _converter_dir(dir)
 	_atualizar_detector()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if estado != Estado.LIVRE:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -44,9 +42,12 @@ func _physics_process(delta: float) -> void:
 	var pos_antiga: Vector2 = global_position
 
 	if entrada != Vector2.ZERO:
-		dir = entrada
-		dir_tela = _converter_dir(dir)
-		velocity = dir_tela * vel
+		if entrada.x != 0 and entrada.y != 0:
+			dir = Vector2(entrada.x * 2.0, entrada.y).normalized()
+		else:
+			dir = entrada
+
+		velocity = dir * vel
 		_atualizar_detector()
 		animar("walk")
 	else:
@@ -56,23 +57,17 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if not global_position.is_equal_approx(pos_antiga):
-		andou.emit(delta)
-
-func _converter_dir(direcao: Vector2) -> Vector2:
-	var iso_x: float = direcao.x - direcao.y
-	var iso_y: float = (direcao.x + direcao.y) * 0.5
-
-	return Vector2(iso_x, iso_y).normalized()
+		andou.emit()
 
 func _atualizar_detector() -> void:
 	if detector == null:
 		return
 
-	detector.target_position = dir_tela * ALCANCE
+	detector.target_position = dir * ALCANCE
 
 func detectar_alvo() -> Dictionary:
 	var alvo: Object = null
-	var pos: Vector2 = global_position + dir_tela * ALCANCE
+	var pos: Vector2 = global_position + dir * ALCANCE
 
 	if detector != null:
 		detector.force_raycast_update()
@@ -166,7 +161,6 @@ func acordar() -> void:
 	estado = Estado.LIVRE
 
 	dir = Vector2.DOWN
-	dir_tela = _converter_dir(dir)
 	_atualizar_detector()
 
 	animar("idle")
