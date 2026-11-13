@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://itemcol001"]
 
-[ext_resource type="Script" path="res://item_coletavel.gd" id="1_icol"]
-[ext_resource type="Texture2D" path="res://assets/Items/pequi.png" id="2_ipng"]
+[ext_resource type="Script" uid="uid://u6ftqfg4ok4d" path="res://scripts/objetos/item_coletavel.gd" id="1_icol"]
+[ext_resource type="Texture2D" uid="uid://dgxafycdkfahb" path="res://assets/Items/pequi.png" id="2_ipng"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_icol"]
 radius = 12.0

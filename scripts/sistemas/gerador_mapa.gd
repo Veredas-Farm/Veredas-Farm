@@ -1,20 +1,20 @@
 extends Node2D
 
 @export_category("Cenas de Árvores")
-@export var cena_arvore_5: PackedScene = preload("res://arvore_5.tscn")
-@export var cena_arvore_6: PackedScene = preload("res://arvore_6.tscn")
-@export var cena_arvore_seca_caida: PackedScene = preload("res://arvore_seca_caida.tscn")
+@export var cena_arvore_5: PackedScene = preload("res://scenes/natureza/arvore_5.tscn")
+@export var cena_arvore_6: PackedScene = preload("res://scenes/natureza/arvore_6.tscn")
+@export var cena_arvore_seca_caida: PackedScene = preload("res://scenes/natureza/arvore_seca_caida.tscn")
 
 @export_category("Cenas de Troncos e Pedras")
-@export var cena_pedra: PackedScene = preload("res://pedra.tscn")
-@export var cena_tronco_caido: PackedScene = preload("res://tronco_caido.tscn")
-@export var cena_tronco_caido2: PackedScene = preload("res://tronco_caido2.tscn")
-@export var cena_tronco_caido3: PackedScene = preload("res://tronco_caido3.tscn")
-@export var cena_tronco_caido4: PackedScene = preload("res://tronco_caido4.tscn")
+@export var cena_pedra: PackedScene = preload("res://scenes/natureza/pedra.tscn")
+@export var cena_tronco_caido: PackedScene = preload("res://scenes/natureza/tronco_caido.tscn")
+@export var cena_tronco_caido2: PackedScene = preload("res://scenes/natureza/tronco_caido2.tscn")
+@export var cena_tronco_caido3: PackedScene = preload("res://scenes/natureza/tronco_caido3.tscn")
+@export var cena_tronco_caido4: PackedScene = preload("res://scenes/natureza/tronco_caido4.tscn")
 
 @export_category("Cenas de Arbustos")
-@export var cena_arbusto: PackedScene = preload("res://arbusto.tscn")
-@export var cena_arbusto_flor: PackedScene = preload("res://arbusto_flor.tscn")
+@export var cena_arbusto: PackedScene = preload("res://scenes/natureza/arbusto.tscn")
+@export var cena_arbusto_flor: PackedScene = preload("res://scenes/natureza/arbusto_flor.tscn")
 
 @export_category("Configuracoes de Spawn")
 @export var limite_min: Vector2 = Vector2(-3000, -3000)

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="VeredasFarm"
-run/main_scene="res://jogo.tscn"
+run/main_scene="uid://b5j7sf6m8aw4j"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]
@@ -30,7 +30,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-mcp/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 
