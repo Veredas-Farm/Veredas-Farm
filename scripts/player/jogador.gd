@@ -36,7 +36,7 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	var entrada: Vector2 = Input.get_vector(
-		"ui_A", "ui_D", "ui_W", "ui_S"
+		"move_left", "move_right", "move_up", "move_down"
 	)
 
 	var pos_antiga: Vector2 = global_position
@@ -85,11 +85,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if estado != Estado.LIVRE:
 		return
 
-	if event.is_action_pressed("acaoPrimaria"):
+	if event.is_action_pressed("use_tool"):
 		var info: Dictionary = detectar_alvo()
 		acao_primaria.emit(info["alvo"], info["pos"])
 
-	elif event.is_action_pressed("acaoSecundaria"):
+	elif event.is_action_pressed("interact"):
 		var info: Dictionary = detectar_alvo()
 		acao_secundaria.emit(info["alvo"], info["pos"])
 
