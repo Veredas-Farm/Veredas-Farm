@@ -1,35 +1,47 @@
+class_name InventoryUI
 extends Control
 
+@export var inventory: InventoryManager
 @onready var slots_container = $Background/Margin/Slots
 @onready var background_panel = $Background
 
 var slots : Array = []
 var active_slot_index : int = 0
-var label_item_ativo : Label
+var active_item_label : Label
 
 # Estilos programáticos na paleta Apollo (spritesheet.png)
 var bg_style = StyleBoxFlat.new()
 var normal_style = StyleBoxFlat.new()
 var active_style = StyleBoxFlat.new()
-var fonte_pixel: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
+var pixel_font: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
 
 func _ready() -> void:
 	_setup_styles()
 	_create_slots()
-	_criar_label_item_ativo()
+	_create_active_item_label()
 	
 	# Força o painel a crescer a partir do centro para os lados
 	background_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	background_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	background_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 16)
 	
-	if DadosJogo != null:
-		DadosJogo.inventario_atualizado.connect(_sincronizar_com_dados)
-		DadosJogo.slot_ativo_alterado.connect(_on_slot_ativo_alterado)
+	if inventory != null:
+		setup_inventory(inventory)
+	else:
+		push_warning("ERRO: InventoryUI não está conectada a um InventoryManager!")
 	
-	select_slot(0)
-	_sincronizar_com_dados()
-
+func setup_inventory(target_inventory: InventoryManager) -> void:
+	inventory = target_inventory
+	if inventory == null:
+		push_warning("InventoryUI sem InventoryManager!")
+	if not inventory.inventory_updated.is_connected(_sync_with_inventory):
+		inventory.inventory_updated.connect(_sync_with_inventory)
+	if not inventory.slot_selected.is_connected(_on_slot_selected):
+		inventory.slot_selected.connect(_on_slot_selected)
+		
+	_on_slot_selected(inventory.selected_slot_index)
+	_sync_with_inventory()
+	
 func _setup_styles() -> void:
 	# Fundo da barra na paleta rústica de spritesheet.png (#151d28 / #341c27)
 	bg_style.bg_color = Color("#151d28e6")
@@ -68,19 +80,19 @@ func _setup_styles() -> void:
 	active_style.corner_radius_bottom_left = 3
 	active_style.corner_radius_bottom_right = 3
 
-func _criar_label_item_ativo() -> void:
-	label_item_ativo = Label.new()
-	label_item_ativo.name = "LabelItemAtivo"
-	label_item_ativo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if fonte_pixel != null:
-		label_item_ativo.add_theme_font_override("font", fonte_pixel)
-	label_item_ativo.add_theme_font_size_override("font_size", 13)
-	label_item_ativo.add_theme_color_override("font_color", Color("#e8c170"))
-	label_item_ativo.add_theme_color_override("font_outline_color", Color("#10141f"))
-	label_item_ativo.add_theme_constant_override("outline_size", 2)
-	add_child(label_item_ativo)
-	label_item_ativo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 72)
-	label_item_ativo.grow_horizontal = Control.GROW_DIRECTION_BOTH
+func _create_active_item_label() -> void:
+	active_item_label = Label.new()
+	active_item_label.name = "LabelItemAtivo"
+	active_item_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if pixel_font != null:
+		active_item_label.add_theme_font_override("font", pixel_font)
+	active_item_label.add_theme_font_size_override("font_size", 13)
+	active_item_label.add_theme_color_override("font_color", Color("#e8c170"))
+	active_item_label.add_theme_color_override("font_outline_color", Color("#10141f"))
+	active_item_label.add_theme_constant_override("outline_size", 2)
+	add_child(active_item_label)
+	active_item_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 72)
+	active_item_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 
 func _create_slots() -> void:
 	for i in range(10):
@@ -90,14 +102,11 @@ func _create_slots() -> void:
 		panel.mouse_filter = Control.MOUSE_FILTER_STOP
 		var idx_capturado = i
 		panel.gui_input.connect(func(ev: InputEvent):
-			if ev is InputEventMouseButton and ev.pressed:
-				if ev.button_index == MOUSE_BUTTON_LEFT:
-					select_slot(idx_capturado)
-				elif ev.button_index == MOUSE_BUTTON_RIGHT and DadosJogo != null:
-					select_slot(idx_capturado)
-					var msg = DadosJogo.usar_item_slot_ativo()
-					if label_item_ativo != null and msg != "":
-						label_item_ativo.text = msg
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				if inventory != null:
+					inventory.select_slot(idx_capturado)
+				else:
+					_on_slot_selected(idx_capturado)
 		)
 		
 		# Ícone do item em pixel art nítida
@@ -114,8 +123,8 @@ func _create_slots() -> void:
 		label_key.text = str((i + 1) % 10)
 		label_key.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		label_key.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-		if fonte_pixel != null:
-			label_key.add_theme_font_override("font", fonte_pixel)
+		if pixel_font != null:
+			label_key.add_theme_font_override("font", pixel_font)
 		label_key.add_theme_font_size_override("font_size", 10)
 		label_key.add_theme_color_override("font_color", Color("#a8b5b2"))
 		label_key.add_theme_color_override("font_outline_color", Color("#10141f"))
@@ -127,8 +136,8 @@ func _create_slots() -> void:
 		label_amount.text = ""
 		label_amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		label_amount.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		if fonte_pixel != null:
-			label_amount.add_theme_font_override("font", fonte_pixel)
+		if pixel_font != null:
+			label_amount.add_theme_font_override("font", pixel_font)
 		label_amount.add_theme_font_size_override("font_size", 11)
 		label_amount.add_theme_color_override("font_color", Color("#ffffff"))
 		label_amount.add_theme_color_override("font_outline_color", Color("#10141f"))
@@ -142,20 +151,7 @@ func _create_slots() -> void:
 			"label": label_amount
 		})
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode >= KEY_1 and event.keycode <= KEY_9:
-			var slot_idx = event.keycode - KEY_1
-			select_slot(slot_idx)
-		elif event.keycode == KEY_0:
-			select_slot(9)
-		elif event.keycode == KEY_E or event.keycode == KEY_F:
-			if DadosJogo != null:
-				var msg = DadosJogo.usar_item_slot_ativo()
-				if label_item_ativo != null and msg != "":
-					label_item_ativo.text = msg
-
-func select_slot(index: int) -> void:
+func _on_slot_selected(index: int) -> void:
 	if index < 0 or index >= slots.size():
 		return
 	var prev_panel = slots[active_slot_index]["panel"]
@@ -165,44 +161,34 @@ func select_slot(index: int) -> void:
 	var current_panel = slots[active_slot_index]["panel"]
 	current_panel.add_theme_stylebox_override("panel", active_style)
 	
-	if DadosJogo != null and DadosJogo.slot_ativo != index:
-		DadosJogo.selecionar_slot(index)
-	_atualizar_texto_item_ativo()
+	_update_active_item_text()
 
-func _on_slot_ativo_alterado(indice: int) -> void:
-	if indice != active_slot_index and indice >= 0 and indice < slots.size():
-		select_slot(indice)
-
-func _sincronizar_com_dados() -> void:
-	if DadosJogo == null:
+func _sync_with_inventory() -> void:
+	if inventory == null:
 		return
-	for i in range(min(10, DadosJogo.slots.size())):
-		var item_slot = DadosJogo.slots[i]
-		var item_id: String = item_slot["id"]
-		var qtd: int = int(item_slot["qtd"])
-		if item_id != "" and qtd > 0:
-			var tex = DadosJogo.obter_textura_item(item_id)
-			update_slot(i, tex, qtd)
+	for i in inventory.slots.size():
+		var stack: ItemStackResource = inventory.slots[i]
+		if stack != null and stack.item != null and stack.amount > 0:
+			update_slot(i, stack.item.icon, stack.amount)
 		else:
 			update_slot(i, null, 0)
-	_atualizar_texto_item_ativo()
+	_update_active_item_text()
 
-func _atualizar_texto_item_ativo() -> void:
-	if label_item_ativo == null or DadosJogo == null:
+func _update_active_item_text() -> void:
+	if inventory == null:
 		return
-	if active_slot_index >= 0 and active_slot_index < DadosJogo.slots.size():
-		var slot_data = DadosJogo.slots[active_slot_index]
-		var item_id: String = slot_data["id"]
-		if item_id != "" and slot_data["qtd"] > 0:
-			var info = DadosJogo.obter_dados_item(item_id)
-			var extra = ""
-			if int(info.get("energia_recupera", 0)) > 0:
-				extra = " [E/Clique Dir: Consumir +%d Energia]" % int(info["energia_recupera"])
-			elif float(info.get("energia_uso", 0)) > 0:
-				extra = " [E: Usar -%d Energia]" % int(info["energia_uso"])
-			label_item_ativo.text = "%s (%s)%s" % [info.get("nome", item_id), info.get("categoria", ""), extra]
-		else:
-			label_item_ativo.text = "Slot Vazio — [C / Tab] Abrir Celular VeredasOS"
+	
+	var stack: ItemStackResource = inventory.slots[active_slot_index]
+	if stack != null and stack.item != null and stack.amount > 0:
+		var item := stack.item
+		var extra := ""
+		if item is ConsumableResource:
+			extra = " [Z/Clique Esq: Restaura +%d Energia]" % int(item.energy_restored)
+		elif item is ToolResource:
+			extra = " [Z/Clique Esq: Consome -%d Energia]" % int(item.energy_cost)
+		active_item_label.text = "%s%s" % [item.display_name, extra]
+	else:
+		active_item_label.text = "Slot Vazio — [C / Tab] Abrir Celular VeredasOS"
 
 func update_slot(index: int, texture: Texture2D, amount: int) -> void:
 	if index < 0 or index >= slots.size():
