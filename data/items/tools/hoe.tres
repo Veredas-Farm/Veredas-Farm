@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ToolResource" format=3 uid="uid://cblsdc04m7qr1"]
+
+[ext_resource type="Texture2D" uid="uid://bjo4l26rok3me" path="res://assets/Items/enxada.png" id="1_hb58r"]
+[ext_resource type="Script" uid="uid://cbinswwmsyhcp" path="res://scripts/resources/items/tool_resource.gd" id="1_n0qsd"]
+
+[resource]
+script = ExtResource("1_n0qsd")
+action_type = 1
+energy_cost = 4.0
+id = &"hoe"
+display_name = "Enxada de Ferro"
+description = "Prepara a terra bruta do Cerrado para o plantio agrícola."
+icon = ExtResource("1_hb58r")
+max_stack = 1
+base_sell_price = 0.0
+base_buy_price = 0.0
+categories = Array[int]([1])
+metadata/_custom_type_script = "uid://cbinswwmsyhcp"

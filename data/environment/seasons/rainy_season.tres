@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SeasonResource" format=3 uid="uid://dvmbsjh4otqif"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_jgkq3"]
+[ext_resource type="Resource" uid="uid://b57w38d2aljcj" path="res://data/environment/weathers/sunny.tres" id="2_c83yg"]
+[ext_resource type="Resource" uid="uid://datx3v5wvwt8j" path="res://data/environment/weathers/rainy.tres" id="2_cpffg"]
+[ext_resource type="Script" uid="uid://eri5e8db6yu2" path="res://scripts/resources/environment/season_resource.gd" id="2_nrsxn"]
+
+[resource]
+script = ExtResource("2_nrsxn")
+base_high_temperature = 35.0
+base_low_temperature = 22.0
+possible_weathers = Dictionary[ExtResource("1_jgkq3"), float]({
+ExtResource("2_c83yg"): 2.0,
+ExtResource("2_cpffg"): 3.0
+})
+metadata/_custom_type_script = "uid://eri5e8db6yu2"

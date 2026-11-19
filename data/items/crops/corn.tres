@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://bhdobgrl726jt"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_55n7v"]
+[ext_resource type="Texture2D" uid="uid://bc7ykk2tfvdub" path="res://assets/Items/milho.png" id="2_3kbpj"]
+[ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/items/crop_resource.gd" id="2_55n7v"]
+[ext_resource type="Texture2D" uid="uid://diclh6lmarifw" path="res://assets/Items/corn_spritesheet.png" id="4_3kbpj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofbq5"]
+atlas = ExtResource("4_3kbpj")
+region = Rect2(131, 70, 32, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjlby"]
+atlas = ExtResource("4_3kbpj")
+region = Rect2(52.5, 125, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akoyv"]
+atlas = ExtResource("4_3kbpj")
+region = Rect2(91, 100, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvtr7"]
+atlas = ExtResource("4_3kbpj")
+region = Rect2(131, 70, 32, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ja82"]
+atlas = ExtResource("4_3kbpj")
+region = Rect2(171.5, 70, 32, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofjt5"]
+atlas = ExtResource("4_3kbpj")
+region = Rect2(212, 91, 32, 64)
+
+[resource]
+script = ExtResource("2_55n7v")
+stage_textures = Dictionary[int, Texture2D]({
+0: SubResource("AtlasTexture_ofbq5"),
+1: SubResource("AtlasTexture_jjlby"),
+2: SubResource("AtlasTexture_akoyv"),
+3: SubResource("AtlasTexture_bvtr7"),
+4: SubResource("AtlasTexture_1ja82"),
+5: SubResource("AtlasTexture_ofjt5")
+})
+days_per_stage = Dictionary[int, int]({
+0: 2,
+1: 2,
+2: 2,
+3: 0,
+4: 0
+})
+min_temperature = 16.0
+max_temperature = 38.0
+is_perennial = true
+self_harvest_yield = 3
+id = &"corn"
+display_name = "Espiga de Milho"
+description = "\"Cresce rápido. Base para ração animal e farinha no moinho.\""
+icon = ExtResource("2_3kbpj")
+base_sell_price = 18.0
+base_buy_price = 8.0
+categories = Array[int]([3])
+metadata/_custom_type_script = "uid://dbwfle4nqpyk1"
