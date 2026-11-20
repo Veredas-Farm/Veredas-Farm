@@ -9,17 +9,17 @@ extends Control
 ## 5. Artesanal (Agroindústria Caipira - Tabela A.1)
 ## 6. Bioma & Rotina (Clima Embrapa, Ecologia do Cerrado e Dormir/Salvar)
 
-var fonte_pixel: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
-var tex_celular_frame: Texture2D = preload("res://assets/UI/celular_frame.png")
-var tex_moeda: Texture2D = preload("res://assets/UI/icone_moeda.png")
+var fonte_pixel: Font = preload("res://old_assets/Fonts/Silkscreen-Regular.ttf")
+var tex_celular_frame: Texture2D = preload("res://old_assets/UI/celular_frame.png")
+var tex_moeda: Texture2D = preload("res://old_assets/UI/icone_moeda.png")
 
 var tex_apps: Dictionary = {
-	"inventario": preload("res://assets/UI/app_inventario.png"),
-	"financas": preload("res://assets/UI/app_financas.png"),
-	"mercado": preload("res://assets/UI/app_mercado.png"),
-	"encomendas": preload("res://assets/UI/app_encomendas.png"),
-	"artesanal": preload("res://assets/UI/app_artesanal.png"),
-	"clima": preload("res://assets/UI/app_clima.png")
+	"inventario": preload("res://old_assets/UI/app_inventario.png"),
+	"financas": preload("res://old_assets/UI/app_financas.png"),
+	"mercado": preload("res://old_assets/UI/app_mercado.png"),
+	"encomendas": preload("res://old_assets/UI/app_encomendas.png"),
+	"artesanal": preload("res://old_assets/UI/app_artesanal.png"),
+	"clima": preload("res://old_assets/UI/app_clima.png")
 }
 
 # Estado do Celular

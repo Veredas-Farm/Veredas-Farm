@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dssvmpenbkgqy"
-path="res://.godot/imported/feijao.png-db9da8fd43e18db21d005797350a52eb.ctex"
+path="res://.godot/imported/feijao.png-e89acc117a0f9a0711ee02c396e2e809.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/feijao.png"
-dest_files=["res://.godot/imported/feijao.png-db9da8fd43e18db21d005797350a52eb.ctex"]
+source_file="res://old_assets/Items/feijao.png"
+dest_files=["res://.godot/imported/feijao.png-e89acc117a0f9a0711ee02c396e2e809.ctex"]
 
 [params]
 

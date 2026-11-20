@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://buudu1voyecy8"
-path="res://.godot/imported/cagaita.png-dba4cbe54b7503916d2467d8e0f1e92f.ctex"
+path="res://.godot/imported/cagaita.png-d5101da375c5423af3b0deadfa3c54c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/cagaita.png"
-dest_files=["res://.godot/imported/cagaita.png-dba4cbe54b7503916d2467d8e0f1e92f.ctex"]
+source_file="res://old_assets/Items/cagaita.png"
+dest_files=["res://.godot/imported/cagaita.png-d5101da375c5423af3b0deadfa3c54c0.ctex"]
 
 [params]
 

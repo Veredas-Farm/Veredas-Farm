@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2spgkb2gu80w"
-path="res://.godot/imported/regador.png-c304ee6c06bd95dca0d53eacae727207.ctex"
+path="res://.godot/imported/regador.png-a5fae2df54a1e5e74c7b91314defb925.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/regador.png"
-dest_files=["res://.godot/imported/regador.png-c304ee6c06bd95dca0d53eacae727207.ctex"]
+source_file="res://old_assets/Items/regador.png"
+dest_files=["res://.godot/imported/regador.png-a5fae2df54a1e5e74c7b91314defb925.ctex"]
 
 [params]
 

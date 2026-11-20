@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8n6k6rfvvpxc"
-path="res://.godot/imported/picareta.png-b27e3259a886a3ae607b67282516d259.ctex"
+path="res://.godot/imported/picareta.png-9bf9e67f61aefa8327341abfa780eb83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/picareta.png"
-dest_files=["res://.godot/imported/picareta.png-b27e3259a886a3ae607b67282516d259.ctex"]
+source_file="res://old_assets/Items/picareta.png"
+dest_files=["res://.godot/imported/picareta.png-9bf9e67f61aefa8327341abfa780eb83.ctex"]
 
 [params]
 

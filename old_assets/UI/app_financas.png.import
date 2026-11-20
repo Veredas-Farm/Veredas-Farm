@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5opmtyo4josk"
-path="res://.godot/imported/app_financas.png-dfbfc6202be14dbfa1b5554c6d5c179b.ctex"
+path="res://.godot/imported/app_financas.png-e0884014bca240dc04b69e4d4971a748.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/app_financas.png"
-dest_files=["res://.godot/imported/app_financas.png-dfbfc6202be14dbfa1b5554c6d5c179b.ctex"]
+source_file="res://old_assets/UI/app_financas.png"
+dest_files=["res://.godot/imported/app_financas.png-e0884014bca240dc04b69e4d4971a748.ctex"]
 
 [params]
 

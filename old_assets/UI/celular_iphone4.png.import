@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dggkm03ybnyls"
-path="res://.godot/imported/celular_iphone4.png-d59bddd0df6eb4ae39f97347888aed46.ctex"
+path="res://.godot/imported/celular_iphone4.png-cae05ce972e3b52298c2f701e432591f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/celular_iphone4.png"
-dest_files=["res://.godot/imported/celular_iphone4.png-d59bddd0df6eb4ae39f97347888aed46.ctex"]
+source_file="res://old_assets/UI/celular_iphone4.png"
+dest_files=["res://.godot/imported/celular_iphone4.png-cae05ce972e3b52298c2f701e432591f.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bevvka0tydhyo"
-path="res://.godot/imported/app_mercado.png-767546423cea3a10e6be660b62c633ee.ctex"
+path="res://.godot/imported/app_mercado.png-bb839e6c24223e0a6ade5f439162acbe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/app_mercado.png"
-dest_files=["res://.godot/imported/app_mercado.png-767546423cea3a10e6be660b62c633ee.ctex"]
+source_file="res://old_assets/UI/app_mercado.png"
+dest_files=["res://.godot/imported/app_mercado.png-bb839e6c24223e0a6ade5f439162acbe.ctex"]
 
 [params]
 

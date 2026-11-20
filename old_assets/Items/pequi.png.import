@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgxafycdkfahb"
-path="res://.godot/imported/pequi.png-05b091d65f145b4e0ae54ff7af786c90.ctex"
+path="res://.godot/imported/pequi.png-77a6e8fd69431b49f177ab3c8d802a4f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/pequi.png"
-dest_files=["res://.godot/imported/pequi.png-05b091d65f145b4e0ae54ff7af786c90.ctex"]
+source_file="res://old_assets/Items/pequi.png"
+dest_files=["res://.godot/imported/pequi.png-77a6e8fd69431b49f177ab3c8d802a4f.ctex"]
 
 [params]
 

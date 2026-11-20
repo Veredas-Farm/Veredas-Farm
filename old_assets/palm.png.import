@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvqiodq7cmr28"
-path="res://.godot/imported/palm.png-0111e32a76f572f417d023b2fe900717.ctex"
+path="res://.godot/imported/palm.png-b44ddf4d22de1f3c21aa7027ccfa3e65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/palm.png"
-dest_files=["res://.godot/imported/palm.png-0111e32a76f572f417d023b2fe900717.ctex"]
+source_file="res://old_assets/palm.png"
+dest_files=["res://.godot/imported/palm.png-b44ddf4d22de1f3c21aa7027ccfa3e65.ctex"]
 
 [params]
 

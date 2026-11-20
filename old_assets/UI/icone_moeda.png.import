@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://87by40scghem"
-path="res://.godot/imported/icone_moeda.png-8567372f5269281b16c6c894c6e8b6fc.ctex"
+path="res://.godot/imported/icone_moeda.png-028fa6bbfe8b37db03047eb57908f6ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/icone_moeda.png"
-dest_files=["res://.godot/imported/icone_moeda.png-8567372f5269281b16c6c894c6e8b6fc.ctex"]
+source_file="res://old_assets/UI/icone_moeda.png"
+dest_files=["res://.godot/imported/icone_moeda.png-028fa6bbfe8b37db03047eb57908f6ab.ctex"]
 
 [params]
 

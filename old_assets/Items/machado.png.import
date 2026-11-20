@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn0o0r5sk2j0b"
-path="res://.godot/imported/machado.png-b13ebc5f961d8978f60ac7cc89ba9b31.ctex"
+path="res://.godot/imported/machado.png-84f16a941996e6868e65170d057bc00e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/machado.png"
-dest_files=["res://.godot/imported/machado.png-b13ebc5f961d8978f60ac7cc89ba9b31.ctex"]
+source_file="res://old_assets/Items/machado.png"
+dest_files=["res://.godot/imported/machado.png-84f16a941996e6868e65170d057bc00e.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7fogetle6085"
-path="res://.godot/imported/fence.png-cf003c5f9606555e475c3a3b0241306a.ctex"
+path="res://.godot/imported/fence.png-2ffd17dc2311ea128a8dbe0083e7fc83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Tilemap/fence.png"
-dest_files=["res://.godot/imported/fence.png-cf003c5f9606555e475c3a3b0241306a.ctex"]
+source_file="res://old_assets/Tilemap/fence.png"
+dest_files=["res://.godot/imported/fence.png-2ffd17dc2311ea128a8dbe0083e7fc83.ctex"]
 
 [params]
 

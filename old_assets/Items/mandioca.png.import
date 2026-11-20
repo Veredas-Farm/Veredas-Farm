@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2bmwjhfqlk8w"
-path="res://.godot/imported/mandioca.png-65251ecf3f5066c1f8aa205e8b07331c.ctex"
+path="res://.godot/imported/mandioca.png-868a09e0cde34671615f628532a0dffd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/mandioca.png"
-dest_files=["res://.godot/imported/mandioca.png-65251ecf3f5066c1f8aa205e8b07331c.ctex"]
+source_file="res://old_assets/Items/mandioca.png"
+dest_files=["res://.godot/imported/mandioca.png-868a09e0cde34671615f628532a0dffd.ctex"]
 
 [params]
 

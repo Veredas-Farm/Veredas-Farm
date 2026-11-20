@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr85deninla6h"
-path="res://.godot/imported/leite.png-adbc53f9af8f029920bb5297ac8886f1.ctex"
+path="res://.godot/imported/leite.png-45cb8e79471923095a3005e6910f425f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/leite.png"
-dest_files=["res://.godot/imported/leite.png-adbc53f9af8f029920bb5297ac8886f1.ctex"]
+source_file="res://old_assets/Items/leite.png"
+dest_files=["res://.godot/imported/leite.png-45cb8e79471923095a3005e6910f425f.ctex"]
 
 [params]
 

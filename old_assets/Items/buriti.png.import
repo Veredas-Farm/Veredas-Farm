@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://502sps0fp6nm"
-path="res://.godot/imported/buriti.png-31ed5567ae56b2a431125f73bdd7f7d6.ctex"
+path="res://.godot/imported/buriti.png-b189d8fd2e211682f37a7f1dd2c8ee26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/buriti.png"
-dest_files=["res://.godot/imported/buriti.png-31ed5567ae56b2a431125f73bdd7f7d6.ctex"]
+source_file="res://old_assets/Items/buriti.png"
+dest_files=["res://.godot/imported/buriti.png-b189d8fd2e211682f37a7f1dd2c8ee26.ctex"]
 
 [params]
 

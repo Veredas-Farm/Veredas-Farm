@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhjb3xeb2arnr"
-path="res://.godot/imported/soja.png-07ea1b8a2aa4fe4c511f6eec16840891.ctex"
+path="res://.godot/imported/soja.png-4e4da8d8d97584dda569d26424f12e95.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/soja.png"
-dest_files=["res://.godot/imported/soja.png-07ea1b8a2aa4fe4c511f6eec16840891.ctex"]
+source_file="res://old_assets/Items/soja.png"
+dest_files=["res://.godot/imported/soja.png-4e4da8d8d97584dda569d26424f12e95.ctex"]
 
 [params]
 

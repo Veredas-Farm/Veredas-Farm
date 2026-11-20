@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmyf531g2nnd6"
-path="res://.godot/imported/castanha_baru.png-4e9090cb6c90945822d58644cc7ba29c.ctex"
+path="res://.godot/imported/castanha_baru.png-42fcea5abd62333fac903ff347a3ef57.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/castanha_baru.png"
-dest_files=["res://.godot/imported/castanha_baru.png-4e9090cb6c90945822d58644cc7ba29c.ctex"]
+source_file="res://old_assets/Items/castanha_baru.png"
+dest_files=["res://.godot/imported/castanha_baru.png-42fcea5abd62333fac903ff347a3ef57.ctex"]
 
 [params]
 

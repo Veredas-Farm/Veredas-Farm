@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bmxggcmds6joe"
-path="res://.godot/imported/PressStart2P-Regular.ttf-3ffa6a226477e305c9c8221e2beda0d9.fontdata"
+path="res://.godot/imported/PressStart2P-Regular.ttf-adb13cfb3e2b727fa971e87c5e7e1af7.fontdata"
 
 [deps]
 
-source_file="res://assets/Fonts/PressStart2P-Regular.ttf"
-dest_files=["res://.godot/imported/PressStart2P-Regular.ttf-3ffa6a226477e305c9c8221e2beda0d9.fontdata"]
+source_file="res://old_assets/Fonts/PressStart2P-Regular.ttf"
+dest_files=["res://.godot/imported/PressStart2P-Regular.ttf-adb13cfb3e2b727fa971e87c5e7e1af7.fontdata"]
 
 [params]
 

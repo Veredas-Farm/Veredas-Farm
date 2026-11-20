@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbe0a7cvkpgdk"
-path="res://.godot/imported/mel_silvestre.png-020c663c7ac0a21ea27c60dbe98b3545.ctex"
+path="res://.godot/imported/mel_silvestre.png-377e34135f3bdd1247d6518ebdc1ff6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/mel_silvestre.png"
-dest_files=["res://.godot/imported/mel_silvestre.png-020c663c7ac0a21ea27c60dbe98b3545.ctex"]
+source_file="res://old_assets/Items/mel_silvestre.png"
+dest_files=["res://.godot/imported/mel_silvestre.png-377e34135f3bdd1247d6518ebdc1ff6a.ctex"]
 
 [params]
 

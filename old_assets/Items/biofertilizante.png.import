@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv08iahosgvvj"
-path="res://.godot/imported/biofertilizante.png-762be42858590070647d8a379637221c.ctex"
+path="res://.godot/imported/biofertilizante.png-3d0d21df20b2a22e53476540aec976c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/biofertilizante.png"
-dest_files=["res://.godot/imported/biofertilizante.png-762be42858590070647d8a379637221c.ctex"]
+source_file="res://old_assets/Items/biofertilizante.png"
+dest_files=["res://.godot/imported/biofertilizante.png-3d0d21df20b2a22e53476540aec976c8.ctex"]
 
 [params]
 

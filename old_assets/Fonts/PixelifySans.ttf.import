@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://b08or78ijmrpc"
-path="res://.godot/imported/PixelifySans.ttf-7243c2295232b45eef7f9b4009ddc087.fontdata"
+path="res://.godot/imported/PixelifySans.ttf-9ec0f51b801f8b65b5e13cd6a1ac2c1a.fontdata"
 
 [deps]
 
-source_file="res://assets/Fonts/PixelifySans.ttf"
-dest_files=["res://.godot/imported/PixelifySans.ttf-7243c2295232b45eef7f9b4009ddc087.fontdata"]
+source_file="res://old_assets/Fonts/PixelifySans.ttf"
+dest_files=["res://.godot/imported/PixelifySans.ttf-9ec0f51b801f8b65b5e13cd6a1ac2c1a.fontdata"]
 
 [params]
 

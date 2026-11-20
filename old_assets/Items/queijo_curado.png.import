@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dahoodf1wdobn"
-path="res://.godot/imported/queijo_curado.png-99322108a823dcb8e03af765430e108d.ctex"
+path="res://.godot/imported/queijo_curado.png-2d3225accb4f1033a3329a3b6af54751.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/queijo_curado.png"
-dest_files=["res://.godot/imported/queijo_curado.png-99322108a823dcb8e03af765430e108d.ctex"]
+source_file="res://old_assets/Items/queijo_curado.png"
+dest_files=["res://.godot/imported/queijo_curado.png-2d3225accb4f1033a3329a3b6af54751.ctex"]
 
 [params]
 

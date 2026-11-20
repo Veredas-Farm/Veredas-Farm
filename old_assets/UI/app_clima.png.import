@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddh3utxodhkeu"
-path="res://.godot/imported/app_clima.png-5e4563eaef22c57383dd1c3910401a7e.ctex"
+path="res://.godot/imported/app_clima.png-0c8c8000028e81bc7c0582c0cfb94712.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/app_clima.png"
-dest_files=["res://.godot/imported/app_clima.png-5e4563eaef22c57383dd1c3910401a7e.ctex"]
+source_file="res://old_assets/UI/app_clima.png"
+dest_files=["res://.godot/imported/app_clima.png-0c8c8000028e81bc7c0582c0cfb94712.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpfid8fafnayd"
-path="res://.godot/imported/doce_compota.png-fcb456d1c275ec5d58aaf78a91bc5c2d.ctex"
+path="res://.godot/imported/doce_compota.png-cce21cc52c08345d40c099ca430ca4c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/doce_compota.png"
-dest_files=["res://.godot/imported/doce_compota.png-fcb456d1c275ec5d58aaf78a91bc5c2d.ctex"]
+source_file="res://old_assets/Items/doce_compota.png"
+dest_files=["res://.godot/imported/doce_compota.png-cce21cc52c08345d40c099ca430ca4c0.ctex"]
 
 [params]
 

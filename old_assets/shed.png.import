@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://w1cuhx3apxun"
-path="res://.godot/imported/shed.png-14e3aec6d678646242e990f7a39b1ace.ctex"
+path="res://.godot/imported/shed.png-4da1c40600f43588e5e98106a3121ac1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/shed.png"
-dest_files=["res://.godot/imported/shed.png-14e3aec6d678646242e990f7a39b1ace.ctex"]
+source_file="res://old_assets/shed.png"
+dest_files=["res://.godot/imported/shed.png-4da1c40600f43588e5e98106a3121ac1.ctex"]
 
 [params]
 

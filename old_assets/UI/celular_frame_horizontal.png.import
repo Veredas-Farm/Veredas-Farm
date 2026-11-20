@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlpwycrs6vnrc"
-path="res://.godot/imported/celular_frame_horizontal.png-ec7f493c105f9ebc3446d261dc8ab2e5.ctex"
+path="res://.godot/imported/celular_frame_horizontal.png-079db111f7af5552472c429366b5274a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/celular_frame_horizontal.png"
-dest_files=["res://.godot/imported/celular_frame_horizontal.png-ec7f493c105f9ebc3446d261dc8ab2e5.ctex"]
+source_file="res://old_assets/UI/celular_frame_horizontal.png"
+dest_files=["res://.godot/imported/celular_frame_horizontal.png-079db111f7af5552472c429366b5274a.ctex"]
 
 [params]
 

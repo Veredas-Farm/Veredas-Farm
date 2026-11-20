@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br3kgakpiuj35"
-path="res://.godot/imported/abobora.png-14f4b5cf23ddfd598aab84bb30b540b8.ctex"
+path="res://.godot/imported/abobora.png-4e824ce20d54c5fb8120d32c98911d39.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/abobora.png"
-dest_files=["res://.godot/imported/abobora.png-14f4b5cf23ddfd598aab84bb30b540b8.ctex"]
+source_file="res://old_assets/Items/abobora.png"
+dest_files=["res://.godot/imported/abobora.png-4e824ce20d54c5fb8120d32c98911d39.ctex"]
 
 [params]
 

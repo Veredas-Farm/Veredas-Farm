@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg3lcw0a54jdq"
-path="res://.godot/imported/arvore_seca_caida.png-7dbae429f9aa1c07b6650b57598c26dc.ctex"
+path="res://.godot/imported/arvore_seca_caida.png-9cbc3887f4a691f0bdf97053c0abe8a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Green trees/arvore_seca_caida.png"
-dest_files=["res://.godot/imported/arvore_seca_caida.png-7dbae429f9aa1c07b6650b57598c26dc.ctex"]
+source_file="res://old_assets/Green trees/arvore_seca_caida.png"
+dest_files=["res://.godot/imported/arvore_seca_caida.png-9cbc3887f4a691f0bdf97053c0abe8a9.ctex"]
 
 [params]
 

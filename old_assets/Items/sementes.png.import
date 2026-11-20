@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bceckkadygqws"
-path="res://.godot/imported/sementes.png-4864842c1cb5b5a20c11ba9931ae9e66.ctex"
+path="res://.godot/imported/sementes.png-4c6a18cf84e7135db0db84df64e284a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/sementes.png"
-dest_files=["res://.godot/imported/sementes.png-4864842c1cb5b5a20c11ba9931ae9e66.ctex"]
+source_file="res://old_assets/Items/sementes.png"
+dest_files=["res://.godot/imported/sementes.png-4c6a18cf84e7135db0db84df64e284a9.ctex"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://c8ac03qhdjgbs"
-path="res://.godot/imported/veredas_indie1.mp3-88c2a98fa4bcd78568950c7c0d50f05c.mp3str"
+path="res://.godot/imported/veredas_indie1.mp3-7214e1799ef98cb8d0fe237b768c4c1d.mp3str"
 
 [deps]
 
-source_file="res://assets/Music/veredas_indie1.mp3"
-dest_files=["res://.godot/imported/veredas_indie1.mp3-88c2a98fa4bcd78568950c7c0d50f05c.mp3str"]
+source_file="res://old_assets/Music/veredas_indie1.mp3"
+dest_files=["res://.godot/imported/veredas_indie1.mp3-7214e1799ef98cb8d0fe237b768c4c1d.mp3str"]
 
 [params]
 

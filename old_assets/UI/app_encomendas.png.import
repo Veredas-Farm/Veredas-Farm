@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba7egqmggu5l8"
-path="res://.godot/imported/app_encomendas.png-41ab50b436559e4aa5c9159083c4e840.ctex"
+path="res://.godot/imported/app_encomendas.png-b0b2b65b4222c574123cf6e3a39941dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/app_encomendas.png"
-dest_files=["res://.godot/imported/app_encomendas.png-41ab50b436559e4aa5c9159083c4e840.ctex"]
+source_file="res://old_assets/UI/app_encomendas.png"
+dest_files=["res://.godot/imported/app_encomendas.png-b0b2b65b4222c574123cf6e3a39941dd.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc7ykk2tfvdub"
-path="res://.godot/imported/milho.png-7aa8c0772d51205c787a3d1a3a9cb81d.ctex"
+path="res://.godot/imported/milho.png-8e652168022f0669c3629f7d8703945b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Items/milho.png"
-dest_files=["res://.godot/imported/milho.png-7aa8c0772d51205c787a3d1a3a9cb81d.ctex"]
+source_file="res://old_assets/Items/milho.png"
+dest_files=["res://.godot/imported/milho.png-8e652168022f0669c3629f7d8703945b.ctex"]
 
 [params]
 

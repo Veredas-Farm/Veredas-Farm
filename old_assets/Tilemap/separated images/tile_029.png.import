@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjk4a1ahw4ax7"
-path="res://.godot/imported/tile_029.png-8c1666839a1d373c2ea422c8da22567f.ctex"
+path="res://.godot/imported/tile_029.png-10e4540328aa296cd1d7725f22fb360d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Tilemap/separated images/tile_029.png"
-dest_files=["res://.godot/imported/tile_029.png-8c1666839a1d373c2ea422c8da22567f.ctex"]
+source_file="res://old_assets/Tilemap/separated images/tile_029.png"
+dest_files=["res://.godot/imported/tile_029.png-10e4540328aa296cd1d7725f22fb360d.ctex"]
 
 [params]
 
