@@ -13,7 +13,7 @@ var active_item_label : Label
 var bg_style = StyleBoxFlat.new()
 var normal_style = StyleBoxFlat.new()
 var active_style = StyleBoxFlat.new()
-var pixel_font: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
+var pixel_font: Font = preload("res://old_assets/Fonts/Silkscreen-Regular.ttf")
 
 func _ready() -> void:
 	_setup_styles()

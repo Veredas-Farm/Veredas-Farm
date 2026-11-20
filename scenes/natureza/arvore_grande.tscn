@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfwu1s4yvxnre"]
 
-[ext_resource type="Texture2D" uid="uid://hlf8h8hi4rqn" path="res://assets/Green trees/arvore_baru.png" id="1_arvg1"]
+[ext_resource type="Texture2D" uid="uid://hlf8h8hi4rqn" path="res://old_assets/Green trees/arvore_baru.png" id="1_arvg1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arvg"]
 size = Vector2(34, 18)

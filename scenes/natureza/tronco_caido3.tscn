@@ -1,19 +1,18 @@
 [gd_scene format=3 uid="uid://carroca001"]
 
-[ext_resource type="Texture2D" path="res://assets/Tilemap/separated images/tile_050.png" id="1_car01"]
+[ext_resource type="Texture2D" uid="uid://cmuvicl13que8" path="res://old_assets/Tilemap/separated images/tile_050.png" id="1_etiu2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_car"]
 size = Vector2(26, 14)
 
-[node name="Carroca" type="StaticBody2D"]
+[node name="Carroca" type="StaticBody2D" unique_id=1538988095]
 y_sort_enabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818046709]
 texture_filter = 1
 position = Vector2(0, -6)
-texture = ExtResource("1_car01")
+texture = ExtResource("1_etiu2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309033959]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_car")
-

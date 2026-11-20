@@ -5,6 +5,7 @@ signal inventory_updated
 signal slot_selected(index: int)
 
 @export var max_slots: int = 10
+@export var is_hotbar: bool = false
 
 var slots: Array[ItemStackResource] = []
 var selected_slot_index: int = 0
@@ -13,7 +14,7 @@ func _ready() -> void:
 	slots.resize(max_slots)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
+	if event is InputEventKey and event.pressed and not event.echo and is_hotbar:
 		# Teclas numéricas superiores (1 a 9 e 0)
 		if event.keycode >= KEY_1 and event.keycode <= KEY_9:
 			select_slot(event.keycode - KEY_1)
@@ -94,4 +95,25 @@ func has_item(item: ItemResource, amount: int = 1) -> bool:
 			total += stack.amount
 			if total >= amount:
 				return true
+	return false
+	
+func transfer_slot_to(slot_index: int, target_inventory: InventoryManager, amount: int = -1) -> bool:
+	if target_inventory == null or slot_index < 0 or slot_index >= max_slots:
+		return false
+		
+	var stack := slots[slot_index]
+	if stack == null or stack.item == null or stack.amount <= 0:
+		return false
+		
+	var qty_to_move := stack.amount if amount < 0 else mini(amount, stack.amount)
+	if qty_to_move <= 0:
+		return false
+		
+	if target_inventory.add_item(stack.item, qty_to_move):
+		stack.amount -= qty_to_move
+		if stack.amount <= 0:
+			slots[slot_index] = null
+		inventory_updated.emit()
+		return true
+		
 	return false

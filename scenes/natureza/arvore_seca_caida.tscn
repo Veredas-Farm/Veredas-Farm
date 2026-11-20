@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rvseca001"]
 
-[ext_resource type="Texture2D" uid="uid://cg3lcw0a54jdq" path="res://assets/Green trees/arvore_seca_caida.png" id="1_seca"]
+[ext_resource type="Texture2D" uid="uid://cg3lcw0a54jdq" path="res://old_assets/Green trees/arvore_seca_caida.png" id="1_seca"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_seca"]
 radius = 7.0

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ToolResource" format=3 uid="uid://cblsdc04m7qr1"]
 
-[ext_resource type="Texture2D" uid="uid://bjo4l26rok3me" path="res://assets/Items/enxada.png" id="1_hb58r"]
+[ext_resource type="Texture2D" uid="uid://bjo4l26rok3me" path="res://old_assets/Items/enxada.png" id="1_hb58r"]
 [ext_resource type="Script" uid="uid://cbinswwmsyhcp" path="res://scripts/resources/items/tool_resource.gd" id="1_n0qsd"]
 
 [resource]

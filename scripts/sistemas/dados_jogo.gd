@@ -46,7 +46,7 @@ var catalogo_itens: Dictionary = {
 	"enxada": {
 		"nome": "Enxada de Ferro",
 		"categoria": "Ferramenta",
-		"icone": "res://assets/Items/enxada.png",
+		"icone": "res://old_assets/Items/enxada.png",
 		"preco_venda": 0,
 		"preco_compra": 80,
 		"energia_uso": 4.0,
@@ -56,7 +56,7 @@ var catalogo_itens: Dictionary = {
 	"regador": {
 		"nome": "Regador de Zinco",
 		"categoria": "Ferramenta",
-		"icone": "res://assets/Items/regador.png",
+		"icone": "res://old_assets/Items/regador.png",
 		"preco_venda": 0,
 		"preco_compra": 75,
 		"energia_uso": 3.0,
@@ -66,7 +66,7 @@ var catalogo_itens: Dictionary = {
 	"machado": {
 		"nome": "Machado Caipira",
 		"categoria": "Ferramenta",
-		"icone": "res://assets/Items/machado.png",
+		"icone": "res://old_assets/Items/machado.png",
 		"preco_venda": 0,
 		"preco_compra": 95,
 		"energia_uso": 5.0,
@@ -76,7 +76,7 @@ var catalogo_itens: Dictionary = {
 	"picareta": {
 		"nome": "Picareta de Aço",
 		"categoria": "Ferramenta",
-		"icone": "res://assets/Items/picareta.png",
+		"icone": "res://old_assets/Items/picareta.png",
 		"preco_venda": 0,
 		"preco_compra": 95,
 		"energia_uso": 5.0,
@@ -86,7 +86,7 @@ var catalogo_itens: Dictionary = {
 	"foice": {
 		"nome": "Foice de Roçar",
 		"categoria": "Ferramenta",
-		"icone": "res://assets/Items/foice.png",
+		"icone": "res://old_assets/Items/foice.png",
 		"preco_venda": 0,
 		"preco_compra": 70,
 		"energia_uso": 3.0,
@@ -97,7 +97,7 @@ var catalogo_itens: Dictionary = {
 	"pequi": {
 		"nome": "Pequi do Cerrado",
 		"categoria": "Extrativismo",
-		"icone": "res://assets/Items/pequi.png",
+		"icone": "res://old_assets/Items/pequi.png",
 		"preco_venda": 28,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -107,7 +107,7 @@ var catalogo_itens: Dictionary = {
 	"castanha_baru": {
 		"nome": "Castanha de Baru",
 		"categoria": "Extrativismo",
-		"icone": "res://assets/Items/castanha_baru.png",
+		"icone": "res://old_assets/Items/castanha_baru.png",
 		"preco_venda": 36,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -117,7 +117,7 @@ var catalogo_itens: Dictionary = {
 	"cagaita": {
 		"nome": "Cagaita Silvestre",
 		"categoria": "Extrativismo",
-		"icone": "res://assets/Items/cagaita.png",
+		"icone": "res://old_assets/Items/cagaita.png",
 		"preco_venda": 22,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -127,7 +127,7 @@ var catalogo_itens: Dictionary = {
 	"buriti": {
 		"nome": "Fruto de Buriti",
 		"categoria": "Extrativismo",
-		"icone": "res://assets/Items/buriti.png",
+		"icone": "res://old_assets/Items/buriti.png",
 		"preco_venda": 30,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -138,7 +138,7 @@ var catalogo_itens: Dictionary = {
 	"milho": {
 		"nome": "Espiga de Milho",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/milho.png",
+		"icone": "res://old_assets/Items/milho.png",
 		"preco_venda": 18,
 		"preco_compra": 8,
 		"energia_uso": 0.0,
@@ -148,7 +148,7 @@ var catalogo_itens: Dictionary = {
 	"feijao": {
 		"nome": "Feijão da Roça",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/feijao.png",
+		"icone": "res://old_assets/Items/feijao.png",
 		"preco_venda": 24,
 		"preco_compra": 10,
 		"energia_uso": 0.0,
@@ -158,7 +158,7 @@ var catalogo_itens: Dictionary = {
 	"mandioca": {
 		"nome": "Raiz de Mandioca",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/mandioca.png",
+		"icone": "res://old_assets/Items/mandioca.png",
 		"preco_venda": 32,
 		"preco_compra": 12,
 		"energia_uso": 0.0,
@@ -168,7 +168,7 @@ var catalogo_itens: Dictionary = {
 	"arroz": {
 		"nome": "Feixe de Arroz",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/arroz.png",
+		"icone": "res://old_assets/Items/arroz.png",
 		"preco_venda": 26,
 		"preco_compra": 11,
 		"energia_uso": 0.0,
@@ -178,7 +178,7 @@ var catalogo_itens: Dictionary = {
 	"cana": {
 		"nome": "Cana-de-Açúcar",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/cana.png",
+		"icone": "res://old_assets/Items/cana.png",
 		"preco_venda": 28,
 		"preco_compra": 12,
 		"energia_uso": 0.0,
@@ -188,7 +188,7 @@ var catalogo_itens: Dictionary = {
 	"abobora": {
 		"nome": "Abóbora Cabotiá",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/abobora.png",
+		"icone": "res://old_assets/Items/abobora.png",
 		"preco_venda": 34,
 		"preco_compra": 14,
 		"energia_uso": 0.0,
@@ -198,7 +198,7 @@ var catalogo_itens: Dictionary = {
 	"melancia": {
 		"nome": "Melancia de Verão",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/melancia.png",
+		"icone": "res://old_assets/Items/melancia.png",
 		"preco_venda": 42,
 		"preco_compra": 16,
 		"energia_uso": 0.0,
@@ -208,7 +208,7 @@ var catalogo_itens: Dictionary = {
 	"soja": {
 		"nome": "Soja em Grãos",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/soja.png",
+		"icone": "res://old_assets/Items/soja.png",
 		"preco_venda": 50,
 		"preco_compra": 20,
 		"energia_uso": 0.0,
@@ -218,7 +218,7 @@ var catalogo_itens: Dictionary = {
 	"capim": {
 		"nome": "Capim Forrageiro",
 		"categoria": "Lavoura",
-		"icone": "res://assets/Items/capim.png",
+		"icone": "res://old_assets/Items/capim.png",
 		"preco_venda": 12,
 		"preco_compra": 5,
 		"energia_uso": 0.0,
@@ -228,7 +228,7 @@ var catalogo_itens: Dictionary = {
 	"sementes": {
 		"nome": "Sementes da Cooperativa",
 		"categoria": "Insumo",
-		"icone": "res://assets/Items/sementes.png",
+		"icone": "res://old_assets/Items/sementes.png",
 		"preco_venda": 10,
 		"preco_compra": 15,
 		"energia_uso": 2.0,
@@ -239,7 +239,7 @@ var catalogo_itens: Dictionary = {
 	"ovos": {
 		"nome": "Ovos Caipiras",
 		"categoria": "Pecuária",
-		"icone": "res://assets/Items/ovos.png",
+		"icone": "res://old_assets/Items/ovos.png",
 		"preco_venda": 22,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -249,7 +249,7 @@ var catalogo_itens: Dictionary = {
 	"leite": {
 		"nome": "Leite Fresco",
 		"categoria": "Pecuária",
-		"icone": "res://assets/Items/leite.png",
+		"icone": "res://old_assets/Items/leite.png",
 		"preco_venda": 26,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -259,7 +259,7 @@ var catalogo_itens: Dictionary = {
 	"queijo_curado": {
 		"nome": "Queijo Minas Curado",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/queijo_curado.png",
+		"icone": "res://old_assets/Items/queijo_curado.png",
 		"preco_venda": 80,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -269,7 +269,7 @@ var catalogo_itens: Dictionary = {
 	"rapadura": {
 		"nome": "Rapadura do Engenho",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/rapadura.png",
+		"icone": "res://old_assets/Items/rapadura.png",
 		"preco_venda": 65,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -279,7 +279,7 @@ var catalogo_itens: Dictionary = {
 	"cachaca": {
 		"nome": "Cachaça da Vereda",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/cachaca.png",
+		"icone": "res://old_assets/Items/cachaca.png",
 		"preco_venda": 115,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -289,7 +289,7 @@ var catalogo_itens: Dictionary = {
 	"mel_silvestre": {
 		"nome": "Mel de Abelha Nativa",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/mel_silvestre.png",
+		"icone": "res://old_assets/Items/mel_silvestre.png",
 		"preco_venda": 90,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -299,7 +299,7 @@ var catalogo_itens: Dictionary = {
 	"linguica_curada": {
 		"nome": "Linguiça Caipira Curada",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/linguica_curada.png",
+		"icone": "res://old_assets/Items/linguica_curada.png",
 		"preco_venda": 95,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -309,7 +309,7 @@ var catalogo_itens: Dictionary = {
 	"doce_compota": {
 		"nome": "Doce em Compota",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/doce_compota.png",
+		"icone": "res://old_assets/Items/doce_compota.png",
 		"preco_venda": 85,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -319,7 +319,7 @@ var catalogo_itens: Dictionary = {
 	"farinha_mandioca": {
 		"nome": "Farinha de Mandioca",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/farinha_mandioca.png",
+		"icone": "res://old_assets/Items/farinha_mandioca.png",
 		"preco_venda": 60,
 		"preco_compra": 0,
 		"energia_uso": 0.0,
@@ -329,7 +329,7 @@ var catalogo_itens: Dictionary = {
 	"biofertilizante": {
 		"nome": "Biofertilizante Orgânico",
 		"categoria": "Agroindústria",
-		"icone": "res://assets/Items/biofertilizante.png",
+		"icone": "res://old_assets/Items/biofertilizante.png",
 		"preco_venda": 40,
 		"preco_compra": 25,
 		"energia_uso": 2.0,

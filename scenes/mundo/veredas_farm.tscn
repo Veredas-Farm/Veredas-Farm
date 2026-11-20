@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://cap4f2johs71i"]
 
-[ext_resource type="Texture2D" uid="uid://0slws2po3k6n" path="res://assets/Tilemap/spritesheet.png" id="1_8bfbm"]
-[ext_resource type="Script" uid="uid://c1s2c7ws5rtxt" path="res://camera_zoom.gd" id="1_ppa62"]
-[ext_resource type="Script" uid="uid://pck7ykq64r0t" path="res://gerador_mundo.gd" id="2_aibjm"]
-[ext_resource type="Script" uid="uid://bfka7tuesaosc" path="res://jogador.gd" id="3_kcbiw"]
-[ext_resource type="Texture2D" uid="uid://cn3u33unwqi11" path="res://assets/Player/Player.png" id="3_vtumg"]
-[ext_resource type="Texture2D" uid="uid://d1ej4swbvi0f2" path="res://assets/Player/Player_Actions.png" id="4_kcbiw"]
-[ext_resource type="Script" uid="uid://cehskwhpmqjq6" path="res://inventory_ui.gd" id="7_752k8"]
-[ext_resource type="Script" uid="uid://xdyosrv8nmk1" path="res://ciclo_dia_noite.gd" id="8_fac8f"]
-[ext_resource type="Script" uid="uid://lywe7glmsaw1" path="res://relogio_ui.gd" id="8_or870"]
+[ext_resource type="Texture2D" uid="uid://0slws2po3k6n" path="res://old_assets/Tilemap/spritesheet.png" id="1_8bfbm"]
+[ext_resource type="Script" uid="uid://c1s2c7ws5rtxt" path="res://scripts/sistemas/camera_zoom.gd" id="1_ppa62"]
+[ext_resource type="Script" path="res://gerador_mundo.gd" id="2_aibjm"]
+[ext_resource type="Script" uid="uid://bfka7tuesaosc" path="res://scripts/player/player_controller.gd" id="3_kcbiw"]
+[ext_resource type="Texture2D" uid="uid://cn3u33unwqi11" path="res://old_assets/Player/Player.png" id="3_vtumg"]
+[ext_resource type="Texture2D" uid="uid://d1ej4swbvi0f2" path="res://old_assets/Player/Player_Actions.png" id="4_kcbiw"]
+[ext_resource type="Script" uid="uid://cehskwhpmqjq6" path="res://scripts/ui/inventory_ui.gd" id="7_752k8"]
+[ext_resource type="Script" uid="uid://xdyosrv8nmk1" path="res://scripts/sistemas/ciclo_dia_noite.gd" id="8_fac8f"]
+[ext_resource type="Script" uid="uid://lywe7glmsaw1" path="res://scripts/ui/relogio_ui.gd" id="8_or870"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aibjm"]
 texture = ExtResource("1_8bfbm")

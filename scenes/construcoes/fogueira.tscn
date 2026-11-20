@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fogueira001"]
 
 [ext_resource type="Script" uid="uid://cmswqn8lg20de" path="res://scripts/objetos/fogueira.gd" id="1_fog01"]
-[ext_resource type="Texture2D" uid="uid://shmk4spic4lv" path="res://assets/Tilemap/separated images/tile_047.png" id="2_fog02"]
+[ext_resource type="Texture2D" uid="uid://shmk4spic4lv" path="res://old_assets/Tilemap/separated images/tile_047.png" id="2_fog02"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fog"]
 radius = 8.0

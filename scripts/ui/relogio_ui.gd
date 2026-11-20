@@ -4,7 +4,7 @@ extends Control
 ## Mostrador minimalista do horário na tela (sem fundo e sem indicadores extras).
 ## Exibe apenas o horário em fonte light de pixel art.
 
-@export var fonte_pixel: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
+@export var fonte_pixel: Font = preload("res://old_assets/Fonts/Silkscreen-Regular.ttf")
 @export var tamanho_fonte: int = 14
 
 var label_hora: Label

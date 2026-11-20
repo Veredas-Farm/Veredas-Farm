@@ -2,7 +2,7 @@ extends Area2D
 
 @onready var dica_label: Label = get_node_or_null("DicaInteracao")
 
-var fonte_pixel: Font = preload("res://assets/Fonts/Silkscreen-Regular.ttf")
+var fonte_pixel: Font = preload("res://old_assets/Fonts/Silkscreen-Regular.ttf")
 var jogador_proximo: bool = false
 var popup_aberto: bool = false
 
