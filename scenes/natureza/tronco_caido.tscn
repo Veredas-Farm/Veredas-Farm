@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bau001"]
 
-[ext_resource type="Texture2D" uid="uid://iuihq67v82c8" path="res://assets/Tilemap/separated images/tile_049.png" id="1_bau01"]
+[ext_resource type="Texture2D" uid="uid://iuihq67v82c8" path="res://old_assets/Tilemap/separated images/tile_049.png" id="1_bau01"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bau"]
 size = Vector2(22, 14)

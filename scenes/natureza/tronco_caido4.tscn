@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sacos001"]
 
-[ext_resource type="Texture2D" uid="uid://dba1hbg8g0c6u" path="res://assets/Tilemap/separated images/tile_052.png" id="1_sac01"]
+[ext_resource type="Texture2D" uid="uid://dba1hbg8g0c6u" path="res://old_assets/Tilemap/separated images/tile_052.png" id="1_sac01"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sac"]
 size = Vector2(17, 17)

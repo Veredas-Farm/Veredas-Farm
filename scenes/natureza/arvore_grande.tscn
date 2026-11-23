@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dfwu1s4yvxnre"]
 
-[ext_resource type="Texture2D" uid="uid://hlf8h8hi4rqn" path="res://assets/Green trees/arvore_baru.png" id="1_arvg1"]
+[ext_resource type="Texture2D" uid="uid://hlf8h8hi4rqn" path="res://old_assets/Green trees/arvore_baru.png" id="1_arvg1"]
+[ext_resource type="Texture2D" path="res://old_assets/sombras/arvore_baru_sombra.png" id="sombra_arvore_baru"]
+[ext_resource type="Texture2D" path="res://old_assets/sombras/arvore_baru_sombraD.png" id="sombra_arvore_baru_sombraD"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arvg"]
 size = Vector2(34, 18)
@@ -12,6 +14,14 @@ y_sort_enabled = true
 texture_filter = 1
 position = Vector2(-3, -32)
 texture = ExtResource("1_arvg1")
+
+[node name="Sombra" type="Sprite2D" parent="Sprite2D"]
+z_index = -1
+modulate = Color(1, 1, 1, 1)
+texture_filter = 1
+texture = ExtResource("sombra_arvore_baru_sombraD")
+centered = false
+offset = Vector2(-35.5, 34.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294144397]
 position = Vector2(0, 4)
