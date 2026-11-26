@@ -22,9 +22,12 @@
 [ext_resource type="PackedScene" uid="uid://carroca001" path="res://scenes/natureza/tronco_caido3.tscn" id="22_carr"]
 [ext_resource type="PackedScene" uid="uid://sacos001" path="res://scenes/natureza/tronco_caido4.tscn" id="23_saco"]
 [ext_resource type="Script" uid="uid://cmp2p3vqgqe4a" path="res://scripts/entities/pier.gd" id="24_2lt7e"]
+[ext_resource type="Script" uid="uid://evp1qpyjb5gs" path="res://scripts/core/river_audio.gd" id="27_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://b4xk3qhchjqul" path="res://old_assets/Tilemap/separated images/tile_044.png" id="28_l5ha6"]
+[ext_resource type="AudioStream" uid="uid://dhy1pcmyk48ap" path="res://assets/audio/sfx/environment/amb_vereda_water.mp3" id="28_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://ck2jv22apxdpb" path="res://old_assets/Tilemap/separated images/tile_045.png" id="29_2lt7e"]
 [ext_resource type="Texture2D" uid="uid://dp6b1bnws6ne6" path="res://assets/sprites/barbed_wire_fence-spritesheet/barbed_wire_fence.png" id="29_cxliv"]
+[ext_resource type="AudioStream" uid="uid://c8ac03qhdjgbs" path="res://old_assets/Music/veredas_indie1.mp3" id="29_pwkiy"]
 [ext_resource type="Script" uid="uid://bwk44ugi8arps" path="res://scripts/ui/celular_ui.gd" id="31_celu"]
 [ext_resource type="Texture2D" uid="uid://b64o1pceynntj" path="res://old_assets/Green trees/arvore_buriti2.png" id="31_lr568"]
 [ext_resource type="Texture2D" uid="uid://cg6dhadyrpokp" path="res://old_assets/Green trees/arvore_buruti.png" id="32_3viy2"]
@@ -699,6 +702,12 @@ tile_layout = 5
 tile_size = Vector2i(32, 16)
 sources/0 = SubResource("TileSetAtlasSource_j77lb")
 sources/1 = SubResource("TileSetAtlasSource_lr568")
+
+[sub_resource type="Curve2D" id="Curve2D_0a2yt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -558, 460, 0, 0, 0, 0, -542, 471, 0, 0, 0, 0, -526, 478, 0, 0, 0, 0, -500, 480, 0, 0, 0, 0, -479, 480, 0, 0, 0, 0, -467, 473, 0, 0, 0, 0, -462, 458, 0, 0, 0, 0, -462, 445, 0, 0, 0, 0, -461, 435, 0, 0, 0, 0, -448, 429, 0, 0, 0, 0, -433, 423, 0, 0, 0, 0, -415, 420, 0, 0, 0, 0, -396, 415, 0, 0, 0, 0, -380, 410, 0, 0, 0, 0, -358, 402, 0, 0, 0, 0, -343, 396, 0, 0, 0, 0, -328, 394, 0, 0, 0, 0, -312, 389, 0, 0, 0, 0, -300, 381, 0, 0, 0, 0, -285, 375, 0, 0, 0, 0, -268, 367, 0, 0, 0, 0, -252, 355, 0, 0, 0, 0, -247, 345, 0, 0, 0, 0, -233, 333, 0, 0, 0, 0, -219, 326, 0, 0, 0, 0, -207, 321, 0, 0, 0, 0, -189, 317, 0, 0, 0, 0, -172, 314, 0, 0, 0, 0, -149, 305, 0, 0, 0, 0, -128, 300, 0, 0, 0, 0, -113, 287, 0, 0, 0, 0, -107, 273, 0, 0, 0, 0, -104, 256, 0, 0, 0, 0, -90, 255, 0, 0, 0, 0, -74, 252, 0, 0, 0, 0, -49, 249, 0, 0, 0, 0, -29, 245, 0, 0, 0, 0, -9, 238, 0, 0, 0, 0, 8, 219, 0, 0, 0, 0, 9, 209, 0, 0, 0, 0, 12, 197, 0, 0, 0, 0, 26, 188, 0, 0, 0, 0, 46, 181, 0, 0, 0, 0, 66, 168, 0, 0, 0, 0, 79, 156, 0, 0, 0, 0, 94, 149, 0, 0, 0, 0, 108, 147, 0, 0, 0, 0, 120, 136, 0, 0, 0, 0, 134, 128, 0, 0, 0, 0, 152, 119, 0, 0, 0, 0, 164, 110, 0, 0, 0, 0, 178, 98, 0, 0, 0, 0, 200, 90, 0, 0, 0, 0, 228, 86, 0, 0, 0, 0, 247, 81, 0, 0, 0, 0, 262, 73, 0, 0, 0, 0, 284, 60, 0, 0, 0, 0, 306, 44, 0, 0, 0, 0, 322, 35, 0, 0, 0, 0, 330, 20, 0, 0, 0, 0, 339, 12, 0, 0, 0, 0, 356, -2, 0, 0, 0, 0, 381, -3, 0, 0, 0, 0, 411, 0, 0, 0, 0, 0, 439, -4, 0, 0, 0, 0, 467, -13, 0, 0, 0, 0, 486, -20, 0, 0, 0, 0, 512, -28, 0, 0, 0, 0, 537, -20, 0, 0, 0, 0, 564, -16, 0, 0, 0, 0, 590, -21, 0, 0, 0, 0, 617, -26, 0, 0, 0, 0, 634, -35, 0, 0, 0, 0, 647, -50, -558, 460, 0, 0, -558, 460)
+}
+point_count = 75
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f32vv"]
 texture = ExtResource("36_k5ijy")
@@ -2160,6 +2169,32 @@ y_sort_enabled = true
 [node name="Arbustos" type="TileMapLayer" parent="Flora" unique_id=1665768544]
 tile_set = SubResource("TileSet_3viy2")
 
+[node name="Audio" type="Node2D" parent="." unique_id=16042669]
+
+[node name="Path2D" type="Path2D" parent="Audio" unique_id=2074901265]
+curve = SubResource("Curve2D_0a2yt")
+script = ExtResource("27_pwkiy")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Audio/Path2D" unique_id=128540289]
+position = Vector2(-558, 460)
+rotation = 0.60228735
+cubic_interp = false
+loop = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio/Path2D/PathFollow2D" unique_id=1205747515]
+stream = ExtResource("28_pwkiy")
+volume_db = 7.0
+autoplay = true
+max_distance = 500.0
+attenuation = 1.62451
+parameters/looping = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1133512753]
+stream = ExtResource("29_pwkiy")
+volume_db = -25.0
+autoplay = true
+parameters/looping = true
+
 [node name="MapLayers" type="Node2D" parent="." unique_id=1585444507]
 y_sort_enabled = true
 
@@ -2183,7 +2218,6 @@ position = Vector2(-149, 689)
 shape = SubResource("SegmentShape2D_8tnfe")
 
 [node name="Buritis" type="TileMapLayer" parent="MapLayers" unique_id=355829117]
-visible = false
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAACACgAAAAAAAAAAAAHACkAAAAAAAAAAAAJACYAAAAAAAAAAAAOACYAAAAAAAAAAAAMACAAAAAAAAAAAAALABcAAAAAAAAAAAAOAA4AAAAAAAAAAAANAAcAAAAAAAAAAAAMAP//AAAAAAAAAAANAPr/AAAAAAAAAAAKAPD/AAAAAAAAAAAKAOr/AAAAAAAAAAAHAPb/AAAAAAAAAAALAOL/AAAAAAAAAAAMAN3/AAAAAAAAAAAJANj/AQAAAAAAAAAHANz/AQAAAAAAAAAKAOb/AQAAAAAAAAAJAO3/AQAAAAAAAAALAPT/AQAAAAAAAAAMAPz/AQAAAAAAAAAJAP//AQAAAAAAAAAOAAsAAQAAAAAAAAALAA8AAQAAAAAAAAAOABMAAQAAAAAAAAAMABQAAQAAAAAAAAAJABoAAQAAAAAAAAAHABsAAQAAAAAAAAAMACkAAQAAAAAAAAALACwAAQAAAAAAAAABACkAAQAAAAAAAAAEAB8AAAAAAAAAAAADABkAAAAAAAAAAAACABIAAAAAAAAAAAADAAgAAAAAAAAAAAAFAA0AAAAAAAAAAAAFAAwAAAAAAAAAAAACAP//AAAAAAAAAAAGAPr/AAAAAAAAAAAFAPr/AAAAAAAAAAAFAPn/AAAAAAAAAAAAAPL/AAAAAAAAAAAHAPX/AAAAAAAAAAAGAPT/AAAAAAAAAAAFAPL/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_kxg64")
