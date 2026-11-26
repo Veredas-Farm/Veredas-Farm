@@ -34,7 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not jogador_proximo:
 		return
 		
-	if event.is_action_pressed("acaoPrimaria") and not popup_panel.visible:
+	if event.is_action_pressed("interact") and not popup_panel.visible:
 		get_viewport().set_input_as_handled()
 		_abrir_popup()
 
