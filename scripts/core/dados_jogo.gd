@@ -194,7 +194,7 @@ func _construir_catalogo() -> void:
 	_add_crop_and_seed(
 		&"milho", "Milho", _milho, 2, [1, 2, 2, 1], GameEnums.ToolActionType.HAND,
 		&"semente_milho", "Semente de Milho", "Grãos selecionados de milho para plantio.", "res://old_assets/Items/sementes.png", 15.0, 10.0,
-		"res://resources/crops/milho.tres"
+		"res://data/items/crops/corn.tres"
 	)
 	#_add_crop_and_seed(
 		#&"feijao", "Feijão", feijao, 2, [1, 2, 2], GameEnums.ToolActionType.HAND,
@@ -382,6 +382,7 @@ func _add_crop_and_seed(
 		crop = load(crop_tres_path) as CropResource
 	
 	if crop == null:
+		print("nao tem milho")
 		crop = CropResource.new()
 		crop.id = StringName("crop_" + String(id))
 		crop.display_name = nome
@@ -394,6 +395,8 @@ func _add_crop_and_seed(
 		}
 		crop.harvest_tool = ferramenta
 		crop.is_perennial = perene
+	else:
+		print ("milho existe")
 	
 	if crop.harvest_outputs.is_empty():
 		crop.harvest_outputs = { colheita: qtd }

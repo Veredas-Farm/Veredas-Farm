@@ -9,7 +9,7 @@ script = ExtResource("2_55n7v")
 id = &"crop_milho"
 display_name = "Milho"
 spritesheet = ExtResource("3_3kbpj")
-sprite_position = Vector2(0, -10)
+sprite_position = Vector2(0, -15)
 days_per_stage = Dictionary[int, int]({
 0: 1,
 1: 2,
