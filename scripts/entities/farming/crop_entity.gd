@@ -108,3 +108,19 @@ func _colher(player: PlayerController) -> void:
 func _liberar_celula() -> void:
 	if terrain_layer != null and terrain_layer.has_method("remover_plantacao"):
 		terrain_layer.remover_plantacao(cell_coords)
+		
+func to_save_data() -> Dictionary:
+	return {
+		"crop_id": String(crop_data.id) if crop_data != null else "",
+		"x": cell_coords.x,
+		"y": cell_coords.y,
+		"stage": current_stage,
+		"days_in_stage": days_in_current_stage,
+		"days_without_water": days_without_water
+	}
+
+func load_save_data(data: Dictionary) -> void:
+	current_stage = data.get("stage", crop_data.get_initial_stage()) as GameEnums.GrowthStage
+	days_in_current_stage = int(data.get("days_in_stage", 0))
+	days_without_water = int(data.get("days_without_water", 0))
+	_atualizar_visual()

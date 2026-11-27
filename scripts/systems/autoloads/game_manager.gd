@@ -100,7 +100,8 @@ func save_current_game() -> void:
 		"inventory": inventory_manager.to_save_data() if inventory_manager else [],
 		"weather": weather_system.to_save_data() if weather_system else {},
 		"world_nodes": world_generator.collect_save_data() if world_generator else [],
-		"soil": terrain.collect_save_data() if (terrain and terrain.has_method("collect_save_data")) else []
+		"soil": terrain.collect_save_data() if (terrain and terrain.has_method("collect_save_data")) else [],
+		"crops": terrain.collect_crops_save_data() if (terrain and terrain.has_method("collect_crops_save_data")) else []
 	}
 	SaveManager.salvar_jogo(save_data)
 
@@ -124,8 +125,11 @@ func load_saved_game() -> void:
 	if world_generator:
 		world_generator.restore_world(data.get("world_nodes", []))
 		var terrain := world_generator.terrain_layer
-		if terrain and terrain.has_method("restore_soil"):
-			terrain.restore_soil(data.get("soil", []))
+		if terrain != null:
+			if terrain.has_method("restore_soil"):
+				terrain.restore_soil(data.get("soil", []))
+			if terrain.has_method("restore_crops"):
+				terrain.restore_crops(data.get("crops", []))
 
 	money_changed.emit(_player_money)
 

@@ -136,3 +136,35 @@ func restore_soil(saved_soil: Array) -> void:
 			decor_layer.erase_cell(cell)
 		
 		set_cell(cell, src_id, TILE_TERRA_ARADA)
+		
+func collect_crops_save_data() -> Array[Dictionary]:
+	var lista_crops: Array[Dictionary] = []
+	for cell: Vector2i in plantacoes_ativas.keys():
+		var crop_node: CropEntity = plantacoes_ativas[cell]
+		if is_instance_valid(crop_node) and crop_node.crop_data != null:
+			lista_crops.append(crop_node.to_save_data())
+	return lista_crops
+
+func restore_crops(saved_crops: Array) -> void:
+	# Limpa eventuais plantações antigas em memória
+	for crop_node in plantacoes_ativas.values():
+		if is_instance_valid(crop_node):
+			crop_node.queue_free()
+	plantacoes_ativas.clear()
+	
+	for entry in saved_crops:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		var crop_id := StringName(entry.get("crop_id", ""))
+		var crop_res := DadosJogo.get_crop(crop_id)
+		if crop_res == null:
+			continue
+		
+		var cell := Vector2i(int(entry.get("x", 0)), int(entry.get("y", 0)))
+		var crop_instance := CROP_ENTITY_SCENE.instantiate() as CropEntity
+		crop_instance.global_position = to_global(map_to_local(cell))
+		get_parent().add_child(crop_instance)
+		crop_instance.setup(crop_res, cell, self)
+		crop_instance.load_save_data(entry)
+		
+		plantacoes_ativas[cell] = crop_instance
