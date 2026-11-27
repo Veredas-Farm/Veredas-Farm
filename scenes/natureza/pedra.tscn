@@ -1,19 +1,23 @@
 [gd_scene format=3 uid="uid://pedra001"]
 
-[ext_resource type="Texture2D" uid="uid://bu1lsqbdduviv" path="res://old_assets/Tilemap/separated images/tile_062.png" id="1_ped01"]
+[ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_rffxr"]
+[ext_resource type="Texture2D" uid="uid://cnes1uiyfq3sf" path="res://assets/sprites/Natureza/rocha_01.png" id="2_rffxr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ped"]
-radius = 8.0
-height = 24.000008
+radius = 8.999989
+height = 20.0
 
 [node name="Pedra" type="StaticBody2D" unique_id=1623203121]
 y_sort_enabled = true
+script = ExtResource("1_rffxr")
+node_id = &"rocha"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=836464698]
 texture_filter = 1
 position = Vector2(0, -6)
-texture = ExtResource("1_ped01")
+texture = ExtResource("2_rffxr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1739311768]
+position = Vector2(0, -5)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_ped")

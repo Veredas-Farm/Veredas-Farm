@@ -16,12 +16,13 @@ enum GrowthStage {
 }
 
 enum ToolActionType {
-	NONE,
+	HAND,
 	HOE,           # Enxada: ara a grama
 	WATERING_CAN,  # Regador: irriga solo arado
 	AXE,           # Machado: corta árvores (MVP2)
 	PICKAXE,       # Picareta: quebra pedras (MVP2)
-	SCYTHE         # Facão: limpa o mato e colhe algumas plantações como cana-de-açúcar
+	SCYTHE,        # Foice: limpa o mato
+	MACHETE        # Facão: pode limpar o mato e algumas plantações como cana-de-açúcar
 }
 
 enum WeatherEventType {
@@ -35,10 +36,14 @@ enum WeatherEventType {
 }
 
 enum CategoriesType {
-	NONE,
-	TOOL,
-	FORAGING,
-	CROP,
 	SELLABLE,
-	BUYABLE
+	BUYABLE,
+	TOOL,       # Ferramentas (Enxada, Regador, Machado, Picareta, Foice, Facão)
+	SEED,       # Sementes
+	SUPPLY,     # Insumos (Sementes, Biofertilizante, Ração)
+	CROP,       # Lavouras / Colheitas (Milho, Feijão, Mandioca, Soja, etc.)
+	FORAGE,     # Extrativismo do Cerrado (Pequi, Castanha de Baru, Cagaita, Buriti)
+	LIVESTOCK,  # Pecuária (Ovos, Leite)
+	ARTISAN,    # Agroindústria / Artesanal (Queijo, Rapadura, Cachaça, Mel, Compota, Farinha)
+	MATERIAL    # Recursos brutos / Construção (Madeira, Pedra)
 }

@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://rbusto001"]
 
-[ext_resource type="Texture2D" uid="uid://ck2jv22apxdpb" path="res://old_assets/Tilemap/separated images/tile_045.png" id="1_arb01"]
+[ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_8mn6o"]
+[ext_resource type="Texture2D" uid="uid://dw0mpwbhmrrse" path="res://assets/sprites/Natureza/arbusto.png" id="1_gjyw5"]
 
-[node name="Arbusto" type="Sprite2D" unique_id=1874430847]
+[sub_resource type="CircleShape2D" id="CircleShape2D_8mn6o"]
+radius = 12.0
+
+[node name="Arbusto" type="Area2D" unique_id=1728211080]
 y_sort_enabled = true
 texture_filter = 1
-texture = ExtResource("1_arb01")
-centered = false
+script = ExtResource("1_8mn6o")
+node_id = &"arbusto"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1998209053]
+texture = ExtResource("1_gjyw5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=595923403]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_8mn6o")

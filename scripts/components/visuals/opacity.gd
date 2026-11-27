@@ -2,7 +2,7 @@ class_name OpacityArea
 extends Area2D
 
 @export var target_sprite: CanvasItem
-@export_range(0.0, 1.0, 0.05) var hidden_alpha: float = 0.4
+@export_range(0.0, 1.0, 0.05) var hidden_alpha: float = 0.7
 @export var fade_duration: float = 0.2
 
 var _tween: Tween

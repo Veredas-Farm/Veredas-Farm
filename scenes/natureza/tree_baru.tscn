@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cj1tj2gnfdokr"]
+
+[ext_resource type="Texture2D" uid="uid://38wu7tfivqdc" path="res://assets/ensaio/entrega/objetos/fases/arvore_baru_folhado_repix.png" id="1_b4qt8"]
+[ext_resource type="Script" uid="uid://c7qenj763ywy2" path="res://scripts/entities/nature/flora_entity.gd" id="1_k32xu"]
+[ext_resource type="Texture2D" uid="uid://di72k0n0t6381" path="res://assets/ensaio/entrega/objetos/fases/arvore_baru_florida_repix.png" id="3_w7xeq"]
+[ext_resource type="Texture2D" uid="uid://b4bstb6eklfvi" path="res://assets/ensaio/entrega/objetos/fases/arvore_baru_maduro_repix.png" id="4_vp7xp"]
+[ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="5_k32xu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xd4jp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b4qt8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_w7xeq")
+}],
+"loop": true,
+"name": &"flowering",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_vp7xp")
+}],
+"loop": true,
+"name": &"fruit",
+"speed": 5.0
+}]
+
+[node name="TreeBaru" type="StaticBody2D" unique_id=833077906]
+y_sort_enabled = true
+script = ExtResource("1_k32xu")
+stage_animations = Array[StringName]([&"default", &"flowering", &"fruit"])
+node_id = &"baruzeiro"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009767522]
+sprite_frames = SubResource("SpriteFrames_xd4jp")
+frame_progress = 0.48874387
+centered = false
+offset = Vector2(0, -75)
+
+[node name="CollisionArea" type="CollisionPolygon2D" parent="." unique_id=2029452622]
+visible = false
+position = Vector2(54, -21)
+polygon = PackedVector2Array(-13, 41, -10, 43, -8, 43, -2, 42, -2, 39, 2, 39, 4, 38, 5, 40, 9, 42, 11, 44, 14, 44, 15, 43, 17, 45, 18, 45, 18, 44, 17, 43, 18, 41, 23, 44, 25, 44, 26, 42, 22, 36, 20, 36, 18, 37, 13, 30, 12, 27, 2, 27, -1, 28, -3, 30, -3, 33, -4, 33, -7, 36.147175, -7, 38, -11, 38, -13, 40)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1676574469]
+position = Vector2(57, -27)
+script = ExtResource("5_k32xu")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1688360263]
+visible = false
+polygon = PackedVector2Array(2, 22, 2, 20, 1, 20, -4, 17, -7, 14, -8, 12, -8, 10, -10, 10, -12, 12, -13, 15, -14, 16, -15, 16, -18, 17, -21, 18, -23, 18, -24, 17, -26, 16, -29, 19, -30, 19, -31, 18, -34, 18, -36, 16, -38, 15, -38, 12, -39, 10, -39, 9, -37, 6, -37, 4, -35, 3, -30, 3, -30, 1, -41, 2, -43, 4, -44, 4, -48, 5, -49, 5, -50, 4, -53, 1, -54, 0, -54, -4, -53, -8, -51, -12, -46, -16, -42, -18, -41, -18, -38, -17, -38, -19, -38, -22, -40, -25, -40, -26, -39, -30, -36, -33, -33, -35, -28, -37, -26, -37, -24, -35, -23, -35, -19, -40, -18, -41, -14, -43, -12, -44, -8, -45, -2, -45, 4, -38, 6, -40, 10, -42, 11, -42, 14, -41, 16, -41, 20, -41, 26, -38, 30, -32, 30, -28, 34, -29, 36, -29, 39, -28, 40, -27, 40, -24, 44, -22, 47, -19, 47, -18, 46, -16, 46, -14, 47, -12, 49, -9, 52, -9, 53, -8, 53, 2, 51, 4, 50, 4, 49, 3, 47, 5, 45, 5, 43, 7, 41, 7, 41, 6, 40, 4, 38, 6, 37, 6, 36, 5, 36, 2, 33, 2, 33, 6, 37, 10, 37, 11, 36, 12, 36, 15, 34, 16, 32, 16, 32, 17, 30, 18, 28, 20, 27, 22, 26, 22, 26, 21, 25, 21, 25, 17, 21, 17, 21, 18, 19, 18, 18, 15, 14, 15, 12, 16, 11, 16, 11, 19, 12, 19, 12, 22)

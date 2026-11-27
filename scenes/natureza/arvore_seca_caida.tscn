@@ -1,20 +1,17 @@
 [gd_scene format=3 uid="uid://rvseca001"]
 
-[ext_resource type="Texture2D" uid="uid://cg3lcw0a54jdq" path="res://old_assets/Green trees/arvore_seca_caida.png" id="1_seca"]
+[ext_resource type="Texture2D" uid="uid://bphjj3bswnrom" path="res://assets/sprites/Natureza/arvore_seca_caida.png" id="1_0dh5y"]
+[ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_ty58k"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_seca"]
-radius = 7.0
-height = 44.0
-
-[node name="ArvoreSecaCaida" type="StaticBody2D" unique_id=369423503]
+[node name="StaticBody2D" type="StaticBody2D" unique_id=369423503]
 y_sort_enabled = true
+script = ExtResource("1_ty58k")
+node_id = &"arvore_seca"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=764291207]
 texture_filter = 1
 position = Vector2(1, -3)
-texture = ExtResource("1_seca")
+texture = ExtResource("1_0dh5y")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1966769810]
-position = Vector2(0, 2)
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_seca")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=202080637]
+polygon = PackedVector2Array(-3, 13, -4, 13, -8, 10, -9, 6, -13, 11, -16, 12, -20, 12, -28, 10, -28, 8, -25, 5, -20, 5, -17, 7, -15, 5, -16, 5, -17, 4, -13, 0, -10, 0, -9, 1, 12, -3, 24, 6, 23, 8, 21, 9, 21, 11, 17, 10, 14, 10, 9, 6, 7, 7, 6, 9, 4, 11)
