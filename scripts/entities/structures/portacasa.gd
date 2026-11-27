@@ -22,7 +22,6 @@ func _ao_entrar(body: Node2D) -> void:
 		if dica_label:
 			dica_label.visible = true
 
-
 func _ao_sair(body: Node2D) -> void:
 	if body.is_in_group("player") or body.name == "Player":
 		jogador_proximo = false
@@ -50,7 +49,7 @@ func _fechar_popup() -> void:
 
 func _confirmar_salvar_dia() -> void:
 	_fechar_popup()
-	DadosJogo.dormir_e_salvar()
+	GameManager.advance_day(true)
 
 func _criar_popup_confirmacao() -> void:
 	# Cria uma CanvasLayer para o popup aparecer centralizado na tela (UI)

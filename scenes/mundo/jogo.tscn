@@ -20,6 +20,10 @@
 [ext_resource type="Script" uid="uid://bm23bel4ijwcq" path="res://scripts/components/visuals/storage_ui.gd" id="13_qwg4v"]
 [ext_resource type="Script" uid="uid://bwk44ugi8arps" path="res://scripts/components/visuals/celular_ui.gd" id="15_qwg4v"]
 [ext_resource type="PackedScene" uid="uid://fogueira001" path="res://scenes/construcoes/fogueira.tscn" id="19_fogu"]
+[ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="20_cxliv"]
+[ext_resource type="Script" uid="uid://ckpigkp530fui" path="res://scripts/entities/structures/portacasa.gd" id="20_qwg4v"]
+[ext_resource type="Script" uid="uid://cg204glf7543r" path="res://scripts/entities/structures/portaarmazem.gd" id="21_pwkiy"]
+[ext_resource type="Script" uid="uid://cmp2p3vqgqe4a" path="res://scripts/entities/structures/pier.gd" id="24_0a2yt"]
 [ext_resource type="Script" uid="uid://bgel6xifru351" path="res://scripts/systems/world/FarmSoilManager.gd" id="25_4y63s"]
 [ext_resource type="AudioStream" uid="uid://dhy1pcmyk48ap" path="res://assets/audio/sfx/environment/amb_vereda_water.mp3" id="28_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://dp6b1bnws6ne6" path="res://assets/sprites/barbed_wire_fence-spritesheet/barbed_wire_fence.png" id="29_cxliv"]
@@ -2267,7 +2271,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("15_qwg4v")
 
-[node name="StorageUI" type="Control" parent="HUD" unique_id=992637254 node_paths=PackedStringArray("_player_inventory", "_storage_inventory")]
+[node name="StorageUI" type="Control" parent="HUD" unique_id=992637254]
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
@@ -2277,8 +2281,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("13_qwg4v")
-_player_inventory = NodePath("../../Player/InventoryManager")
-_storage_inventory = NodePath("../../Structures/Shed/InventoryManager")
 
 [node name="Background" type="PanelContainer" parent="HUD/StorageUI" unique_id=790658521]
 custom_minimum_size = Vector2(0, 56)
@@ -2302,7 +2304,6 @@ theme_override_constants/separation = 8
 
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cxliv")
-duracao_dia_segundos = 20.0
 jogador = NodePath("../Player")
 
 [node name="Structures" type="Node2D" parent="." unique_id=664282454]
@@ -2340,12 +2341,28 @@ visible = false
 polygon = PackedVector2Array(-59, -24, -47, -18, -41, -15, -36, -18, -22, -12, -23, -5, 5, 10, 58, -17, -11, -51)
 
 [node name="OpacityArea" type="Area2D" parent="Structures/Shed" unique_id=1033458854]
-visible = false
 position = Vector2(-193, -418)
+script = ExtResource("20_cxliv")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Shed/OpacityArea" unique_id=426103254]
 position = Vector2(118, 396)
 polygon = PackedVector2Array(10, -37, 4, -41, 30, -100, 113, -59, 139, -34, 131, -28, 134, 7, 122, -2, 134, 7, 10, -3)
+
+[node name="Porta" type="Area2D" parent="Structures/Shed" unique_id=1735302132]
+position = Vector2(118, 388)
+script = ExtResource("21_pwkiy")
+
+[node name="Porta" type="CollisionPolygon2D" parent="Structures/Shed/Porta" unique_id=1691879437]
+polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -169, -404)
+
+[node name="DicaInteracao" type="Label" parent="Structures/Shed/Porta" unique_id=1542238718]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[Ação] Dormir e Salvar"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="House" type="StaticBody2D" parent="Structures" unique_id=1259245802]
 y_sort_enabled = true
@@ -2370,6 +2387,7 @@ region_enabled = true
 region_rect = Rect2(0, 8.5, 125.5, 105)
 
 [node name="Porta" type="Area2D" parent="Structures/House" unique_id=585616934]
+script = ExtResource("20_qwg4v")
 
 [node name="Porta" type="CollisionPolygon2D" parent="Structures/House/Porta" unique_id=1650477040]
 polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -169, -404)
@@ -2387,6 +2405,7 @@ uppercase = true
 y_sort_enabled = true
 position = Vector2(-622, -584)
 monitorable = false
+script = ExtResource("24_0a2yt")
 
 [node name="Sprite2D" type="Sprite2D" parent="Structures/Pier" unique_id=757337644]
 y_sort_enabled = true

@@ -92,12 +92,15 @@ func get_player_money() -> float:
 
 func save_current_game() -> void:
 	var terrain := world_generator.terrain_layer if world_generator else null
+	var storage_node := get_tree().get_first_node_in_group("storage")
+	
 	var save_data := {
 		"day": current_day,
 		"month": current_month,
 		"season": current_season,
 		"money": _player_money,
 		"inventory": inventory_manager.to_save_data() if inventory_manager else [],
+		"storage": storage_node.to_save_data() if (storage_node and storage_node.has_method("to_save_data")) else {},
 		"weather": weather_system.to_save_data() if weather_system else {},
 		"world_nodes": world_generator.collect_save_data() if world_generator else [],
 		"soil": terrain.collect_save_data() if (terrain and terrain.has_method("collect_save_data")) else [],
@@ -118,6 +121,10 @@ func load_saved_game() -> void:
 	
 	if inventory_manager:
 		inventory_manager.load_save_data(data.get("inventory", []))
+		
+	var storage_node := get_tree().get_first_node_in_group("storage")
+	if storage_node and storage_node.has_method("load_save_data"):
+		storage_node.load_save_data(data.get("storage", {}))
 	
 	if weather_system:
 		weather_system.load_save_data(data.get("weather", {}), season_configs.get(current_season))
