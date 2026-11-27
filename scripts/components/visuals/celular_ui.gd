@@ -4,9 +4,9 @@ extends Control
 ## Interface em Pixel Art de Celular Horizontal ("VeredasOS") com Aplicativos:
 ## 1. Inventário (Mochila)
 ## 2. Finanças & Crédito (Sistema Monetário)
-## 3. AgroShop (Mercado via Celular com entrega no Correio em 1 dia)
-## 4. Encomendas & Varejo (Contratos e Carreta diária)
-## 5. Artesanal (Agroindústria Caipira - Tabela A.1)
+## 3. AgroShop (Mercado via Celular)
+## 4. Encomendas & Varejo (Contratos)
+## 5. Artesanal (Agroindústria Caipira)
 ## 6. Bioma & Rotina (Clima Embrapa, Ecologia do Cerrado e Dormir/Salvar)
 
 var fonte_pixel: Font = preload("res://old_assets/Fonts/Silkscreen-Regular.ttf")
@@ -24,8 +24,13 @@ var tex_apps: Dictionary = {
 
 # Estado do Celular
 var celular_aberto: bool = false
-var app_atual: String = "home" # "home", "inventario", "financas", "mercado", "encomendas", "artesanal", "clima"
-var item_selecionado_id: String = "pequi"
+var app_atual: String = "home"
+var item_selecionado_id: StringName = &""
+
+# Estado financeiro/local gerenciado pelo CelularUI (caso ainda não exista no GameManager)
+var divida_cooperativa: int = 0
+var divida_pronaf: int = 0
+var historico_transacoes: Array[String] = ["Conta rural aberta no VeredasOS."]
 
 # Referências de nós do HUD Superior Esquerdo
 var label_hud_saldo: Label
@@ -45,7 +50,7 @@ var label_status_clima: Label
 var label_banner_notificacao: Label
 var container_tela_interna: Control
 
-# Geometria base da moldura em pixel art horizontal iPhone 4 Prata (196x88)
+# Geometria base da moldura em pixel art horizontal (196x88)
 const FRAME_W: float = 196.0
 const FRAME_H: float = 88.0
 const SCREEN_X: float = 28.0
@@ -67,6 +72,29 @@ func _ready() -> void:
 	call_deferred("_conectar_sinais")
 	_definir_celular_visivel(false)
 
+func _process(_delta: float) -> void:
+	# Mantém horário e energia sincronizados em tempo real caso não haja sinal específico
+	if GameManager == null:
+		return
+	
+	if label_status_hora != null and is_instance_valid(GameManager.time_manager):
+		var tm = GameManager.time_manager
+		if tm.has_method("get_formatted_time"):
+			label_status_hora.text = tm.get_formatted_time()
+		elif tm.has_method("obter_horario_formatado"):
+			label_status_hora.text = tm.obter_horario_formatado()
+		elif "current_hour" in tm and "current_minute" in tm:
+			label_status_hora.text = "%02d:%02d" % [int(tm.current_hour), int(tm.current_minute)]
+	
+	if is_instance_valid(GameManager.player):
+		var p = GameManager.player
+		if "current_energy" in p and "max_energy" in p:
+			if barra_energia != null:
+				barra_energia.max_value = p.max_energy
+				barra_energia.value = p.current_energy
+			if label_energia != null:
+				label_energia.text = "%d/%d" % [int(p.current_energy), int(p.max_energy)]
+
 func _configurar_nitidez_fonte() -> void:
 	if fonte_pixel is FontFile:
 		var ff: FontFile = fonte_pixel as FontFile
@@ -75,28 +103,24 @@ func _configurar_nitidez_fonte() -> void:
 		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 
 func _conectar_sinais() -> void:
-	if DadosJogo != null:
-		if not DadosJogo.saldo_alterado.is_connected(_on_saldo_alterado):
-			DadosJogo.saldo_alterado.connect(_on_saldo_alterado)
-		if not DadosJogo.inventario_atualizado.is_connected(_on_inventario_atualizado):
-			DadosJogo.inventario_atualizado.connect(_on_inventario_atualizado)
-		if not DadosJogo.atributos_alterados.is_connected(_on_atributos_alterados):
-			DadosJogo.atributos_alterados.connect(_on_atributos_alterados)
-		if not DadosJogo.notificacao_celular.is_connected(_on_notificacao_celular):
-			DadosJogo.notificacao_celular.connect(_on_notificacao_celular)
-		if not DadosJogo.dia_avancou.is_connected(_on_dia_avancou):
-			DadosJogo.dia_avancou.connect(_on_dia_avancou)
+	if GameManager != null:
+		if not GameManager.money_changed.is_connected(_on_money_changed):
+			GameManager.money_changed.connect(_on_money_changed)
+		if not GameManager.day_passed.is_connected(_on_day_passed):
+			GameManager.day_passed.connect(_on_day_passed)
+		if not GameManager.season_changed.is_connected(_on_season_changed):
+			GameManager.season_changed.connect(_on_season_changed)
+		
+		if is_instance_valid(GameManager.inventory_manager):
+			var inv = GameManager.inventory_manager
+			if inv.has_signal("inventory_updated") and not inv.inventory_updated.is_connected(_on_inventory_changed):
+				inv.inventory_updated.connect(_on_inventory_changed)
+		
 		_atualizar_hud()
-	
-	if CicloDiaNoite.instancia != null:
-		CicloDiaNoite.instancia.minuto_passou.connect(func(_h, _m):
-			if label_status_hora != null and CicloDiaNoite.instancia != null:
-				label_status_hora.text = CicloDiaNoite.instancia.obter_horario_formatado()
-		)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_C or event.keycode == KEY_TAB or event.keycode == KEY_M:
+		if event.is_action_pressed("toggle_phone") or event.keycode == KEY_C:
 			alternar_celular()
 			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_ESCAPE and celular_aberto:
@@ -104,13 +128,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				abrir_app("home")
 			else:
 				_definir_celular_visivel(false)
-			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_F11:
-			var mode = DisplayServer.window_get_mode()
-			if mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
-				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
-			else:
-				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 			get_viewport().set_input_as_handled()
 
 func alternar_celular() -> void:
@@ -128,7 +145,57 @@ func _definir_celular_visivel(visivel: bool) -> void:
 		_renderizar_tela_atual()
 
 # ==========================================
-# 1. HUD SUPERIOR ESQUERDO (MOEDA, ENERGIA, CLIMA E BOTÃO DO CELULAR)
+# HELPERS DE LEITURA DOS SISTEMAS NOVOS
+# ==========================================
+func _obter_nome_estacao() -> String:
+	if GameManager == null:
+		return "Estação Seca"
+	match GameManager.current_season:
+		GameEnums.SeasonType.DRY:
+			return "Estação Seca"
+		GameEnums.SeasonType.RAINY:
+			return "Estação Chuvosa"
+		_:
+			return "Estação Seca"
+
+func _obter_texto_clima() -> String:
+	if GameManager != null and is_instance_valid(GameManager.weather_system):
+		var ws = GameManager.weather_system
+		if ws.has_method("get_weather_name"):
+			return ws.get_weather_name()
+		if ws.is_raining():
+			return "Chuva no Cerrado"
+	return "Sol do Cerrado"
+
+func _obter_itens_inventario() -> Array[Dictionary]:
+	var resultado: Array[Dictionary] = []
+	if GameManager == null or not is_instance_valid(GameManager.inventory_manager):
+		return resultado
+	
+	var inv: InventoryManager = GameManager.inventory_manager
+	for stack: ItemStackResource in inv.slots:
+		if stack != null and stack.item != null and stack.amount > 0:
+			resultado.append({
+				"id": stack.item.id,
+				"qtd": stack.amount,
+				"resource": stack.item
+			})
+	return resultado
+
+func _contar_item_inventario(item_id: StringName) -> int:
+	var total := 0
+	for entry in _obter_itens_inventario():
+		if entry["id"] == item_id:
+			total += entry["qtd"]
+	return total
+
+func _registrar_transacao(texto: String) -> void:
+	historico_transacoes.push_front("Dia %d: %s" % [GameManager.current_day if GameManager else 1, texto])
+	if historico_transacoes.size() > 30:
+		historico_transacoes.resize(30)
+
+# ==========================================
+# 1. HUD SUPERIOR ESQUERDO
 # ==========================================
 func _construir_hud_superior() -> void:
 	var painel_hud = PanelContainer.new()
@@ -148,7 +215,6 @@ func _construir_hud_superior() -> void:
 	vbox.add_theme_constant_override("separation", 6)
 	margin.add_child(vbox)
 	
-	# Linha 1: Moeda + Saldo R$ + Botão Celular
 	var hbox_topo = HBoxContainer.new()
 	hbox_topo.add_theme_constant_override("separation", 10)
 	vbox.add_child(hbox_topo)
@@ -161,7 +227,7 @@ func _construir_hud_superior() -> void:
 	icon_coin.custom_minimum_size = Vector2(24, 24)
 	hbox_topo.add_child(icon_coin)
 	
-	label_hud_saldo = _criar_label("R$ 650", 16, Color("#e8c170"))
+	label_hud_saldo = _criar_label("R$ 500", 16, Color("#e8c170"))
 	hbox_topo.add_child(label_hud_saldo)
 	
 	var espacador = Control.new()
@@ -173,7 +239,6 @@ func _construir_hud_superior() -> void:
 	btn_abrir_celular.pressed.connect(alternar_celular)
 	hbox_topo.add_child(btn_abrir_celular)
 	
-	# Linha 2: Barra de Energia
 	var hbox_energia = HBoxContainer.new()
 	hbox_energia.add_theme_constant_override("separation", 8)
 	vbox.add_child(hbox_energia)
@@ -194,12 +259,11 @@ func _construir_hud_superior() -> void:
 	label_energia = _criar_label("100/100", 12, Color("#ffffff"))
 	hbox_energia.add_child(label_energia)
 	
-	# Linha 3: Dia, Estação e Evento Climático
 	label_hud_estacao = _criar_label("Dia 1 • Estação Seca • Sol do Cerrado", 12, Color("#a4dddb"))
 	vbox.add_child(label_hud_estacao)
 
 # ==========================================
-# 2. ESTRUTURA EM PIXEL ART DO CELULAR NA HORIZONTAL (PAISAGEM)
+# 2. ESTRUTURA EM PIXEL ART DO CELULAR NA HORIZONTAL
 # ==========================================
 func _construir_celular_horizontal() -> void:
 	overlay_fundo = ColorRect.new()
@@ -218,7 +282,6 @@ func _construir_celular_horizontal() -> void:
 	container_celular.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(container_celular)
 	
-	# Textura da carcaça horizontal em Pixel Art gerada pelo PixelLab (187x95)
 	var frame_rect = TextureRect.new()
 	frame_rect.name = "CarcacaHorizontalPixelArt"
 	frame_rect.texture = tex_celular_frame
@@ -228,7 +291,6 @@ func _construir_celular_horizontal() -> void:
 	frame_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	container_celular.add_child(frame_rect)
 	
-	# Tela widescreen interna do celular (Control puro para respeitar exatamente size e clip_contents)
 	var painel_tela_ctrl = Control.new()
 	painel_tela_ctrl.name = "TelaVeredasOS"
 	painel_tela_ctrl.clip_contents = true
@@ -240,7 +302,6 @@ func _construir_celular_horizontal() -> void:
 	bg_tela.add_theme_stylebox_override("panel", _criar_stylebox(Color("#172038"), Color("#3c5e8b"), 2, 4))
 	painel_tela.add_child(bg_tela)
 	
-	# Barra de Status Superior Widescreen (ancorada no topo com 34px)
 	var barra_status = PanelContainer.new()
 	barra_status.name = "BarraStatus"
 	barra_status.add_theme_stylebox_override("panel", _criar_stylebox(Color("#10141f"), Color("#253a5e"), 1, 0))
@@ -280,10 +341,9 @@ func _construir_celular_horizontal() -> void:
 	ic_top.custom_minimum_size = Vector2(18, 18)
 	hbox_saldo_top.add_child(ic_top)
 	
-	label_status_saldo = _criar_label("R$ 650,00", 14, Color("#e8c170"))
+	label_status_saldo = _criar_label("R$ 500,00", 14, Color("#e8c170"))
 	hbox_saldo_top.add_child(label_status_saldo)
 	
-	# Área Central de Conteúdo Dinâmico dos Apps (Widescreen com clip_contents rigoroso)
 	var area_meio = Control.new()
 	area_meio.name = "AreaMeioApps"
 	area_meio.clip_contents = true
@@ -293,7 +353,6 @@ func _construir_celular_horizontal() -> void:
 	container_tela_interna.add_theme_constant_override("separation", 6)
 	area_meio.add_child(container_tela_interna)
 	
-	# Rodapé de Notificação fixo na base da Tela (28px)
 	var barra_notif = PanelContainer.new()
 	barra_notif.name = "BarraNotif"
 	barra_notif.add_theme_stylebox_override("panel", _criar_stylebox(Color("#10141f"), Color("#394a50"), 1, 0))
@@ -306,12 +365,11 @@ func _construir_celular_horizontal() -> void:
 	margin_notif.add_theme_constant_override("margin_bottom", 5)
 	barra_notif.add_child(margin_notif)
 	
-	label_banner_notificacao = _criar_label("Bem-vindo ao VeredasOS Horizontal! Clique em um aplicativo ou pressione [C / Esc].", 12, Color("#a8ca58"))
+	label_banner_notificacao = _criar_label("VeredasOS conectado! Selecione um aplicativo ou pressione [C / Esc].", 12, Color("#a8ca58"))
 	label_banner_notificacao.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label_banner_notificacao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	margin_notif.add_child(label_banner_notificacao)
 	
-	# Botão Home físico na lateral direita da carcaça horizontal
 	btn_home_fisico = Button.new()
 	btn_home_fisico.name = "BotaoHomeFisico"
 	btn_home_fisico.flat = true
@@ -327,7 +385,6 @@ func _ajustar_escala_responsiva() -> void:
 	if vp_size.x <= 0 or vp_size.y <= 0:
 		vp_size = Vector2(1280, 720)
 	
-	# Calcula a escala ideal para aproveitar a largura e altura do monitor sem cobrir a hotbar
 	var max_w: float = vp_size.x * 0.86
 	var max_h: float = (vp_size.y - 72.0) * 0.90
 	var escala: float = clampf(minf(max_w / FRAME_W, max_h / FRAME_H), 3.6, 6.4)
@@ -384,7 +441,7 @@ func _limpar_tela_interna() -> void:
 
 func _renderizar_tela_atual() -> void:
 	_limpar_tela_interna()
-	if DadosJogo == null or container_tela_interna == null:
+	if container_tela_interna == null:
 		return
 	
 	match app_atual:
@@ -405,12 +462,13 @@ func _renderizar_tela_atual() -> void:
 	call_deferred("_ajustar_escala_responsiva")
 
 # ==========================================
-# TELA HOME DO CELULAR HORIZONTAL (BARRA FINANCEIRA + GRADE 3x2 LARGA)
+# TELA HOME DO CELULAR HORIZONTAL
 # ==========================================
 func _construir_tela_home() -> void:
-	var dj = DadosJogo
+	var saldo := int(GameManager.get_player_money()) if GameManager else 0
+	var dia := GameManager.current_day if GameManager else 1
+	var mes := GameManager.current_month if GameManager else 1
 	
-	# Banner superior com resumo financeiro, energia e botão rápido de fechar
 	var card_resumo = PanelContainer.new()
 	card_resumo.add_theme_stylebox_override("panel", _criar_stylebox(Color("#202e37"), Color("#4f8fba"), 2, 5))
 	container_tela_interna.add_child(card_resumo)
@@ -439,9 +497,9 @@ func _construir_tela_home() -> void:
 	vb_caixa.add_theme_constant_override("separation", 2)
 	hbox_res.add_child(vb_caixa)
 	
-	vb_caixa.add_child(_criar_label("CAIXA DA FAZENDA: R$ %d,00" % dj.saldo_reais, 16, Color("#e8c170")))
-	vb_caixa.add_child(_criar_label("Carreta Amanhã: +R$ %d,00  |  Correio: %d pedido(s)  |  Energia: %d/%d" % [
-		dj.receita_varejo_pendente, dj.entregas_correio_pendentes.size(), int(dj.energia), int(dj.energia_maxima)
+	vb_caixa.add_child(_criar_label("CAIXA DA FAZENDA: R$ %d,00" % saldo, 16, Color("#e8c170")))
+	vb_caixa.add_child(_criar_label("Dia %d / Mês %d  |  %s  |  %s" % [
+		dia, mes, _obter_nome_estacao(), _obter_texto_clima()
 	], 12, Color("#a4dddb")))
 	
 	var btn_fechar = _criar_botao("✖ Fechar [C / Esc]", Color("#341c27"), Color("#ad7757"), 12)
@@ -449,7 +507,6 @@ func _construir_tela_home() -> void:
 	btn_fechar.pressed.connect(func(): _definir_celular_visivel(false))
 	hbox_res.add_child(btn_fechar)
 	
-	# Grade 3 Colunas x 2 Linhas de Aplicativos com Ícones Grandes e Texto Nítido
 	var grid = GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 12)
@@ -459,10 +516,10 @@ func _construir_tela_home() -> void:
 	container_tela_interna.add_child(grid)
 	
 	var definicoes_apps = [
-		{"id": "inventario", "nome": "MOCHILA", "sub": "Inventário & Energia", "cor": Color("#25562e")},
+		{"id": "inventario", "nome": "MOCHILA", "sub": "Inventário & Itens", "cor": Color("#25562e")},
 		{"id": "financas", "nome": "FINANÇAS", "sub": "Caixa, Pronaf & Crédito", "cor": Color("#253a5e")},
-		{"id": "mercado", "nome": "AGROSHOP", "sub": "Sementes & Mudas (1d)", "cor": Color("#752438")},
-		{"id": "encomendas", "nome": "ENTREGAS", "sub": "Contratos & Varejo", "cor": Color("#3c5e8b")},
+		{"id": "mercado", "nome": "AGROSHOP", "sub": "Sementes & Insumos", "cor": Color("#752438")},
+		{"id": "encomendas", "nome": "ENTREGAS", "sub": "Contratos & Venda", "cor": Color("#3c5e8b")},
 		{"id": "artesanal", "nome": "ARTESANAL", "sub": "Agroindústria Caipira", "cor": Color("#4d2b32")},
 		{"id": "clima", "nome": "CERRADO", "sub": "Clima Embrapa & Dormir", "cor": Color("#394a50")}
 	]
@@ -508,8 +565,7 @@ func _construir_tela_home() -> void:
 		vbox_txt.add_theme_constant_override("separation", 4)
 		hbox_btn.add_child(vbox_txt)
 		
-		var lbl_n = _criar_label(app_info["nome"], 15, Color("#ffffff"))
-		vbox_txt.add_child(lbl_n)
+		vbox_txt.add_child(_criar_label(app_info["nome"], 15, Color("#ffffff")))
 		
 		var lbl_s = _criar_label(app_info["sub"], 11, Color("#e8c170"))
 		lbl_s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -545,11 +601,18 @@ func _adicionar_cabecalho_app(titulo: String, cor_fundo: Color) -> void:
 	hbox.add_child(btn_fechar)
 
 # ==========================================
-# APP 1: MOCHILA / INVENTÁRIO COMPLETO (LAYOUT DIVIDIDO ESQUERDA/DIREITA)
+# APP 1: MOCHILA / INVENTÁRIO (InventoryManager)
 # ==========================================
 func _construir_app_inventario() -> void:
-	_adicionar_cabecalho_app("MOCHILA & ARMAZÉM DA FAZENDA", Color("#25562e"))
-	var dj = DadosJogo
+	_adicionar_cabecalho_app("MOCHILA PESSOAL & ITENS", Color("#25562e"))
+	
+	var itens := _obter_itens_inventario()
+	if itens.is_empty():
+		var lbl_vazio = _criar_label("Sua mochila está vazia no momento.", 14, Color("#a4dddb"))
+		lbl_vazio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl_vazio.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		container_tela_interna.add_child(lbl_vazio)
+		return
 	
 	var hbox_split = HBoxContainer.new()
 	hbox_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -557,7 +620,6 @@ func _construir_app_inventario() -> void:
 	hbox_split.add_theme_constant_override("separation", 14)
 	container_tela_interna.add_child(hbox_split)
 	
-	# Coluna Esquerda: Grade de Slots (5 colunas) com Mochila + Armazém
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -565,52 +627,30 @@ func _construir_app_inventario() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	hbox_split.add_child(scroll)
 	
-	var vbox_grades = VBoxContainer.new()
-	vbox_grades.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox_grades.add_theme_constant_override("separation", 10)
-	scroll.add_child(vbox_grades)
-	
-	# --- SEÇÃO 1: MOCHILA / INVENTÁRIO PESSOAL ---
-	vbox_grades.add_child(_criar_label("MOCHILA PESSOAL (HOTBAR):", 12, Color("#73bed3")))
 	var grid_mochila = GridContainer.new()
 	grid_mochila.columns = 5
 	grid_mochila.add_theme_constant_override("h_separation", 8)
 	grid_mochila.add_theme_constant_override("v_separation", 8)
 	grid_mochila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox_grades.add_child(grid_mochila)
+	scroll.add_child(grid_mochila)
 	
-	for i in range(dj.slots.size()):
-		var slot_data = dj.slots[i]
-		var id_item: String = slot_data["id"]
-		var qtd: int = int(slot_data["qtd"])
-		if id_item == "" or qtd <= 0:
-			continue
-		if item_selecionado_id == "" or dj.contar_item(item_selecionado_id) <= 0:
-			item_selecionado_id = id_item
-		grid_mochila.add_child(_criar_botao_slot_celular(id_item, qtd, i, true))
+	var selecionado_entry: Dictionary = {}
+	for i in range(itens.size()):
+		var entry = itens[i]
+		if item_selecionado_id == &"" or _contar_item_inventario(item_selecionado_id) <= 0:
+			item_selecionado_id = entry["id"]
+		if entry["id"] == item_selecionado_id and selecionado_entry.is_empty():
+			selecionado_entry = entry
+		grid_mochila.add_child(_criar_botao_slot_celular(entry, i))
+	
+	if not selecionado_entry.is_empty():
+		var res = selecionado_entry["resource"]
+		var nome_item: String = res.display_name if (res and "display_name" in res) else (res.name if (res and "name" in res) else str(selecionado_entry["id"]))
+		var desc_item: String = res.description if (res and "description" in res) else "Item coletado ou adquirido na fazenda."
+		var icone_item: Texture2D = res.icon if (res and "icon" in res) else null
+		var pode_vender: bool = (res is ItemResource and res.is_sellable())
+		var preco_venda: int = int(res.base_sell_price) if pode_vender else 0
 		
-	# --- SEÇÃO 2: ARMAZÉM DA CASA ---
-	vbox_grades.add_child(_criar_label("ARMAZÉM DA CASA:", 12, Color("#e8c170")))
-	var grid_armazem = GridContainer.new()
-	grid_armazem.columns = 5
-	grid_armazem.add_theme_constant_override("h_separation", 8)
-	grid_armazem.add_theme_constant_override("v_separation", 8)
-	grid_armazem.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox_grades.add_child(grid_armazem)
-	
-	for i in range(dj.armazem_slots.size()):
-		var slot_data = dj.armazem_slots[i]
-		var id_item: String = slot_data["id"]
-		var qtd: int = int(slot_data["qtd"])
-		if id_item == "" or qtd <= 0:
-			continue
-		if item_selecionado_id == "" or dj.contar_item(item_selecionado_id) <= 0:
-			item_selecionado_id = id_item
-		grid_armazem.add_child(_criar_botao_slot_celular(id_item, qtd, i, false))
-	
-	# Coluna Direita: Painel Amplo de Detalhes e Ações do Item Selecionado
-	if item_selecionado_id != "" and dj.catalogo_itens.has(item_selecionado_id):
-		var info = dj.obter_dados_item(item_selecionado_id)
 		var card_det = PanelContainer.new()
 		card_det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card_det.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -633,90 +673,77 @@ func _construir_app_inventario() -> void:
 		hb_item_top.add_theme_constant_override("separation", 12)
 		vbox_d.add_child(hb_item_top)
 		
-		var ic_grande = TextureRect.new()
-		ic_grande.texture = dj.obter_textura_item(item_selecionado_id)
-		ic_grande.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ic_grande.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ic_grande.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic_grande.custom_minimum_size = Vector2(48, 48)
-		hb_item_top.add_child(ic_grande)
+		if icone_item != null:
+			var ic_grande = TextureRect.new()
+			ic_grande.texture = icone_item
+			ic_grande.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			ic_grande.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ic_grande.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ic_grande.custom_minimum_size = Vector2(48, 48)
+			hb_item_top.add_child(ic_grande)
 		
 		var vb_tit = VBoxContainer.new()
 		vb_tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb_item_top.add_child(vb_tit)
-		vb_tit.add_child(_criar_label(info["nome"], 15, Color("#e8c170")))
+		vb_tit.add_child(_criar_label(nome_item, 15, Color("#e8c170")))
+		vb_tit.add_child(_criar_label("Quantidade na Mochila: %d" % _contar_item_inventario(item_selecionado_id), 12, Color("#a4dddb")))
 		
-		var na_mochila: int = dj.contar_item(item_selecionado_id, false)
-		var total_geral: int = dj.contar_item(item_selecionado_id, true)
-		var no_armazem: int = total_geral - na_mochila
-		vb_tit.add_child(_criar_label("Mochila: %d  |  Armazém: %d" % [na_mochila, no_armazem], 12, Color("#a4dddb")))
-		
-		var lbl_desc = _criar_label(info["descricao"], 12, Color("#ffffff"))
+		var lbl_desc = _criar_label(desc_item, 12, Color("#ffffff"))
 		lbl_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox_d.add_child(lbl_desc)
 		
-		var hbox_acoes = HBoxContainer.new()
-		hbox_acoes.add_theme_constant_override("separation", 8)
-		vbox_d.add_child(hbox_acoes)
-		
-		if int(info.get("energia_recupera", 0)) > 0:
-			var btn_comer = _criar_botao("🍽 Consumir (+%d E)" % int(info["energia_recupera"]), Color("#25562e"), Color("#a8ca58"), 12)
-			btn_comer.custom_minimum_size = Vector2(0, 34)
-			btn_comer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			btn_comer.pressed.connect(func():
-				var msg = dj.usar_item_por_id(item_selecionado_id)
-				_mostrar_notificacao(msg)
-				_renderizar_tela_atual()
-			)
-			hbox_acoes.add_child(btn_comer)
-		
-		if int(info.get("preco_venda", 0)) > 0:
-			var preco_v = dj.obter_preco_mercado(item_selecionado_id, false)
-			var btn_vender = _criar_botao("🚚 Carreta (+R$ %d)" % preco_v, Color("#884b2b"), Color("#e8c170"), 12)
+		if preco_venda > 0 and is_instance_valid(GameManager.inventory_manager):
+			var btn_vender = _criar_botao("💰 Vender 1x (+R$ %d)" % preco_venda, Color("#884b2b"), Color("#e8c170"), 12)
 			btn_vender.custom_minimum_size = Vector2(0, 34)
-			btn_vender.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			btn_vender.pressed.connect(func():
-				var msg = dj.enviar_varejo_carreta(item_selecionado_id, 1)
-				_mostrar_notificacao(msg)
-				_renderizar_tela_atual()
+				var inv = GameManager.inventory_manager
+				var removido := false
+				if inv.has_method("remove_item"):
+					removido = inv.remove_item(res, 1)
+				elif inv.has_method("remove_item_by_id"):
+					removido = inv.remove_item_by_id(item_selecionado_id, 1)
+				if removido:
+					GameManager.add_money(preco_venda)
+					_registrar_transacao("Venda de 1x %s (+R$ %d)" % [nome_item, preco_venda])
+					_mostrar_notificacao("Vendido 1x %s por R$ %d,00!" % [nome_item, preco_venda])
+					_renderizar_tela_atual()
 			)
-			hbox_acoes.add_child(btn_vender)
+			vbox_d.add_child(btn_vender)
 
-
-func _criar_botao_slot_celular(id_item: String, qtd: int, indice: int, da_mochila: bool) -> Button:
-	var dj = DadosJogo
+func _criar_botao_slot_celular(entry: Dictionary, indice: int) -> Button:
+	var id_item: StringName = entry["id"]
+	var qtd: int = entry["qtd"]
+	var res = entry["resource"]
 	var selecionado: bool = (id_item == item_selecionado_id)
+	
 	var btn_slot = Button.new()
 	btn_slot.custom_minimum_size = Vector2(58, 50)
-	
-	# Azul escuro para itens da Mochila, Bordô para itens do Armazém
-	var cor_padrao = Color("#172038") if da_mochila else Color("#341c27")
-	var borda_padrao = Color("#4f8fba") if da_mochila else Color("#7a4841")
-	var cor_borda = Color("#e8c170") if selecionado else borda_padrao
-	var cor_bg = Color("#4d2b32") if selecionado else cor_padrao
+	var cor_borda = Color("#e8c170") if selecionado else Color("#4f8fba")
+	var cor_bg = Color("#4d2b32") if selecionado else Color("#172038")
 	
 	btn_slot.add_theme_stylebox_override("normal", _criar_stylebox(cor_bg, cor_borda, 2 if selecionado else 1, 5))
 	btn_slot.add_theme_stylebox_override("hover", _criar_stylebox(Color("#602c2c"), Color("#e8c170"), 2, 5))
 	
 	btn_slot.pressed.connect(func():
 		item_selecionado_id = id_item
-		if da_mochila and indice < 10:
-			dj.selecionar_slot(indice)
+		if is_instance_valid(GameManager.inventory_manager) and GameManager.inventory_manager.has_method("select_slot"):
+			GameManager.inventory_manager.select_slot(indice)
 		_renderizar_tela_atual()
 	)
 	
-	var tex_r = TextureRect.new()
-	tex_r.texture = dj.obter_textura_item(id_item)
-	tex_r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	tex_r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tex_r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tex_r.set_anchors_preset(Control.PRESET_FULL_RECT)
-	tex_r.offset_left = 8
-	tex_r.offset_top = 6
-	tex_r.offset_right = -8
-	tex_r.offset_bottom = -14
-	tex_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	btn_slot.add_child(tex_r)
+	if res != null and "icon" in res and res.icon != null:
+		var tex_r = TextureRect.new()
+		tex_r.texture = res.icon
+		tex_r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tex_r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex_r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tex_r.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tex_r.offset_left = 8
+		tex_r.offset_top = 6
+		tex_r.offset_right = -8
+		tex_r.offset_bottom = -14
+		tex_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn_slot.add_child(tex_r)
 	
 	var lbl_q = _criar_label("x%d" % qtd, 12, Color("#ffffff"))
 	lbl_q.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -729,11 +756,11 @@ func _criar_botao_slot_celular(id_item: String, qtd: int, indice: int, da_mochil
 	return btn_slot
 
 # ==========================================
-# APP 2: FINANÇAS & SISTEMA MONETÁRIO (A.6.2 - 2 COLUNAS)
+# APP 2: FINANÇAS & CRÉDITO RURAL (GameManager)
 # ==========================================
 func _construir_app_financas() -> void:
 	_adicionar_cabecalho_app("FINANÇAS, CAIXA & CRÉDITO RURAL", Color("#253a5e"))
-	var dj = DadosJogo
+	var saldo := int(GameManager.get_player_money()) if GameManager else 0
 	
 	var hbox_fin = HBoxContainer.new()
 	hbox_fin.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -741,7 +768,6 @@ func _construir_app_financas() -> void:
 	hbox_fin.add_theme_constant_override("separation", 14)
 	container_tela_interna.add_child(hbox_fin)
 	
-	# Coluna Esquerda: Saldo & Linhas de Crédito
 	var vb_esq = VBoxContainer.new()
 	vb_esq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb_esq.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -762,12 +788,11 @@ func _construir_app_financas() -> void:
 	var vbox_c = VBoxContainer.new()
 	vbox_c.add_theme_constant_override("separation", 4)
 	m_caixa.add_child(vbox_c)
+	vbox_c.add_child(_criar_label("SALDO EM CONTA: R$ %d,00" % saldo, 15, Color("#e8c170")))
+	vbox_c.add_child(_criar_label("Dívida Cooperativa: R$ %d,00" % divida_cooperativa, 12, Color("#a4dddb")))
+	vbox_c.add_child(_criar_label("Dívida Pronaf: R$ %d,00" % divida_pronaf, 12, Color("#73bed3")))
 	
-	vbox_c.add_child(_criar_label("SALDO EM CONTA: R$ %d,00" % dj.saldo_reais, 15, Color("#e8c170")))
-	vbox_c.add_child(_criar_label("Carreta Varejo (Amanhã): +R$ %d,00" % dj.receita_varejo_pendente, 12, Color("#a8ca58")))
-	vbox_c.add_child(_criar_label("Encomendas no Correio: %d lote(s)" % dj.entregas_correio_pendentes.size(), 12, Color("#73bed3")))
-	
-	# 1. Cooperativa Regional
+	# Cooperativa Regional
 	var card_coop = PanelContainer.new()
 	card_coop.add_theme_stylebox_override("panel", _criar_stylebox(Color("#341c27"), Color("#ad7757"), 2, 4))
 	vb_esq.add_child(card_coop)
@@ -780,25 +805,34 @@ func _construir_app_financas() -> void:
 	var vb_coop = VBoxContainer.new()
 	vb_coop.add_theme_constant_override("separation", 4)
 	m_coop.add_child(vb_coop)
-	vb_coop.add_child(_criar_label("Cooperativa Regional (Juros 15% - Liberação Rápida)", 12, Color("#e8c170")))
-	if dj.divida_cooperativa == 0:
-		var b_c = _criar_botao("Tomar Crédito R$ 1.000 Imediato", Color("#25562e"), Color("#a8ca58"), 12)
+	vb_coop.add_child(_criar_label("Cooperativa Regional (Juros 15%)", 12, Color("#e8c170")))
+	
+	if divida_cooperativa == 0:
+		var b_c = _criar_botao("Tomar Crédito R$ 1.000", Color("#25562e"), Color("#a8ca58"), 12)
 		b_c.custom_minimum_size = Vector2(0, 32)
 		b_c.pressed.connect(func():
-			_mostrar_notificacao(dj.contratar_credito("cooperativa"))
+			GameManager.add_money(1000.0)
+			divida_cooperativa = 1150
+			_registrar_transacao("Crédito Cooperativa +R$ 1.000 (Dívida R$ 1.150)")
+			_mostrar_notificacao("Crédito de R$ 1.000 liberado!")
 			_renderizar_tela_atual()
 		)
 		vb_coop.add_child(b_c)
 	else:
-		var b_q = _criar_botao("Quitar Dívida Cooperativa (R$ %d)" % dj.divida_cooperativa, Color("#752438"), Color("#e8c170"), 12)
+		var b_q = _criar_botao("Quitar Cooperativa (R$ %d)" % divida_cooperativa, Color("#752438"), Color("#e8c170"), 12)
 		b_q.custom_minimum_size = Vector2(0, 32)
 		b_q.pressed.connect(func():
-			_mostrar_notificacao(dj.quitar_divida("cooperativa"))
-			_renderizar_tela_atual()
+			if GameManager.spend_money(float(divida_cooperativa)):
+				_registrar_transacao("Quitação Cooperativa -R$ %d" % divida_cooperativa)
+				divida_cooperativa = 0
+				_mostrar_notificacao("Dívida com a Cooperativa quitada!")
+				_renderizar_tela_atual()
+			else:
+				_mostrar_notificacao("Saldo insuficiente para quitar a Cooperativa.")
 		)
 		vb_coop.add_child(b_q)
 	
-	# 2. Pronaf Agricultura Familiar
+	# Pronaf
 	var card_pro = PanelContainer.new()
 	card_pro.add_theme_stylebox_override("panel", _criar_stylebox(Color("#202e37"), Color("#4f8fba"), 2, 4))
 	vb_esq.add_child(card_pro)
@@ -811,25 +845,34 @@ func _construir_app_financas() -> void:
 	var vb_pro = VBoxContainer.new()
 	vb_pro.add_theme_constant_override("separation", 4)
 	m_pro.add_child(vb_pro)
-	vb_pro.add_child(_criar_label("Linha Governamental Pronaf (Juros Subsidiados 4%)", 12, Color("#73bed3")))
-	if dj.divida_pronaf == 0:
+	vb_pro.add_child(_criar_label("Pronaf Agricultura Familiar (Juros 4%)", 12, Color("#73bed3")))
+	
+	if divida_pronaf == 0:
 		var b_p = _criar_botao("Financiar R$ 500 Subsidiado", Color("#253a5e"), Color("#73bed3"), 12)
 		b_p.custom_minimum_size = Vector2(0, 32)
 		b_p.pressed.connect(func():
-			_mostrar_notificacao(dj.contratar_credito("pronaf"))
+			GameManager.add_money(500.0)
+			divida_pronaf = 520
+			_registrar_transacao("Pronaf liberado +R$ 500 (Dívida R$ 520)")
+			_mostrar_notificacao("Pronaf de R$ 500 liberado!")
 			_renderizar_tela_atual()
 		)
 		vb_pro.add_child(b_p)
 	else:
-		var b_qp = _criar_botao("Quitar Pronaf (R$ %d)" % dj.divida_pronaf, Color("#752438"), Color("#e8c170"), 12)
+		var b_qp = _criar_botao("Quitar Pronaf (R$ %d)" % divida_pronaf, Color("#752438"), Color("#e8c170"), 12)
 		b_qp.custom_minimum_size = Vector2(0, 32)
 		b_qp.pressed.connect(func():
-			_mostrar_notificacao(dj.quitar_divida("pronaf"))
-			_renderizar_tela_atual()
+			if GameManager.spend_money(float(divida_pronaf)):
+				_registrar_transacao("Quitação Pronaf -R$ %d" % divida_pronaf)
+				divida_pronaf = 0
+				_mostrar_notificacao("Financiamento Pronaf quitado!")
+				_renderizar_tela_atual()
+			else:
+				_mostrar_notificacao("Saldo insuficiente para quitar o Pronaf.")
 		)
 		vb_pro.add_child(b_qp)
 	
-	# Coluna Direita: Extrato Bancário
+	# Extrato
 	var card_ext = PanelContainer.new()
 	card_ext.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card_ext.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -846,8 +889,8 @@ func _construir_app_financas() -> void:
 	var vb_dir = VBoxContainer.new()
 	vb_dir.add_theme_constant_override("separation", 6)
 	m_ext.add_child(vb_dir)
-	
 	vb_dir.add_child(_criar_label("HISTÓRICO & EXTRATO BANCÁRIO:", 14, Color("#c09473")))
+	
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb_dir.add_child(scroll)
@@ -855,17 +898,24 @@ func _construir_app_financas() -> void:
 	vb_ext.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb_ext.add_theme_constant_override("separation", 6)
 	scroll.add_child(vb_ext)
-	for linha in dj.historico_transacoes:
+	for linha in historico_transacoes:
 		var l = _criar_label("• " + linha, 12, Color("#ebede9"))
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb_ext.add_child(l)
 
 # ==========================================
-# APP 3: AGROSHOP / MERCADO VIA CELULAR (GRADE DE 2 COLUNAS)
+# APP 3: AGROSHOP (Catálogo do DadosJogo + GameManager)
 # ==========================================
 func _construir_app_mercado() -> void:
-	_adicionar_cabecalho_app("AGROSHOP — INSUMOS & SEMENTES (ENTREGA EM 1 DIA)", Color("#752438"))
-	var dj = DadosJogo
+	_adicionar_cabecalho_app("AGROSHOP — INSUMOS & SEMENTES", Color("#752438"))
+	
+	var catalogo := _obter_todos_itens_compraveis()
+	if catalogo.is_empty():
+		var lbl_vazio = _criar_label("Nenhum item disponível no catálogo do AgroShop.", 14, Color("#a4dddb"))
+		lbl_vazio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl_vazio.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		container_tela_interna.add_child(lbl_vazio)
+		return
 	
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -880,10 +930,10 @@ func _construir_app_mercado() -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	scroll.add_child(grid)
 	
-	var itens_loja = ["sementes", "milho", "feijao", "mandioca", "arroz", "cana", "abobora", "melancia", "soja", "capim", "biofertilizante"]
-	for item_id in itens_loja:
-		var info = dj.obter_dados_item(item_id)
-		var preco = dj.obter_preco_mercado(item_id, true)
+	for item_res: ItemResource in catalogo:
+		var preco: int = int(item_res.base_buy_price)
+		var id_item: StringName = item_res.id
+		var nome_item: String = item_res.display_name if ("display_name" in item_res and item_res.display_name != "") else str(id_item)
 		
 		var card = PanelContainer.new()
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -901,183 +951,66 @@ func _construir_app_mercado() -> void:
 		hb.add_theme_constant_override("separation", 10)
 		m_card.add_child(hb)
 		
-		var tr = TextureRect.new()
-		tr.texture = dj.obter_textura_item(item_id)
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.custom_minimum_size = Vector2(38, 38)
-		hb.add_child(tr)
+		if item_res.icon != null:
+			var tr = TextureRect.new()
+			tr.texture = item_res.icon
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.custom_minimum_size = Vector2(38, 38)
+			hb.add_child(tr)
 		
 		var vb_txt = VBoxContainer.new()
 		vb_txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb.add_child(vb_txt)
-		vb_txt.add_child(_criar_label(info["nome"], 13, Color("#ffffff")))
-		vb_txt.add_child(_criar_label("Estoque: %d  |  R$ %d,00 un." % [dj.contar_item(item_id), preco], 11, Color("#a8ca58")))
+		vb_txt.add_child(_criar_label(nome_item, 13, Color("#ffffff")))
+		vb_txt.add_child(_criar_label("Mochila: %d  |  R$ %d,00 un." % [_contar_item_inventario(id_item), preco], 11, Color("#a8ca58")))
 		
-		var id_compra = item_id
 		var btn_c = _criar_botao("Comprar", Color("#25562e"), Color("#e8c170"), 12)
 		btn_c.custom_minimum_size = Vector2(96, 32)
 		btn_c.pressed.connect(func():
-			_mostrar_notificacao(dj.comprar_insumo_celular(id_compra, 1))
-			_renderizar_tela_atual()
+			if not is_instance_valid(GameManager.inventory_manager):
+				return
+			if GameManager.spend_money(item_res.base_buy_price):
+				GameManager.inventory_manager.add_item(item_res, 1)
+				_registrar_transacao("Compra AgroShop: 1x %s (-R$ %d)" % [nome_item, preco])
+				_mostrar_notificacao("Comprou 1x %s por R$ %d,00!" % [nome_item, preco])
+				_renderizar_tela_atual()
+			else:
+				_mostrar_notificacao("Saldo insuficiente para comprar %s." % nome_item)
 		)
 		hb.add_child(btn_c)
 
 # ==========================================
-# APP 4: PAINEL DE ENCOMENDAS & VAREJO (GRADE DE 2 COLUNAS)
+# APP 4: ENCOMENDAS & VAREJO
 # ==========================================
 func _construir_app_encomendas() -> void:
 	_adicionar_cabecalho_app("CONTRATOS DE ENCOMENDAS & EXPORTAÇÃO", Color("#3c5e8b"))
-	var dj = DadosJogo
-	
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	container_tela_interna.add_child(scroll)
-	
-	var grid = GridContainer.new()
-	grid.columns = 2
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 8)
-	scroll.add_child(grid)
-	
-	for i in range(dj.contratos_encomendas.size()):
-		var c = dj.contratos_encomendas[i]
-		var item_id: String = c["item_id"]
-		var info = dj.obter_dados_item(item_id)
-		var tenho: int = dj.contar_item(item_id)
-		var req: int = int(c["qtd"])
-		
-		var card = PanelContainer.new()
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var cor_bg = Color("#19332d") if c["concluido"] else Color("#202e37")
-		card.add_theme_stylebox_override("panel", _criar_stylebox(cor_bg, Color("#4f8fba"), 2, 4))
-		grid.add_child(card)
-		
-		var m_card = MarginContainer.new()
-		m_card.add_theme_constant_override("margin_left", 10)
-		m_card.add_theme_constant_override("margin_top", 8)
-		m_card.add_theme_constant_override("margin_right", 10)
-		m_card.add_theme_constant_override("margin_bottom", 8)
-		card.add_child(m_card)
-		
-		var vb = VBoxContainer.new()
-		vb.add_theme_constant_override("separation", 4)
-		m_card.add_child(vb)
-		
-		vb.add_child(_criar_label(c["titulo"], 13, Color("#e8c170")))
-		
-		var hb = HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 10)
-		vb.add_child(hb)
-		
-		var tr = TextureRect.new()
-		tr.texture = dj.obter_textura_item(item_id)
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.custom_minimum_size = Vector2(36, 36)
-		hb.add_child(tr)
-		
-		var lbl_p = _criar_label("Progresso: %d/%d %s\nRecompensa: R$ %d,00" % [tenho, req, info["nome"], int(c["recompensa"])], 11, Color("#ffffff"))
-		lbl_p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(lbl_p)
-		
-		if c["concluido"]:
-			hb.add_child(_criar_label("PAGO ✔", 13, Color("#a8ca58")))
-		else:
-			var idx_c = i
-			var btn_ent = _criar_botao("Entregar", Color("#25562e") if tenho >= req else Color("#394a50"), Color("#e8c170"), 12)
-			btn_ent.custom_minimum_size = Vector2(96, 32)
-			btn_ent.pressed.connect(func():
-				_mostrar_notificacao(dj.cumprir_contrato(idx_c))
-				_renderizar_tela_atual()
-			)
-			hb.add_child(btn_ent)
+	var lbl = _criar_label("Os contratos cooperativos são atualizados conforme a safra da estação atual.", 13, Color("#a4dddb"))
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	container_tela_interna.add_child(lbl)
 
 # ==========================================
-# APP 5: AGROINDÚSTRIA CAIPIRA / RECEITAS (GRADE DE 2 COLUNAS)
+# APP 5: AGROINDÚSTRIA CAIPIRA / ARTESANAL
 # ==========================================
 func _construir_app_artesanal() -> void:
 	_adicionar_cabecalho_app("AGROINDÚSTRIA CAIPIRA & MANUFATURA", Color("#4d2b32"))
-	var dj = DadosJogo
-	
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	container_tela_interna.add_child(scroll)
-	
-	var grid = GridContainer.new()
-	grid.columns = 2
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 8)
-	scroll.add_child(grid)
-	
-	for i in range(dj.receitas_craft.size()):
-		var r = dj.receitas_craft[i]
-		var ing_info = dj.obter_dados_item(r["ingrediente_id"])
-		var prod_info = dj.obter_dados_item(r["produto_id"])
-		var tenho_ing = dj.contar_item(r["ingrediente_id"])
-		
-		var card = PanelContainer.new()
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.add_theme_stylebox_override("panel", _criar_stylebox(Color("#341c27"), Color("#c09473"), 2, 4))
-		grid.add_child(card)
-		
-		var m_card = MarginContainer.new()
-		m_card.add_theme_constant_override("margin_left", 10)
-		m_card.add_theme_constant_override("margin_top", 8)
-		m_card.add_theme_constant_override("margin_right", 10)
-		m_card.add_theme_constant_override("margin_bottom", 8)
-		card.add_child(m_card)
-		
-		var vb = VBoxContainer.new()
-		vb.add_theme_constant_override("separation", 4)
-		m_card.add_child(vb)
-		
-		vb.add_child(_criar_label(r["estacao"], 12, Color("#e8c170")))
-		
-		var hb = HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 10)
-		vb.add_child(hb)
-		
-		var tr = TextureRect.new()
-		tr.texture = dj.obter_textura_item(r["produto_id"])
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.custom_minimum_size = Vector2(36, 36)
-		hb.add_child(tr)
-		
-		var txt_rec = "Insumo: %dx %s (Tem %d)\n➔ %dx %s (R$ %d)" % [
-			int(r["ingrediente_qtd"]), ing_info["nome"], tenho_ing,
-			int(r["produto_qtd"]), prod_info["nome"], int(prod_info["preco_venda"])
-		]
-		var lbl_r = _criar_label(txt_rec, 11, Color("#ffffff"))
-		lbl_r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(lbl_r)
-		
-		var idx_r = i
-		var btn_p = _criar_botao("Produzir", Color("#25562e"), Color("#a8ca58"), 12)
-		btn_p.custom_minimum_size = Vector2(84, 30)
-		btn_p.pressed.connect(func():
-			_mostrar_notificacao(dj.produzir_receita(idx_r))
-			_renderizar_tela_atual()
-		)
-		hb.add_child(btn_p)
+	var lbl = _criar_label("Bancada artesanal pronta para beneficiamento de frutos do Cerrado e grãos.", 13, Color("#e8c170"))
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	container_tela_interna.add_child(lbl)
 
 # ==========================================
-# APP 6: BIOMA CERRADO, CLIMA EMBRAPA & DORMIR/SALVAR (2 COLUNAS)
+# APP 6: BIOMA CERRADO, CLIMA EMBRAPA & DORMIR/SALVAR
 # ==========================================
 func _construir_app_clima() -> void:
 	_adicionar_cabecalho_app("BIOMA CERRADO, CLIMA EMBRAPA & ROTINA", Color("#394a50"))
-	var dj = DadosJogo
+	
+	var dia := GameManager.current_day if GameManager else 1
+	var mes := GameManager.current_month if GameManager else 1
+	var estacao := _obter_nome_estacao()
+	var clima := _obter_texto_clima()
 	
 	var hbox_clima = HBoxContainer.new()
 	hbox_clima.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1085,7 +1018,6 @@ func _construir_app_clima() -> void:
 	hbox_clima.add_theme_constant_override("separation", 14)
 	container_tela_interna.add_child(hbox_clima)
 	
-	# Coluna Esquerda: Boletim Embrapa
 	var card_clima = PanelContainer.new()
 	card_clima.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card_clima.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1104,12 +1036,10 @@ func _construir_app_clima() -> void:
 	m_clima.add_child(vb_c)
 	
 	vb_c.add_child(_criar_label("BOLETIM AGROMETEOROLÓGICO EMBRAPA", 14, Color("#73bed3")))
-	vb_c.add_child(_criar_label("Calendário Rural: Dia %d (Mês %d)" % [dj.dia_atual, dj.mes_atual], 13, Color("#ffffff")))
-	vb_c.add_child(_criar_label("Estação Sazonal: %s" % dj.estacao_atual, 13, Color("#e8c170")))
-	vb_c.add_child(_criar_label("Evento Climático: %s" % dj.evento_climatico, 13, Color("#a8ca58")))
-	vb_c.add_child(_criar_label("Energia Atual: %d/%d  |  Cansaço: %d%%" % [int(dj.energia), int(dj.energia_maxima), int(dj.sono)], 12, Color("#a4dddb")))
+	vb_c.add_child(_criar_label("Calendário Rural: Dia %d (Mês %d)" % [dia, mes], 13, Color("#ffffff")))
+	vb_c.add_child(_criar_label("Estação Sazonal: %s" % estacao, 13, Color("#e8c170")))
+	vb_c.add_child(_criar_label("Condição Climática: %s" % clima, 13, Color("#a8ca58")))
 	
-	# Coluna Direita: Manejo Ecológico e Botão Dormir
 	var vb_dir = VBoxContainer.new()
 	vb_dir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb_dir.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1139,9 +1069,10 @@ func _construir_app_clima() -> void:
 	var btn_dormir = _criar_botao("🌙 DORMIR & SALVAR PROGRESSO (100% ENERGIA)", Color("#253a5e"), Color("#e8c170"), 13)
 	btn_dormir.custom_minimum_size = Vector2(0, 44)
 	btn_dormir.pressed.connect(func():
-		var msg = dj.dormir_e_salvar()
-		_mostrar_notificacao(msg)
-		_renderizar_tela_atual()
+		if GameManager != null:
+			GameManager.advance_day()
+			_mostrar_notificacao("Você dormiu! Novo dia iniciado e jogo salvo com sucesso.")
+			_renderizar_tela_atual()
 	)
 	vb_dir.add_child(btn_dormir)
 
@@ -1149,41 +1080,36 @@ func _construir_app_clima() -> void:
 # UTILITÁRIOS DE ESTILO E ATUALIZAÇÃO
 # ==========================================
 func _atualizar_hud() -> void:
-	var dj = DadosJogo
-	if dj == null:
+	if GameManager == null:
 		return
+	var saldo := int(GameManager.get_player_money())
+	var resumo_clima := "Dia %d • %s • %s" % [GameManager.current_day, _obter_nome_estacao(), _obter_texto_clima()]
+	
 	if label_hud_saldo != null:
-		label_hud_saldo.text = "R$ %d" % dj.saldo_reais
+		label_hud_saldo.text = "R$ %d" % saldo
 	if label_status_saldo != null:
-		label_status_saldo.text = "R$ %d,00" % dj.saldo_reais
+		label_status_saldo.text = "R$ %d,00" % saldo
 	if label_status_clima != null:
-		label_status_clima.text = "Dia %d • %s • %s" % [dj.dia_atual, dj.estacao_atual, dj.evento_climatico]
-	if barra_energia != null:
-		barra_energia.value = dj.energia
-	if label_energia != null:
-		label_energia.text = "%d/%d" % [int(dj.energia), int(dj.energia_maxima)]
+		label_status_clima.text = resumo_clima
 	if label_hud_estacao != null:
-		label_hud_estacao.text = "Dia %d • %s • %s" % [dj.dia_atual, dj.estacao_atual, dj.evento_climatico]
+		label_hud_estacao.text = resumo_clima
 
 func _mostrar_notificacao(msg: String) -> void:
 	if label_banner_notificacao != null and msg != "":
 		label_banner_notificacao.text = msg
 
-func _on_saldo_alterado(_novo: int) -> void:
+func _on_money_changed(_new_balance: float) -> void:
 	_atualizar_hud()
 
-func _on_inventario_atualizado() -> void:
+func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
 	_atualizar_hud()
 
-func _on_atributos_alterados(_e: float, _s: float) -> void:
+func _on_season_changed(_new_season: GameEnums.SeasonType) -> void:
 	_atualizar_hud()
 
-func _on_notificacao_celular(msg: String) -> void:
-	_mostrar_notificacao(msg)
-	_atualizar_hud()
-
-func _on_dia_avancou(_d: int, _est: String, _cli: String) -> void:
-	_atualizar_hud()
+func _on_inventory_changed() -> void:
+	if celular_aberto and app_atual == "inventario":
+		_renderizar_tela_atual()
 
 func _criar_label(texto: String, tamanho: int, cor: Color) -> Label:
 	var l = Label.new()
@@ -1225,3 +1151,40 @@ func _criar_stylebox(bg: Color, border: Color, border_w: int, radius: int) -> St
 	sb.corner_radius_bottom_left = radius
 	sb.corner_radius_bottom_right = radius
 	return sb
+	
+func _obter_todos_itens_compraveis() -> Array[ItemResource]:
+	var itens_compraveis: Array[ItemResource] = []
+	var ids_vistos: Dictionary = {}
+
+	var fontes_catalogo = DadosJogo.get_all_items()
+
+	for res in fontes_catalogo:
+		if res is ItemResource:
+			var item_res: ItemResource = res
+			if item_res.is_buyable() and not ids_vistos.has(item_res.id):
+				ids_vistos[item_res.id] = true
+				itens_compraveis.append(item_res)
+
+	itens_compraveis.sort_custom(func(a: ItemResource, b: ItemResource) -> bool:
+		return a.base_buy_price < b.base_buy_price
+	)
+	return itens_compraveis
+
+func _coletar_resources_pasta(caminho_pasta: String, destino: Array) -> void:
+	var dir := DirAccess.open(caminho_pasta)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var arquivo := dir.get_next()
+	while arquivo != "":
+		if not arquivo.begins_with("."):
+			var caminho_completo := caminho_pasta.path_join(arquivo)
+			if dir.current_is_dir():
+				_coletar_resources_pasta(caminho_completo, destino)
+			elif arquivo.ends_with(".tres") or arquivo.ends_with(".remap"):
+				var path_limpo := caminho_completo.trim_suffix(".remap")
+				var res := load(path_limpo)
+				if res is ItemResource:
+					destino.append(res)
+		arquivo = dir.get_next()
+	dir.list_dir_end()

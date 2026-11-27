@@ -1,14 +1,20 @@
+class_name PlayerController
 extends CharacterBody2D
 
+signal energy_changed(current: float, maximum: float)
+
+@export_group("Energia e Movimento")
+@export var max_energy: float = 100.0
+@export var normal_speed: float = 120.0
+@export var exhaust_speed: float = 20.0
+@export var low_energy_threshold: float = 5.0
+@export var walk_energy_cost_per_sec: float = 0.8
+@export var default_tool_energy_cost: float = 3.0
+
+@export_group("Áudio de Passos")
 @export var grass_sounds: Array[AudioStream] = []
 @export var dirt_sounds: Array[AudioStream] = []
 @export var wood_sounds: Array[AudioStream] = []
-
-signal acao_primaria(alvo: Object, pos: Vector2)
-signal acao_secundaria(alvo: Object, pos: Vector2)
-signal acao_concluida(nome: String)
-signal acao_cancelada(nome: String)
-signal andou(delta: float)
 
 enum Estado {
 	LIVRE,
@@ -19,35 +25,40 @@ enum Estado {
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detector: RayCast2D = $RayCast2D
 @onready var footsteps: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var inventory: InventoryManager = $InventoryManager
 
 const ALCANCE: float = 24.0
 const TEMPO_DESMAIO: float = 1.5
+const STEP_INTERVAL: float = 0.35
 
+var current_energy: float = 100.0
 var estado: Estado = Estado.LIVRE
 var vel: float = 120.0
 var dir: Vector2 = Vector2.DOWN
 var pos_inicial: Vector2 = Vector2.ZERO
 var terrain_layer: TileMapLayer = null
 var _step_timer: float = 0.0
-const STEP_INTERVAL: float = 0.35
 
 func _ready() -> void:
+	add_to_group("player")
 	pos_inicial = global_position
-	ControladorMundo.registrar_jogador(self)
+	current_energy = max_energy
+	vel = normal_speed
 	_atualizar_detector()
 	terrain_layer = get_tree().current_scene.find_child("TerrainLayer", true, false) as TileMapLayer
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if estado != Estado.LIVRE:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
 
+	# Velocidade cai para 20 se a energia estiver abaixo de 5
+	vel = exhaust_speed if current_energy < low_energy_threshold else normal_speed
+
 	var entrada: Vector2 = Input.get_vector(
 		"move_left", "move_right", "move_up", "move_down"
 	)
-
-	var pos_antiga: Vector2 = global_position
 
 	if entrada != Vector2.ZERO:
 		if entrada.x != 0 and entrada.y != 0:
@@ -58,39 +69,55 @@ func _physics_process(_delta: float) -> void:
 		velocity = dir * vel
 		_atualizar_detector()
 		animar("walk")
+		
+		# Gasta energia ao andar
+		consume_energy(walk_energy_cost_per_sec * delta)
 	else:
 		velocity = Vector2.ZERO
 		animar("idle")
 
 	move_and_slide()
-
-	if not global_position.is_equal_approx(pos_antiga):
-		andou.emit()
 		
 	if velocity.length() > 10.0:
-		_step_timer -= _delta
+		_step_timer -= delta
 		if _step_timer <= 0.0:
 			_play_footstep_sound()
 			_step_timer = STEP_INTERVAL
 	else:
 		_step_timer = 0.05
-		if footsteps.playing:
+		if footsteps and footsteps.playing:
 			footsteps.stop()
 
+func consume_energy(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	current_energy = maxf(0.0, current_energy - amount)
+	vel = exhaust_speed if current_energy < low_energy_threshold else normal_speed
+	energy_changed.emit(current_energy, max_energy)
+	
+	if current_energy <= 0.0 and estado == Estado.LIVRE:
+		desmaiar()
+
+func restore_energy(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	current_energy = minf(max_energy, current_energy + amount)
+	vel = exhaust_speed if current_energy < low_energy_threshold else normal_speed
+	energy_changed.emit(current_energy, max_energy)
+
 func _play_footstep_sound() -> void:
-	var floor_type := _get_floor_type()
+	var floor_type: String = _get_floor_type()
 	var sound_list: Array[AudioStream] = []
 	
-	# Match the exact values you typed into the "type" Custom Data layer
 	match floor_type:
 		"water":
-			sound_list = wood_sounds # pq o pier fica em cima da água
+			sound_list = wood_sounds
 		"grass":
 			sound_list = grass_sounds
 		"dirt", "earth":
 			sound_list = dirt_sounds
 		_:
-			sound_list = grass_sounds # Default fallback
+			sound_list = grass_sounds
 
 	if sound_list.is_empty() or not footsteps:
 		return
@@ -103,14 +130,13 @@ func _get_floor_type() -> String:
 	if not terrain_layer:
 		return ""
 	
-	# Position at the player's feet (offset by +5 on the Y-axis)
-	var feet_pos := global_position + Vector2(0, 5)
-	var local_pos := terrain_layer.to_local(feet_pos)
-	var map_coords := terrain_layer.local_to_map(local_pos)
+	var feet_pos: Vector2 = global_position + Vector2(0, 5)
+	var local_pos: Vector2 = terrain_layer.to_local(feet_pos)
+	var map_coords: Vector2i = terrain_layer.local_to_map(local_pos)
 	
 	var tile_data: TileData = terrain_layer.get_cell_tile_data(map_coords)
 	if tile_data:
-		var value = tile_data.get_custom_data("type")
+		var value: Variant = tile_data.get_custom_data("type")
 		if value != null:
 			return str(value).to_lower().strip_edges()
 			
@@ -119,49 +145,110 @@ func _get_floor_type() -> String:
 func _atualizar_detector() -> void:
 	if detector == null:
 		return
-
 	detector.target_position = dir * ALCANCE
 
-func detectar_alvo() -> Dictionary:
-	var alvo: Object = null
-	var pos: Vector2 = global_position + dir * ALCANCE
+const ALCANCE_FERRAMENTA: float = 36.0 # Raio em pixels ao redor do player onde o mouse alcança
 
+func detectar_alvo() -> Dictionary:
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var vetor_para_mouse: Vector2 = mouse_pos - global_position
+	var distancia: float = vetor_para_mouse.length()
+	
+	var pos_alvo: Vector2
+	var delta_iso := Vector2(vetor_para_mouse.x * 0.5, vetor_para_mouse.y)
+	var dentro_do_alcance: bool = delta_iso.length() <= 24.0
+	
+	if dentro_do_alcance:
+		pos_alvo = mouse_pos
+	else:
+		# Se o mouse estiver longe demais, trava no limite máximo do alcance na direção do mouse
+		pos_alvo = global_position + vetor_para_mouse.normalized() * ALCANCE_FERRAMENTA
+
+	var alvo: Object = null
 	if detector != null:
+		detector.target_position = pos_alvo - global_position
 		detector.force_raycast_update()
 
 		if detector.is_colliding():
 			alvo = detector.get_collider()
-			pos = detector.get_collision_point()
+			pos_alvo = detector.get_collision_point()
 
 	return {
 		"alvo": alvo,
-		"pos": pos
+		"pos": pos_alvo,
+		"dentro_do_alcance": dentro_do_alcance,
+		"direcao": vetor_para_mouse.normalized() if distancia > 0.1 else dir
 	}
-
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if estado != Estado.LIVRE:
 		return
 
 	if event.is_action_pressed("use_tool"):
-		var info: Dictionary = detectar_alvo()
-		acao_primaria.emit(info["alvo"], info["pos"])
+		_usar_item_equipado()
 
 	elif event.is_action_pressed("interact"):
 		var info: Dictionary = detectar_alvo()
 		var alvo: Object = info["alvo"]
 		
 		if alvo != null:
-			if alvo.has_method("interact"):
-				alvo.interact(self)
-			elif alvo is Node:
-				for filho in alvo.get_children():
-					if filho.has_method("interact"):
-						filho.interact(self)
-						break
-			elif alvo.get_parent() != null and alvo.get_parent().has_method("interact"):
-				alvo.get_parent().interact(self)
-				
-		acao_secundaria.emit(alvo, info["pos"])
+			_tentar_interagir(alvo)
+
+func _usar_item_equipado() -> void:
+	if inventory == null:
+		return
+
+	var item := inventory.get_equipped_item()
+	if item == null:
+		return
+	
+	var info: Dictionary = detectar_alvo()
+	var alvo: Object = info["alvo"]
+	var pos_alvo: Vector2 = info["pos"]
+	var dentro_do_alcance: bool = info["dentro_do_alcance"]
+
+	if item is ToolResource:
+		# Atualiza a direção do personagem para olhar para onde clicou
+		dir = info["direcao"]
+		
+		var custo: float = float(item.energy_cost) if "energy_cost" in item else default_tool_energy_cost
+		if current_energy < custo:
+			return
+		
+		consume_energy(custo)
+		animar(item.id)
+
+		if alvo != null:
+			if alvo.has_method("use_tool"):
+				alvo.use_tool(item, self)
+			elif alvo.get_parent() != null and alvo.get_parent().has_method("use_tool"):
+				alvo.get_parent().use_tool(item, self)
+		elif dentro_do_alcance and terrain_layer != null and terrain_layer.has_method("use_tool"):
+			terrain_layer.use_tool(item, self, pos_alvo)
+
+	elif item is ConsumableResource:
+		if inventory.remove_item(item, 1):
+			var recup: float = float(item.energy_restore) if "energy_restore" in item else 25.0
+			restore_energy(recup)
+			
+	elif item is SeedResource:
+		if dentro_do_alcance and terrain_layer != null and terrain_layer.has_method("plantar_semente"):
+			if terrain_layer.plantar_semente(item, pos_alvo):
+				inventory.remove_item(item, 1)
+				dir = info["direcao"]
+
+func _tentar_interagir(alvo: Object) -> void:
+	if alvo.has_method("interact"):
+		alvo.interact(self)
+		return
+		
+	if alvo is Node:
+		for filho in alvo.get_children():
+			if filho.has_method("interact"):
+				filho.interact(self)
+				return
+		if alvo.get_parent() != null and alvo.get_parent().has_method("interact"):
+			alvo.get_parent().interact(self)
 
 func animar(nome: String) -> void:
 	if sprite == null or sprite.sprite_frames == null or estado != Estado.LIVRE:
@@ -189,9 +276,6 @@ func animar(nome: String) -> void:
 
 	if not sprite.sprite_frames.has_animation(anim):
 		push_warning("Animação não encontrada: " + anim)
-
-		if not movimento:
-			acao_cancelada.emit(nome)
 		return
 
 	if movimento:
@@ -200,7 +284,6 @@ func animar(nome: String) -> void:
 
 	if sprite.sprite_frames.get_animation_loop(anim):
 		push_error("Animação de ação com loop: " + anim)
-		acao_cancelada.emit(nome)
 		return
 
 	estado = Estado.DESMAIADO if nome == "desmaiar" else Estado.ACAO
@@ -212,29 +295,30 @@ func animar(nome: String) -> void:
 	if nome != "desmaiar":
 		estado = Estado.LIVRE
 
-	acao_concluida.emit(nome)
-
 func desmaiar() -> void:
 	if estado != Estado.LIVRE:
 		return
 
-	estado = Estado.LIVRE
 	await animar("desmaiar")
 
 	if estado == Estado.DESMAIADO:
 		await get_tree().create_timer(TEMPO_DESMAIO).timeout
+		GameManager.advance_day(true)
+		acordar()
 
 func acordar() -> void:
 	sprite.stop()
 	global_position = pos_inicial
 	velocity = Vector2.ZERO
 	estado = Estado.LIVRE
+	restore_energy(max_energy)
 
 	dir = Vector2.DOWN
 	_atualizar_detector()
 
 	animar("idle")
 
-func _exit_tree() -> void:
-	if ControladorMundo.jogador_atual == self:
-		ControladorMundo.jogador_atual = null
+func reset_for_new_day() -> void:
+	estado = Estado.LIVRE
+	velocity = Vector2.ZERO
+	restore_energy(max_energy)

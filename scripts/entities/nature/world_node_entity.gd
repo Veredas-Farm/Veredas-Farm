@@ -1,5 +1,5 @@
 class_name WorldNodeEntity
-extends StaticBody2D
+extends Node2D
 
 @export var node_id: StringName = &""
 var node_data: WorldNodeResource

@@ -29,3 +29,9 @@ func _load_resources_from_dir(path: String) -> void:
 
 func get_item(id: StringName) -> ItemResource:
 	return _items_by_id.get(id, null)
+	
+func get_world_node(node_id: StringName) -> WorldNodeResource:
+	for res in DadosJogo.get_all_world_nodes():
+		if res != null and res.id == node_id:
+			return res
+	return null

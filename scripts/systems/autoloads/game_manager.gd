@@ -1,0 +1,167 @@
+extends Node
+
+signal day_passed(day: int, month: int, season: GameEnums.SeasonType)
+signal season_changed(new_season: GameEnums.SeasonType)
+signal money_changed(new_balance: float)
+
+const DAYS_PER_MONTH: int = 28
+const MONTHS_PER_YEAR: int = 12
+
+@export var season_configs: Dictionary[GameEnums.SeasonType, SeasonResource] = {}
+@export var starting_money: float = 500.0
+
+var current_season: GameEnums.SeasonType = GameEnums.SeasonType.DRY
+var current_month: int = 1
+var current_day: int = 1
+var _player_money: float = 500.0
+
+var time_manager: CicloDiaNoite = null
+var weather_system: WeatherSystem = null
+var player: PlayerController = null
+var inventory_manager: InventoryManager = null
+var world_generator: WorldGenerator = null
+
+func _ready() -> void:
+	_player_money = starting_money
+	if season_configs.is_empty():
+		season_configs = DadosJogo.get_all_seasons()
+
+func register_world_systems(
+	p_time: CicloDiaNoite,
+	p_weather: WeatherSystem,
+	p_player: PlayerController,
+	p_generator: WorldGenerator
+) -> void:
+	time_manager = p_time
+	weather_system = p_weather
+	player = p_player
+	world_generator = p_generator
+	
+	if player:
+		inventory_manager = player.get_node_or_null("InventoryManager")
+
+	if SaveManager.existe_save():
+		load_saved_game()
+	else:
+		start_new_game()
+
+func start_new_game() -> void:
+	current_day = 1
+	current_month = 1
+	current_season = _resolve_season_for_month(current_month)
+	_player_money = starting_money
+
+	if inventory_manager:
+		inventory_manager.clear()
+		var starting_items := DadosJogo.get_starting_items()
+		for item_id: StringName in starting_items:
+			var item_res := DadosJogo.get_item(item_id)
+			if item_res:
+				inventory_manager.add_item(item_res, starting_items[item_id])
+
+	world_generator.generate_new_world()
+	weather_system.roll_daily_weather(season_configs.get(current_season))
+	money_changed.emit(_player_money)
+
+func advance_day(pular_para_manha: bool = false) -> void:
+	current_day += 1
+	if current_day > DAYS_PER_MONTH:
+		current_day = 1
+		current_month += 1
+		if current_month > MONTHS_PER_YEAR:
+			current_month = 1
+		_check_season_change()
+
+	_on_day_passed(pular_para_manha)
+
+func add_money(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	_player_money += amount
+	money_changed.emit(_player_money)
+
+func spend_money(amount: float) -> bool:
+	if amount < 0.0 or _player_money < amount:
+		return false
+	_player_money -= amount
+	money_changed.emit(_player_money)
+	return true
+
+func get_player_money() -> float:
+	return _player_money
+
+func save_current_game() -> void:
+	var terrain := world_generator.terrain_layer if world_generator else null
+	var save_data := {
+		"day": current_day,
+		"month": current_month,
+		"season": current_season,
+		"money": _player_money,
+		"inventory": inventory_manager.to_save_data() if inventory_manager else [],
+		"weather": weather_system.to_save_data() if weather_system else {},
+		"world_nodes": world_generator.collect_save_data() if world_generator else [],
+		"soil": terrain.collect_save_data() if (terrain and terrain.has_method("collect_save_data")) else []
+	}
+	SaveManager.salvar_jogo(save_data)
+
+func load_saved_game() -> void:
+	var data = SaveManager.carregar_jogo()
+	if data.is_empty():
+		start_new_game()
+		return
+	
+	current_day = data.get("day", 1)
+	current_month = data.get("month", 1)
+	current_season = data.get("season", _resolve_season_for_month(current_month))
+	_player_money = data.get("money", starting_money)
+	
+	if inventory_manager:
+		inventory_manager.load_save_data(data.get("inventory", []))
+	
+	if weather_system:
+		weather_system.load_save_data(data.get("weather", {}), season_configs.get(current_season))
+		
+	if world_generator:
+		world_generator.restore_world(data.get("world_nodes", []))
+		var terrain := world_generator.terrain_layer
+		if terrain and terrain.has_method("restore_soil"):
+			terrain.restore_soil(data.get("soil", []))
+
+	money_changed.emit(_player_money)
+
+func _on_day_passed(pular_para_manha: bool = false) -> void:
+	var season_res: SeasonResource = season_configs.get(current_season)
+	if weather_system:
+		weather_system.roll_daily_weather(season_res)
+
+	var is_raining := weather_system.is_raining() if weather_system else false
+	var current_temp := weather_system.get_current_temperature() if weather_system else 25.0
+
+	# 1. Primeiro as lavouras crescem verificando se o solo estava molhado
+	get_tree().call_group("crops", "advance_growth_day", is_raining, current_temp)
+	get_tree().call_group("flora", "new_day", current_month)
+
+	if pular_para_manha and time_manager:
+		time_manager.advance_to_morning()
+
+	if player:
+		player.reset_for_new_day()
+
+	day_passed.emit(current_day, current_month, current_season)
+	
+	save_current_game()
+
+func _check_season_change() -> void:
+	var resolved := _resolve_season_for_month(current_month)
+	if resolved != current_season:
+		current_season = resolved
+		season_changed.emit(current_season)
+
+func _resolve_season_for_month(month: int) -> GameEnums.SeasonType:
+	match month:
+		1, 2, 3:
+			return GameEnums.SeasonType.DRY
+		4, 5, 6:
+			return GameEnums.SeasonType.RAINY
+		_:
+			return GameEnums.SeasonType.DRY

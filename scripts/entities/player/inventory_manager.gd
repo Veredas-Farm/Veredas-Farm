@@ -117,3 +117,39 @@ func transfer_slot_to(slot_index: int, target_inventory: InventoryManager, amoun
 		return true
 		
 	return false
+	
+func clear() -> void:
+	slots.clear()
+	slots.resize(max_slots)
+	selected_slot_index = 0
+	inventory_updated.emit()
+	slot_selected.emit(selected_slot_index)
+
+func to_save_data() -> Array[Dictionary]:
+	var saved_slots: Array[Dictionary] = []
+	for i in range(max_slots):
+		var stack := slots[i]
+		if stack != null and stack.item != null and stack.amount > 0:
+			saved_slots.append({
+				"slot": i,
+				"item_id": String(stack.item.id),
+				"amount": stack.amount
+			})
+	return saved_slots
+
+func load_save_data(data: Array) -> void:
+	slots.clear()
+	slots.resize(max_slots)
+
+	for entry in data:
+		if entry is Dictionary:
+			var slot_idx: int = entry.get("slot", -1)
+			var item_id := StringName(entry.get("item_id", ""))
+			var amount: int = entry.get("amount", 0)
+
+			if slot_idx >= 0 and slot_idx < max_slots and amount > 0:
+				var item_res := DadosJogo.get_item(item_id)
+				if item_res != null:
+					slots[slot_idx] = ItemStackResource.new(item_res, amount)
+
+	inventory_updated.emit()

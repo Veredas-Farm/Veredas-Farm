@@ -17,11 +17,11 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]
 
-ControladorMundo="*uid://ckvpk72vue8es"
 DadosJogo="*uid://chtnv0iwgqyh3"
-SistemaSave="*uid://2bgghxrc7b8y"
 GlobalInputController="*uid://dp2okcnp7tdcy"
 ResourceRegistry="*uid://dbukpf1yyxxst"
+GameManager="*uid://cmy3onfsbfsoi"
+SaveManager="*uid://du76lyko5tqmc"
 
 [display]
 

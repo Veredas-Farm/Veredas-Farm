@@ -92,12 +92,12 @@ func _adicionar_minutos(qtd: float) -> void:
 	while minutos_do_dia >= MINUTOS_TOTAIS_DIA:
 		minutos_do_dia -= MINUTOS_TOTAIS_DIA
 		dia_atual += 1
-		dia_passou.emit(dia_atual)
+		GameManager.advance_day()
 	
 	while minutos_do_dia < 0.0:
 		minutos_do_dia += MINUTOS_TOTAIS_DIA
 		dia_atual = max(1, dia_atual - 1)
-		dia_passou.emit(dia_atual)
+		GameManager.advance_day()
 	
 	var nova_hora: int = int(minutos_do_dia / 60.0) % 24
 	var novo_minuto: int = int(minutos_do_dia) % 60
@@ -327,3 +327,7 @@ func alternar_pausa() -> void:
 func definir_escala_velocidade(nova_escala: float) -> void:
 	escala_velocidade = max(0.0, nova_escala)
 	velocidade_alterada.emit(escala_velocidade)
+	
+func advance_to_morning() -> void:
+	dia_atual += 1
+	definir_horario(hora_inicial, minuto_inicial)

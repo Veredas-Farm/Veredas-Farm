@@ -25,21 +25,10 @@ func _configurar_fonte_pixel() -> void:
 		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 
 func _criar_interface() -> void:
-	# Container transparente em tela cheia para posicionamento relativo à viewport
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	anchor_left = 0.0
-	anchor_top = 0.0
-	anchor_right = 1.0
-	anchor_bottom = 1.0
-	offset_left = 0.0
-	offset_top = 0.0
-	offset_right = 0.0
-	offset_bottom = 0.0
-	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	grow_vertical = Control.GROW_DIRECTION_BOTH
 	
-	# Container direto no canto superior direito (sem fundo, sem moldura)
+	# Container direto no canto superior direito
 	var container_topo = HBoxContainer.new()
 	container_topo.name = "ContainerHorario"
 	container_topo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -47,23 +36,22 @@ func _criar_interface() -> void:
 	container_topo.add_theme_constant_override("separation", 6)
 	add_child(container_topo)
 	
-	container_topo.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	container_topo.grow_vertical = Control.GROW_DIRECTION_END
-	container_topo.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
-	
-	# Indicador sutil de depuração (ex: velocidade acelerada ou pausa)
+	# Indicador sutil de depuração
 	label_debug = Label.new()
 	label_debug.name = "LabelDebug"
 	label_debug.text = ""
 	_aplicar_estilo_label(label_debug, max(8, tamanho_fonte - 4), Color(1.0, 0.65, 0.4, 0.9))
 	container_topo.add_child(label_debug)
 	
-	# Apenas o horário a mostra em fonte light
+	# Horário
 	label_hora = Label.new()
 	label_hora.name = "LabelHora"
 	label_hora.text = "06:00"
 	_aplicar_estilo_label(label_hora, tamanho_fonte, Color(1.0, 1.0, 1.0, 0.95))
 	container_topo.add_child(label_hora)
+	
+	# Posiciona APÓS os filhos existirem (para o tamanho mínimo ser calculado corretamente)
+	container_topo.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
 
 func _aplicar_estilo_label(label: Label, tamanho: int, cor: Color) -> void:
 	if fonte_pixel != null:

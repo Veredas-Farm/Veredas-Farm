@@ -15,7 +15,6 @@ func _ready() -> void:
 			target_sprite = get_parent().get_node_or_null("AnimatedSprite2D") as CanvasItem
 
 	if target_sprite == null:
-		push_warning("OpacityArea (%s): Nenhum 'target_sprite' atribuído ou encontrado no nó pai '%s'." % [name, get_parent().name if get_parent() else "null"])
 		return
 
 	body_entered.connect(_on_body_entered)

@@ -1,13 +1,28 @@
 class_name CropResource
-extends ItemResource
+extends Resource
 
-@export_group("Growth Stages & Visuals")
-@export var stage_textures: Dictionary[GameEnums.GrowthStage, Texture2D] = {}
+@export var id: StringName = &""
+@export var display_name: String = ""
+
+@export_group("Visual & Spritesheet")
+@export var spritesheet: Texture2D
+@export var hframes: int = 6
+@export var sprite_position: Vector2 = Vector2.ZERO
+@export var stage_frames: Dictionary[GameEnums.GrowthStage, int] = {
+	GameEnums.GrowthStage.SEED: 0,
+	GameEnums.GrowthStage.SPROUT: 1,
+	GameEnums.GrowthStage.GROWING: 2,
+	GameEnums.GrowthStage.MATURE: 3,
+	GameEnums.GrowthStage.HARVESTABLE: 4,
+	GameEnums.GrowthStage.WILTED: 5
+}
+
+@export_group("Growth Stages")
 @export var days_per_stage: Dictionary[GameEnums.GrowthStage, int] = {
-	GameEnums.GrowthStage.SEED: 2,
-	GameEnums.GrowthStage.SPROUT: 3,
-	GameEnums.GrowthStage.GROWING: 3,
-	GameEnums.GrowthStage.MATURE: 0,
+	GameEnums.GrowthStage.SEED: 1,
+	GameEnums.GrowthStage.SPROUT: 2,
+	GameEnums.GrowthStage.GROWING: 2,
+	GameEnums.GrowthStage.MATURE: 1,
 	GameEnums.GrowthStage.HARVESTABLE: 0
 }
 
@@ -19,16 +34,11 @@ extends ItemResource
 
 @export_group("Harvest")
 @export var is_perennial: bool = false
-@export var harvest_tool: GameEnums.ToolActionType = GameEnums.ToolActionType.NONE
-@export var self_harvest_yield: int = 0
+@export var harvest_tool: GameEnums.ToolActionType = GameEnums.ToolActionType.HAND
 @export var harvest_outputs: Dictionary[ItemResource, int] = {}
 
 func get_harvest_results() -> Dictionary[ItemResource, int]:
-	var results: Dictionary[ItemResource, int] = harvest_outputs.duplicate()
-	if self_harvest_yield > 0:
-		var self_item := self as ItemResource
-		results[self_item] = results.get(self_item, 0) + self_harvest_yield
-	return results
+	return harvest_outputs.duplicate()
 
 func get_growth_sequence() -> Array[GameEnums.GrowthStage]:
 	var sequence: Array[GameEnums.GrowthStage] = []
@@ -45,9 +55,7 @@ func get_stage_duration(stage: GameEnums.GrowthStage) -> int:
 
 func get_initial_stage() -> GameEnums.GrowthStage:
 	var seq := get_growth_sequence()
-	if seq.is_empty():
-		return GameEnums.GrowthStage.SEED
-	return seq[0]
+	return GameEnums.GrowthStage.SEED if seq.is_empty() else seq[0]
 
 func get_next_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthStage:
 	var seq := get_growth_sequence()
@@ -59,9 +67,7 @@ func get_next_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthSta
 func get_regrow_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthStage:
 	var seq := get_growth_sequence()
 	var idx := seq.find(current_stage)
-	if idx <= 0:
-		return get_initial_stage()
-	return seq[idx - 1]
+	return get_initial_stage() if idx <= 0 else seq[idx - 1]
 
 func get_total_growth_days() -> int:
 	var total: int = 0
