@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolResource" format=3 uid="uid://magw5c3wfqu2"]
+
+[ext_resource type="Script" uid="uid://cbinswwmsyhcp" path="res://scripts/resources/items/tool_resource.gd" id="1_05isn"]
+[ext_resource type="Texture2D" uid="uid://dyilwecmvw8o5" path="res://assets/sprites/ferramentas.png" id="1_dr8ps"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rptrn"]
+atlas = ExtResource("1_dr8ps")
+region = Rect2(0, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_05isn")
+action_type = 5
+energy_cost = 3.0
+id = &"foice"
+display_name = "Foice de Roçar"
+description = "Colhe capim forrageiro e grãos para abastecer os silos de ração."
+icon = SubResource("AtlasTexture_rptrn")
+base_sell_price = 0.0
+base_buy_price = 0.0
+categories = Array[int]([1])
+metadata/_custom_type_script = "uid://cbinswwmsyhcp"

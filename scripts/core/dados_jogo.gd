@@ -110,7 +110,7 @@ var contratos_encomendas: Array[Dictionary] = [
 ]
 
 func _ready() -> void:
-	_construir_catalogo()
+	_build_catalog()
 
 # =========================================================================
 # CONSULTAS PÚBLICAS
@@ -152,25 +152,16 @@ func get_starting_items() -> Dictionary[StringName, int]:
 		&"regador": 1,
 		&"machado": 1,
 		&"picareta": 1,
-		#&"foice": 1, # sem animação
-		&"facao": 1,
-		&"semente_milho": 5,
-		&"pequi": 3,
-		&"castanha_baru": 2
+		#&"foice": 1, # sem animação para o jogador
+		&"facao": 1
 	}
 
 # =========================================================================
 # CONSTRUÇÃO DO CATÁLOGO
 # =========================================================================
 
-func _construir_catalogo() -> void:
-	# 1. Ferramentas (A.3.1)
-	_add_tool(&"enxada", "Enxada de Ferro", "Prepara a terra bruta do Cerrado para o plantio agrícola.", "res://old_assets/Items/enxada.png", 80.0, GameEnums.ToolActionType.HOE, 4.0, 1)
-	_add_tool(&"regador", "Regador de Zinco", "Essencial para irrigar as lavouras durante a Estação Seca e Veranicos.", "res://old_assets/Items/regador.png", 75.0, GameEnums.ToolActionType.WATERING_CAN, 3.0, 1)
-	_add_tool(&"machado", "Machado Caipira", "Corta lenha seca e limpa galhos mantendo árvores nativas em pé.", "res://old_assets/Items/machado.png", 95.0, GameEnums.ToolActionType.AXE, 5.0, 1)
-	_add_tool(&"picareta", "Picareta de Aço", "Quebra rochas para abrir área de cultivo e obter pedra de construção.", "res://old_assets/Items/picareta.png", 95.0, GameEnums.ToolActionType.PICKAXE, 5.0, 1)
-	_add_tool(&"foice", "Foice de Roçar", "Colhe capim forrageiro e grãos para abastecer os silos de ração.", "res://old_assets/Items/foice.png", 70.0, GameEnums.ToolActionType.SCYTHE, 3.0, 1)
-	_add_tool(&"facao", "Facão", "Corta cana-de-açúcar, limpa arbustos e abre caminho no mato fechado.", "res://assets/ensaio/entrega/objetos/icons/facao.png", 65.0, GameEnums.ToolActionType.MACHETE, 3.0, 1)
+func _build_catalog() -> void:
+	_load_tools("res://data/items/tools/")
 
 	# 2. Extrativismo do Cerrado (A.4.1) & Materiais
 	var pequi := _add_item(&"pequi", "Pequi do Cerrado", "Ouro do Cerrado (Estação Seca). Atrai o Lobo-guará, que afasta os javalis!", "res://assets/ensaio/specs/sweep/orig/icone_pequi.png", 50, 28.0, 0.0, 20.0, [GameEnums.CategoriesType.FORAGE])
@@ -183,7 +174,7 @@ func _construir_catalogo() -> void:
 	# 3. Lavouras + Sementes (A.5.1)
 	var _milho := _add_item(&"milho", "Espiga de Milho", "Cresce rápido. Base para ração animal e farinha no moinho.", "res://old_assets/Items/milho.png", 99, 18.0, 8.0, 14.0, [GameEnums.CategoriesType.CROP])
 	var _feijao := _add_item(&"feijao", "Feijão da Roça", "Cultura rápida e essencial para os contratos de encomendas.", "res://old_assets/Items/feijao.png", 99, 24.0, 10.0, 15.0, [GameEnums.CategoriesType.CROP])
-	var _mandioca := _add_item(&"mandioca", "Raiz de Mandioca", "Muito lucrativa e crucial para produzir farinha torrada e polvilho.", "res://old_assets/Items/mandioca.png", 99, 32.0, 12.0, 18.0, [GameEnums.CategoriesType.CROP])
+	var _mandioca := _add_item(&"mandioca", "Raiz de Mandioca", "Muito lucrativa e crucial para produzir farinha torrada e plvilho.", "res://old_assets/Items/mandioca.png", 99, 32.0, 12.0, 18.0, [GameEnums.CategoriesType.CROP])
 	var _arroz := _add_item(&"arroz", "Feixe de Arroz", "Exige bastante umidade, ideal para o auge da Estação Chuvosa.", "res://old_assets/Items/arroz.png", 99, 26.0, 11.0, 14.0, [GameEnums.CategoriesType.CROP])
 	var _cana := _add_item(&"cana", "Cana-de-Açúcar", "Usada no engenho para produzir melaço, rapadura e cachaça artesanal.", "res://old_assets/Items/cana.png", 99, 28.0, 12.0, 12.0, [GameEnums.CategoriesType.CROP])
 	var _abobora := _add_item(&"abobora", "Abóbora Cabotiá", "Cultura rasteira perfeita para doces em compota no fogão a lenha.", "res://old_assets/Items/abobora.png", 99, 34.0, 14.0, 22.0, [GameEnums.CategoriesType.CROP])
@@ -309,31 +300,34 @@ func _construir_catalogo() -> void:
 # =========================================================================
 # FUNÇÕES AUXILIARES DE REGISTRO
 # =========================================================================
-
-func _add_tool(
-	id: StringName,
-	nome: String,
-	desc: String,
-	icone: String,
-	compra: float,
-	acao: GameEnums.ToolActionType,
-	energia: float,
-	poder: int
-) -> ToolResource:
-	var t := ToolResource.new()
-	t.id = id
-	t.display_name = nome
-	t.description = desc
-	t.icon = load(icone) if ResourceLoader.exists(icone) else null
-	t.max_stack = 1
-	t.base_buy_price = compra
-	t.base_sell_price = 0.0
-	t.action_type = acao
-	t.energy_cost = energia
-	t.power_level = poder
-	t.categories = [GameEnums.CategoriesType.TOOL]
-	_items[id] = t
-	return t
+func _load_tools(folder_path: String) -> void:
+	var dir := DirAccess.open(folder_path)
+	if dir == null:
+		push_error("Não foi possível abrir a pasta de ferramentas: " + folder_path)
+		return
+	
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	
+	while file_name != "":
+		if not dir.current_is_dir():
+			var clean_name := file_name.trim_suffix(".remap")
+			
+			if clean_name.ends_with(".tres"):
+				var full_path := folder_path.path_join(clean_name)
+				var tool_res := load(full_path) as ToolResource
+				
+				if tool_res != null:
+					if tool_res.id == &"":
+						push_warning("Ferramenta sem 'id' definido no arquivo: " + full_path)
+						continue
+					
+					_items[tool_res.id] = tool_res
+				else:
+					push_warning("Arquivo ignorado (não é um ToolResource válido): " + full_path)
+					
+		file_name = dir.get_next()
+	dir.list_dir_end()
 
 func _add_item(
 	id: StringName,

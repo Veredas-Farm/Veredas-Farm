@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolResource" format=3 uid="uid://6jbx26gu26tr"]
+
+[ext_resource type="Script" uid="uid://cbinswwmsyhcp" path="res://scripts/resources/items/tool_resource.gd" id="1_01wgb"]
+[ext_resource type="Texture2D" uid="uid://dyilwecmvw8o5" path="res://assets/sprites/ferramentas.png" id="1_jmr5l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtinj"]
+atlas = ExtResource("1_jmr5l")
+region = Rect2(32, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_01wgb")
+action_type = 4
+energy_cost = 5.0
+id = &"picareta"
+display_name = "Picareta de Aço"
+description = "Quebra rochas para abrir área de cultivo e obter pedra de construção."
+icon = SubResource("AtlasTexture_qtinj")
+base_sell_price = 0.0
+base_buy_price = 0.0
+categories = Array[int]([2])
+metadata/_custom_type_script = "uid://cbinswwmsyhcp"
