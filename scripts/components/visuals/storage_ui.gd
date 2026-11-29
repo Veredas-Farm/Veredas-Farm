@@ -22,7 +22,6 @@ var _player_slot_nodes: Array[Dictionary] = []
 var _storage_slot_nodes: Array[Dictionary] = []
 
 func _ready() -> void:
-	print("[StorageUI] _ready iniciado em: ", get_path())
 	add_to_group("storage_ui")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
@@ -34,15 +33,12 @@ func _input(event: InputEvent) -> void:
 		return
 		
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
-		print("[StorageUI] Input de fechar detectado.")
 		close()
 		get_viewport().set_input_as_handled()
 
 ## Abre a interface conectando os dois inventários
 func open(player_inv: InventoryManager, storage_inv: InventoryManager, level: int) -> void:
-	print("[StorageUI] open() recebido! player_inv: ", player_inv, " | storage_inv: ", storage_inv, " | level: ", level)
 	if player_inv == null or storage_inv == null:
-		print("[StorageUI] ERRO: Um dos inventários é null!")
 		push_warning("StorageUI: Inventário inválido fornecido.")
 		return
 
@@ -57,20 +53,17 @@ func open(player_inv: InventoryManager, storage_inv: InventoryManager, level: in
 	_storage_title_label.text = "ARMAZÉM - NÍVEL %d (%d SLOTS)" % [level, _storage_inventory.max_slots]
 	_info_label.text = "[Clique Esq]: Mover Tudo  |  [Clique Dir]: Mover 1 Unidade"
 	
-	print("[StorageUI] Criando pool de slots -> Player: ", _player_inventory.slots.size(), " | Storage: ", _storage_inventory.slots.size())
 	_ensure_slot_pool(_grid_player, _player_slot_nodes, _player_inventory.slots.size(), true)
 	_ensure_slot_pool(_grid_storage, _storage_slot_nodes, _storage_inventory.slots.size(), false)
 	
 	_is_open = true
 	visible = true
-	print("[StorageUI] Visibilidade definida para TRUE. Tamanho do painel: ", _main_panel.size, " | Posição: ", _main_panel.position)
 	_refresh_grids()
 
 func close() -> void:
 	if not _is_open:
 		return
 		
-	print("[StorageUI] close() executado.")
 	_is_open = false
 	visible = false
 	_disconnect_signals()
@@ -251,7 +244,6 @@ func _create_slot_node(is_from_player: bool, index: int) -> Dictionary:
 			
 			if move_qty > 0:
 				var ok := source_inv.transfer_slot_to(index, dest_inv, move_qty)
-				print("[StorageUI] Transferência slot ", index, " qtd ", move_qty, " -> Sucesso: ", ok)
 				if not ok:
 					_info_label.text = "Espaço insuficiente no destino!"
 	)

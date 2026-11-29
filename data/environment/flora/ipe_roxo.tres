@@ -7,6 +7,14 @@
 
 [resource]
 script = ExtResource("2_jwnbq")
+stage_by_month = Dictionary[int, int]({
+1: 6,
+2: 2,
+3: 5,
+4: 6,
+5: 1,
+6: 5
+})
 id = &"ipe_roxo"
 display_name = "Ipê Roxo"
 scene = ExtResource("3_t3ilu")

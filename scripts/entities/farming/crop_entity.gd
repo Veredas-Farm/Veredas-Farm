@@ -21,7 +21,6 @@ func _ready() -> void:
 
 func setup(p_crop: CropResource, p_cell: Vector2i, p_terrain: TileMapLayer) -> void:
 	crop_data = p_crop
-	print(crop_data.sprite_position)
 	cell_coords = p_cell
 	terrain_layer = p_terrain
 	current_stage = crop_data.get_initial_stage()
@@ -37,7 +36,6 @@ func _atualizar_visual() -> void:
 	sprite.centered = true
 	sprite.offset = Vector2.ZERO
 	sprite.position = crop_data.sprite_position
-	#print(sprite.position)
 	sprite.frame = crop_data.stage_frames.get(current_stage, 0)
 
 func advance_growth_day(is_raining: bool, current_temp: float) -> void:

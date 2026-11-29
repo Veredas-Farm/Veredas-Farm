@@ -27,7 +27,6 @@
 [ext_resource type="Script" uid="uid://bgel6xifru351" path="res://scripts/systems/world/FarmSoilManager.gd" id="25_4y63s"]
 [ext_resource type="AudioStream" uid="uid://dhy1pcmyk48ap" path="res://assets/audio/sfx/environment/amb_vereda_water.mp3" id="28_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://dp6b1bnws6ne6" path="res://assets/sprites/barbed_wire_fence-spritesheet/barbed_wire_fence.png" id="29_cxliv"]
-[ext_resource type="PackedScene" uid="uid://itemcol001" path="res://scenes/itens/item_coletavel.tscn" id="32_icol"]
 [ext_resource type="Script" uid="uid://dkxtmcglwvp7y" path="res://scripts/systems/environment/weather_system.gd" id="33_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://bvct33smvpnhw" path="res://assets/ensaio/entrega/terreno-agua/decor_atlas.png" id="34_0a2yt"]
 [ext_resource type="AudioStream" uid="uid://bt6hq00gvnnu6" path="res://old_assets/Music/veredas_indie2.mp3" id="34_xmfp5"]
@@ -2127,33 +2126,6 @@ y_sort_enabled = true
 script = ExtResource("1_82bwe")
 structure_safe_radius = 100.0
 
-[node name="Coletas" type="Node2D" parent="." unique_id=1514442755]
-visible = false
-
-[node name="ColetaMandioca1" parent="Coletas" unique_id=1935004409 instance=ExtResource("32_icol")]
-
-[node name="ColetaMel1" parent="Coletas" unique_id=259342777 instance=ExtResource("32_icol")]
-
-[node name="ColetaLeite1" parent="Coletas" unique_id=1876473120 instance=ExtResource("32_icol")]
-
-[node name="ColetaOvos1" parent="Coletas" unique_id=334957819 instance=ExtResource("32_icol")]
-
-[node name="ColetaMilho1" parent="Coletas" unique_id=1667888410 instance=ExtResource("32_icol")]
-
-[node name="ColetaCagaita1" parent="Coletas" unique_id=202634135 instance=ExtResource("32_icol")]
-
-[node name="ColetaBaru1" parent="Coletas" unique_id=856075543 instance=ExtResource("32_icol")]
-
-[node name="ColetaBaru2" parent="Coletas" unique_id=754856474 instance=ExtResource("32_icol")]
-
-[node name="ColetaPequi1" parent="Coletas" unique_id=619590074 instance=ExtResource("32_icol")]
-
-[node name="ColetaBuriti1" parent="Coletas" unique_id=815822983 instance=ExtResource("32_icol")]
-
-[node name="ColetaPequi2" parent="Coletas" unique_id=1601368706 instance=ExtResource("32_icol")]
-
-[node name="ColetaBuriti2" parent="Coletas" unique_id=1054515652 instance=ExtResource("32_icol")]
-
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1590382236]
 y_sort_enabled = true
 position = Vector2(545, 281)
@@ -2437,7 +2409,7 @@ tile_map_data = PackedByteArray("AAALAAEAAAADAAAAAAALAAIAAAAFAAkAAAALAAMAAAABAAo
 tile_set = SubResource("TileSet_xmfp5")
 script = ExtResource("25_4y63s")
 decor_layer = NodePath("../DecorLayer")
-camadas_bloqueio = [NodePath(""), NodePath("../FenceLayer")]
+camadas_bloqueio = [null, NodePath("../FenceLayer")]
 
 [node name="FenceLayer" type="TileMapLayer" parent="MapLayers" unique_id=1038706233]
 visibility_layer = 2
@@ -2458,3 +2430,6 @@ tile_set = SubResource("TileSet_k5ijy")
 
 [node name="WeatherSystem" type="Node2D" parent="." unique_id=945969450]
 script = ExtResource("33_pwkiy")
+
+[node name="Foraging" type="Node2D" parent="." unique_id=1808367146 groups=["foraging_container"]]
+y_sort_enabled = true

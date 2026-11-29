@@ -36,12 +36,11 @@ animations = [{
 [node name="TreeBaru" type="StaticBody2D" unique_id=833077906]
 y_sort_enabled = true
 script = ExtResource("1_k32xu")
-stage_animations = Array[StringName]([&"default", &"flowering", &"fruit"])
 node_id = &"baruzeiro"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009767522]
 sprite_frames = SubResource("SpriteFrames_xd4jp")
-frame_progress = 0.48874387
+animation = &"flowering"
 centered = false
 offset = Vector2(0, -75)
 

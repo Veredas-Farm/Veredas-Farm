@@ -1,54 +1,70 @@
+class_name DroppedItem
 extends Area2D
 
-#@export var item_id: String = "pequi"
-#@export var quantidade: int = 1
-#
-#@onready var sprite: Sprite2D = $Sprite2D
-#var coletado_hoje: bool = false
-#var tempo_flutuacao: float = 0.0
-#var y_base: float = -8.0
-#
-#func _ready() -> void:
-	#y_sort_enabled = true
-	#body_entered.connect(_on_body_entered)
-	#input_event.connect(_on_input_event)
-	#call_deferred("_configurar_item")
-#
-#func _configurar_item() -> void:
-	#if ResourceRegistry.instancia != null:
-		#var tex = ResourceRegistry.instancia.obter_textura_item(item_id)
-		#if tex != null and sprite != null:
-			#sprite.texture = tex
-		#if not ResourceRegistry.instancia.dia_avancou.is_connected(_on_dia_avancou):
-			#ResourceRegistry.instancia.dia_avancou.connect(_on_dia_avancou)
-#
-#func _process(delta: float) -> void:
-	#if coletado_hoje or sprite == null:
-		#return
-	#tempo_flutuacao += delta * 3.0
-	#sprite.position.y = y_base + sin(tempo_flutuacao) * 1.5
-#
-#func _on_body_entered(body: Node) -> void:
-	#if coletado_hoje:
-		#return
-	#if body is CharacterBody2D:
-		#_coletar()
-#
-#func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	#if coletado_hoje:
-		#return
-	#if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		#_coletar()
-#
-#func _coletar() -> void:
-	#if coletado_hoje or ResourceRegistry.instancia == null:
-		#return
-	#if ResourceRegistry.instancia.adicionar_item(item_id, quantidade):
-		#coletado_hoje = true
-		#visible = false
-		#var info = ResourceRegistry.instancia.obter_dados_item(item_id)
-		#ResourceRegistry.instancia.notificacao_celular.emit("Coletou +%d %s!" % [quantidade, info.get("nome", item_id)])
-#
-#func _on_dia_avancou(_dia: int, _estacao: String, _clima: String) -> void:
-	#coletado_hoje = false
-	#visible = true
+@export var item_data: ItemResource
+@export var amount: int = 1
+@export var pickup_delay: float = 0.4
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+var _float_time: float = 0.0
+var _base_y: float = -8.0
+var _can_pickup: bool = false
+var _collected: bool = false
+
+func _ready() -> void:
+	y_sort_enabled = true
+	body_entered.connect(_on_body_entered)
+	input_event.connect(_on_input_event)
+	
+	if sprite:
+		_base_y = sprite.position.y
+	
+	_update_visual()
+	
+	await get_tree().create_timer(pickup_delay).timeout
+	_can_pickup = true
+
+func setup(p_item: ItemResource, p_amount: int = 1) -> void:
+	item_data = p_item
+	amount = p_amount
+	if is_inside_tree():
+		_update_visual()
+
+func _update_visual() -> void:
+	if item_data and item_data.icon and sprite:
+		sprite.texture = item_data.icon
+
+func _process(delta: float) -> void:
+	if _collected or sprite == null:
+		return
+	_float_time += delta * 3.0
+	sprite.position.y = _base_y + sin(_float_time) * 1.5
+
+func _on_body_entered(body: Node) -> void:
+	if not _can_pickup or _collected:
+		return
+	if body is PlayerController or body.is_in_group("player"):
+		_collect(body)
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if not _can_pickup or _collected:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_collect(GameManager.player)
+
+func _collect(collector: Node) -> void:
+	if _collected or item_data == null:
+		return
+	if _try_add_to_inventory(collector):
+		_collected = true
+		queue_free()
+
+func _try_add_to_inventory(collector: Node) -> bool:
+	if collector and collector.has_method("add_item"):
+		return collector.add_item(item_data, amount)
+	if collector and "inventory" in collector and collector.inventory.has_method("add_item"):
+		return collector.inventory.add_item(item_data, amount)
+	if GameManager.has_method("add_item"):
+		return GameManager.add_item(item_data, amount)
+	return false

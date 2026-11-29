@@ -49,7 +49,7 @@ node_id = &"cagaiteira"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800966146]
 sprite_frames = SubResource("SpriteFrames_f7dd8")
-animation = &"green_fruit"
+animation = &"flowering"
 centered = false
 offset = Vector2(0, -65)
 

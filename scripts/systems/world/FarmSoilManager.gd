@@ -107,7 +107,6 @@ func _celula_bloqueada(cell: Vector2i) -> bool:
 	return false
 
 func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
-	print("TerrainLayer recebeu day_passed! Secando tiles...")
 	for cell in get_used_cells():
 		if get_cell_atlas_coords(cell) == TILE_TERRA_MOLHADA:
 			var src_id := get_cell_source_id(cell)

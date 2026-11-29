@@ -337,7 +337,6 @@ func _add_crop_and_seed(
 		crop = load(crop_tres_path) as CropResource
 	
 	if crop == null:
-		print("nao tem milho")
 		crop = CropResource.new()
 		crop.id = StringName("crop_" + String(id))
 		crop.display_name = nome
@@ -349,8 +348,6 @@ func _add_crop_and_seed(
 		}
 		crop.harvest_tool = ferramenta
 		crop.is_perennial = perene
-	else:
-		print ("milho existe")
 	
 	if crop.harvest_outputs.is_empty():
 		crop.harvest_outputs = { colheita: qtd }

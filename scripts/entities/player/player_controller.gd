@@ -227,9 +227,8 @@ func _usar_item_equipado() -> void:
 			terrain_layer.use_tool(item, self, pos_alvo)
 
 	elif item is ConsumableResource:
-		if inventory.remove_item(item, 1):
-			var recup: float = float(item.energy_restore) if "energy_restore" in item else 25.0
-			restore_energy(recup)
+		if inventory.consume_selected_item(1):
+			restore_energy(item.energy_restored)
 			
 	elif item is SeedResource:
 		if dentro_do_alcance and terrain_layer != null and terrain_layer.has_method("plantar_semente"):

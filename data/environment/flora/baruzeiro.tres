@@ -14,7 +14,6 @@ stage_by_month = Dictionary[int, int]({
 6: 2
 })
 drop_item = ExtResource("2_h3wfa")
-drop_stage = 3
 id = &"baruzeiro"
 display_name = "Baruzeiro"
 scene = ExtResource("2_glapi")

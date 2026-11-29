@@ -44,12 +44,12 @@ animations = [{
 
 [node name="TreeIpeAmaleo" type="StaticBody2D" unique_id=2033904073]
 script = ExtResource("1_k0jge")
-stage_animations = Array[StringName]([&"default", &"flowering", &"dry", &"sprouting"])
 node_id = &"ipe_amarelo"
 metadata/_custom_type_script = "uid://c7qenj763ywy2"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1926616721]
 sprite_frames = SubResource("SpriteFrames_diclu")
+animation = &"dry"
 centered = false
 offset = Vector2(0, -75)
 

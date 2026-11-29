@@ -4,8 +4,8 @@ signal day_passed(day: int, month: int, season: GameEnums.SeasonType)
 signal season_changed(new_season: GameEnums.SeasonType)
 signal money_changed(new_balance: float)
 
-const DAYS_PER_MONTH: int = 28
-const MONTHS_PER_YEAR: int = 12
+const DAYS_PER_MONTH: int = 10
+const MONTHS_PER_YEAR: int = 6
 
 @export var season_configs: Dictionary[GameEnums.SeasonType, SeasonResource] = {}
 @export var starting_money: float = 500.0
@@ -51,6 +51,8 @@ func start_new_game() -> void:
 	current_season = _resolve_season_for_month(current_month)
 	_player_money = starting_money
 
+	_clear_foraging_items()
+
 	if inventory_manager:
 		inventory_manager.clear()
 		var starting_items := ResourceRegistry.get_starting_items()
@@ -70,9 +72,18 @@ func advance_day(pular_para_manha: bool = false) -> void:
 		current_month += 1
 		if current_month > MONTHS_PER_YEAR:
 			current_month = 1
+		_clear_foraging_items()
 		_check_season_change()
 
 	_on_day_passed(pular_para_manha)
+
+func _clear_foraging_items() -> void:
+	var container := get_tree().get_first_node_in_group("foraging_container")
+	if container == null and get_tree().current_scene != null:
+		container = get_tree().current_scene.find_child("Foraging", true, false)
+	if container != null:
+		for child in container.get_children():
+			child.queue_free()
 
 func add_money(amount: float) -> void:
 	if amount <= 0.0:
@@ -128,7 +139,7 @@ func load_saved_game() -> void:
 	
 	if weather_system:
 		weather_system.load_save_data(data.get("weather", {}), season_configs.get(current_season))
-		
+			
 	if world_generator:
 		world_generator.restore_world(data.get("world_nodes", []))
 		var terrain := world_generator.terrain_layer

@@ -69,6 +69,18 @@ func add_item(item: ItemResource, amount: int = 1) -> bool:
 	inventory_updated.emit()
 	return remaining == 0
 
+func consume_selected_item(amount: int = 1) -> bool:
+	var stack := slots[selected_slot_index]
+	if stack == null or stack.item == null or stack.amount < amount:
+		return false
+
+	stack.amount -= amount
+	if stack.amount <= 0:
+		slots[selected_slot_index] = null
+
+	inventory_updated.emit()
+	return true
+
 func remove_item(item: ItemResource, amount: int = 1) -> bool:
 	if not has_item(item, amount):
 		return false
