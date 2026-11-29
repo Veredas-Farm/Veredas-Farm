@@ -1,24 +1,144 @@
 [gd_scene format=3 uid="uid://fogueira001"]
 
-[ext_resource type="Script" uid="uid://cmswqn8lg20de" path="res://scripts/objetos/fogueira.gd" id="1_fog01"]
-[ext_resource type="Texture2D" uid="uid://shmk4spic4lv" path="res://old_assets/Tilemap/separated images/tile_047.png" id="2_fog02"]
+[ext_resource type="Script" uid="uid://cmswqn8lg20de" path="res://scripts/entities/structures/fogueira.gd" id="1_fog01"]
+[ext_resource type="Texture2D" uid="uid://c71asw6gb6gg1" path="res://assets/sprites/fogueira.png" id="2_l8ogu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fog"]
 radius = 8.0
 
-[node name="Fogueira" type="StaticBody2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c86wm"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u6eb"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gq4s"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4mk1"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqnft"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1c815"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm3vp"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s06mp"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgts2"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnlcf"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07yte"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onvnv"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3s3a1"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0ymq"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ijhn"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25wlk"]
+atlas = ExtResource("2_l8ogu")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vmqsm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c86wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u6eb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gq4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4mk1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqnft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1c815")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm3vp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s06mp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgts2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnlcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07yte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onvnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s3a1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0ymq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ijhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25wlk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Fogueira" type="StaticBody2D" unique_id=324608513]
 y_sort_enabled = true
 script = ExtResource("1_fog01")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture_filter = 1
-position = Vector2(0, -6)
-texture = ExtResource("2_fog02")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1015125911]
+visible = false
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_fog")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=644239807]
+visible = false
 position = Vector2(0, -2)
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=219049137]
+sprite_frames = SubResource("SpriteFrames_vmqsm")
+frame_progress = 0.3561733

@@ -2259,7 +2259,7 @@ y_sort_enabled = true
 position = Vector2(725, 684)
 
 [node name="Fogueira" parent="Structures" unique_id=1160039514 instance=ExtResource("19_fogu")]
-position = Vector2(-37, -352)
+position = Vector2(-46, -449)
 
 [node name="Shed" type="StaticBody2D" parent="Structures" unique_id=1294845487]
 y_sort_enabled = true
