@@ -49,6 +49,7 @@ node_id = &"pequizeiro"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1833562941]
 sprite_frames = SubResource("SpriteFrames_oikjo")
+animation = &"flowering"
 centered = false
 offset = Vector2(0, -75)
 

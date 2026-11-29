@@ -10,7 +10,8 @@
 script = ExtResource("2_c48xo")
 stage_by_month = Dictionary[int, int]({
 1: 4,
-2: 4
+2: 4,
+6: 2
 })
 drop_item = ExtResource("2_h3wfa")
 drop_stage = 3

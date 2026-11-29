@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FloraResource" format=3 uid="uid://dsruel2vbxpg8"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_rj17g"]
+[ext_resource type="Resource" uid="uid://yb74iuxv4g0y" path="res://data/items/foraging/buriti.tres" id="2_rlp8c"]
+[ext_resource type="Script" uid="uid://crlc7sv3trdx7" path="res://scripts/resources/world/flora_resource.gd" id="2_syhwy"]
+[ext_resource type="PackedScene" uid="uid://yb01f6r8matb" path="res://scenes/natureza/tree_buriti.tscn" id="3_rlp8c"]
+
+[resource]
+script = ExtResource("2_syhwy")
+stage_by_month = Dictionary[int, int]({
+4: 4,
+5: 4
+})
+drop_item = ExtResource("2_rlp8c")
+id = &"buritizeiro1"
+display_name = "Burtizeiro"
+scene = ExtResource("3_rlp8c")
+max_hp = 10.0
+required_tool = 3
+spawns_in_cluster = true
+spawn_count = 30
+items_per_cluster = 3
+metadata/_custom_type_script = "uid://crlc7sv3trdx7"

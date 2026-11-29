@@ -4,11 +4,11 @@ extends WorldNodeResource
 @export_group("Seasonal Stages")
 @export var stage_by_month: Dictionary[GameEnums.Month, GameEnums.FloraStage] = {
 	GameEnums.Month.MONTH_1: GameEnums.FloraStage.DEFAULT,
-	GameEnums.Month.MONTH_2: GameEnums.FloraStage.DEFAULT,
-	GameEnums.Month.MONTH_3: GameEnums.FloraStage.DEFAULT,
-	GameEnums.Month.MONTH_4: GameEnums.FloraStage.DEFAULT,
-	GameEnums.Month.MONTH_5: GameEnums.FloraStage.DEFAULT,
-	GameEnums.Month.MONTH_6: GameEnums.FloraStage.DEFAULT,
+	GameEnums.Month.MONTH_2: GameEnums.FloraStage.FLOWERING,
+	GameEnums.Month.MONTH_3: GameEnums.FloraStage.GREEN_FRUIT,
+	GameEnums.Month.MONTH_4: GameEnums.FloraStage.FRUIT,
+	GameEnums.Month.MONTH_5: GameEnums.FloraStage.DRY,
+	GameEnums.Month.MONTH_6: GameEnums.FloraStage.SPROUTING,
 }
 
 @export_group("Passive Ground Drops")

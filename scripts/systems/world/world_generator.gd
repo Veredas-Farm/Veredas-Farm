@@ -3,33 +3,33 @@ extends Node2D
 
 @export_group("Spawn Bounds & Spacing")
 @export var grass_safe_radius: float = 100.0
+@export var water_search_radius: float = 10.0
 @export var min_bounds: Vector2 = Vector2(-3000, -3000)
 @export var max_bounds: Vector2 = Vector2(3000, 3000)
 @export var structure_safe_radius: float = 150.0
-@export var buriti_safe_radius: float = 100.0
 @export var fence_safe_radius: float = 50.0
 @export var min_node_distance: float = 28.0
 @export var valid_ground_type: String = "grass"
+@export var water_ground_type: String = "water"
 
 @onready var terrain_layer: TileMapLayer = $MapLayers/TerrainLayer
 @onready var fence_layer: TileMapLayer = $MapLayers/FenceLayer
-@onready var buritis_layer: TileMapLayer = $MapLayers/Buritis
 @onready var flora_container: Node2D = $Flora
 @onready var structures_container: Node2D = $Structures
 
 @onready var ciclo_dia_noite: CicloDiaNoite = $CicloDiaNoite
 @onready var player: PlayerController = $Player
-# Ajuste os caminhos abaixo conforme o nome exato dos nós na sua cena jogo.tscn:
 @onready var weather_system: WeatherSystem = $WeatherSystem
+
+const BURITI_IDS: Array[StringName] = [&"buritizeiro1", &"buritizeiro2"]
 
 var spawn_catalog: Array[WorldNodeResource] = []
 var _structure_positions: Array[Vector2] = []
-var _buriti_positions: Array[Vector2] = []
 var _fence_positions: Array[Vector2] = []
 var _occupied_positions: Array[Vector2] = []
+var _scene_cache: Dictionary = {}
 
 func _ready() -> void:
-	print ("Jogo iniciado!")
 	spawn_catalog = ResourceRegistry.get_all_world_nodes()
 	GameManager.register_world_systems(
 		ciclo_dia_noite,
@@ -50,8 +50,6 @@ func generate_new_world() -> void:
 		else:
 			_spawn_scattered(resource)
 
-var _scene_cache: Dictionary = {}
-
 func _get_cached_scene(scene_path: String) -> PackedScene:
 	if scene_path == "":
 		return null
@@ -66,7 +64,6 @@ func collect_save_data() -> Array[Dictionary]:
 			continue
 		if child is WorldNodeEntity:
 			var dados: Dictionary = child.to_save_data()
-			# Garante que o caminho da cena esteja salvo para carregamento instantâneo
 			if not dados.has("scene") or dados["scene"] == "":
 				dados["scene"] = child.scene_file_path
 			if dados.get("scene", "") != "":
@@ -77,7 +74,6 @@ func restore_world(saved_nodes: Array) -> void:
 	_clear_existing_nodes()
 	_occupied_positions.clear()
 
-	# Mapeia id -> resource uma única vez (O(1) em vez de buscar toda hora)
 	var res_by_id: Dictionary = {}
 	for res in spawn_catalog:
 		if res != null and res.id != &"":
@@ -90,7 +86,6 @@ func restore_world(saved_nodes: Array) -> void:
 		var node_id := StringName(entry.get("id", ""))
 		var resource: WorldNodeResource = res_by_id.get(node_id, null)
 		
-		# Pega a cena direto do JSON ou do resource em cache
 		var scene_path: String = entry.get("scene", "")
 		var packed_scene: PackedScene = resource.scene if (resource and resource.scene) else _get_cached_scene(scene_path)
 		
@@ -115,7 +110,6 @@ func _clear_existing_nodes() -> void:
 
 func _collect_protected_positions() -> void:
 	_structure_positions.clear()
-	_buriti_positions.clear()
 	_fence_positions.clear()
 
 	if structures_container:
@@ -123,30 +117,26 @@ func _collect_protected_positions() -> void:
 			if struct is Node2D:
 				_structure_positions.append(struct.global_position)
 
-	if buritis_layer:
-		for cell in buritis_layer.get_used_cells():
-			_buriti_positions.append(buritis_layer.to_global(buritis_layer.map_to_local(cell)))
-
 	if fence_layer:
 		for cell in fence_layer.get_used_cells():
 			_fence_positions.append(fence_layer.to_global(fence_layer.map_to_local(cell)))
 
 func _spawn_clusters(resource: WorldNodeResource) -> void:
 	for c in range(resource.spawn_count):
-		var center := _find_valid_position()
+		var center := _find_valid_position(resource)
 		if center == Vector2.INF:
 			continue
 
 		for i in range(resource.items_per_cluster):
 			var offset := Vector2(randf_range(-64.0, 64.0), randf_range(-64.0, 64.0))
 			var candidate := center + offset
-			if _is_valid_position(candidate):
+			if _is_valid_position(candidate, resource):
 				_instantiate_node(resource, candidate)
 
 func _spawn_scattered(resource: WorldNodeResource) -> void:
 	var spawned := 0
 	var attempts := 0
-	var max_attempts := resource.spawn_count * 10
+	var max_attempts := resource.spawn_count * 15
 
 	while spawned < resource.spawn_count and attempts < max_attempts:
 		attempts += 1
@@ -154,7 +144,7 @@ func _spawn_scattered(resource: WorldNodeResource) -> void:
 			randf_range(min_bounds.x, max_bounds.x),
 			randf_range(min_bounds.y, max_bounds.y)
 		)
-		if _is_valid_position(candidate):
+		if _is_valid_position(candidate, resource):
 			_instantiate_node(resource, candidate)
 			spawned += 1
 
@@ -168,29 +158,30 @@ func _instantiate_node(resource: WorldNodeResource, pos: Vector2) -> void:
 	flora_container.add_child(instance)
 	_occupied_positions.append(pos)
 
-func _find_valid_position() -> Vector2:
-	for t in range(100):
+func _find_valid_position(resource: WorldNodeResource) -> Vector2:
+	var max_tries = 150
+	for t in range(max_tries):
 		var candidate := Vector2(
 			randf_range(min_bounds.x, max_bounds.x),
 			randf_range(min_bounds.y, max_bounds.y)
 		)
-		if _is_valid_position(candidate):
+		if _is_valid_position(candidate, resource):
 			return candidate
 	return Vector2.INF
 
-func _is_valid_position(pos: Vector2) -> bool:
+func _is_valid_position(pos: Vector2, resource: WorldNodeResource) -> bool:
 	if pos.x < min_bounds.x or pos.x > max_bounds.x or pos.y < min_bounds.y or pos.y > max_bounds.y:
 		return false
 
-	if not _is_grass_area(pos, grass_safe_radius):
-		return false
+	if resource.id in BURITI_IDS:
+		if not _check_terrain_area(pos, water_search_radius, water_ground_type, false):
+			return false
+	else:
+		if not _check_terrain_area(pos, grass_safe_radius, valid_ground_type, true):
+			return false
 
 	for fence_pos in _fence_positions:
 		if pos.distance_to(fence_pos) < fence_safe_radius:
-			return false
-
-	for buriti_pos in _buriti_positions:
-		if pos.distance_to(buriti_pos) < buriti_safe_radius:
 			return false
 
 	for struct_pos in _structure_positions:
@@ -203,25 +194,35 @@ func _is_valid_position(pos: Vector2) -> bool:
 
 	return true
 
-func _is_grass_area(pos: Vector2, radius: float) -> bool:
+func _check_terrain_area(pos: Vector2, radius: float, expected_type: String, require_all: bool) -> bool:
 	if terrain_layer == null:
-		return true
+		return require_all
 
-	var offsets: Array[Vector2] = [
+	var sample_offsets: Array[Vector2] = [
 		Vector2.ZERO,
 		Vector2(radius, 0),
 		Vector2(-radius, 0),
 		Vector2(0, radius * 0.5),
-		Vector2(0, -radius * 0.5)
+		Vector2(0, -radius * 0.5),
+		Vector2(radius * 0.707, radius * 0.707),
+		Vector2(-radius * 0.707, radius * 0.707),
+		Vector2(radius * 0.707, -radius * 0.707),
+		Vector2(-radius * 0.707, -radius * 0.707)
 	]
-	for offset in offsets:
-		var cell := terrain_layer.local_to_map(terrain_layer.to_local(pos + offset))
-		if not _is_cell_grass(cell):
-			return false
-	return true
 
-func _is_cell_grass(cell: Vector2i) -> bool:
+	for offset in sample_offsets:
+		var cell := terrain_layer.local_to_map(terrain_layer.to_local(pos + offset))
+		var matches := _is_cell_type(cell, expected_type)
+		
+		if require_all and not matches:
+			return false
+		if not require_all and matches:
+			return true
+
+	return require_all
+
+func _is_cell_type(cell: Vector2i, expected_type: String) -> bool:
 	var tile_data := terrain_layer.get_cell_tile_data(cell)
 	if tile_data == null:
 		return false
-	return str(tile_data.get_custom_data("type")).to_lower().strip_edges() == valid_ground_type
+	return str(tile_data.get_custom_data("type")).to_lower().strip_edges() == expected_type
