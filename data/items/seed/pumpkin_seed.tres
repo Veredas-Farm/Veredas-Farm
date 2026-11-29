@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://be02iumiocqaj"]
+
+[ext_resource type="Resource" uid="uid://brnt4lel6co8d" path="res://data/farming/crops/pumpkin.tres" id="1_mgeev"]
+[ext_resource type="Texture2D" uid="uid://dc1pt4m3obdsm" path="res://assets/sprites/Items/Crops/seed_pumpkin.png" id="2_0c0h4"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_mvy3t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqclg"]
+atlas = ExtResource("2_0c0h4")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("3_mvy3t")
+crop_data = ExtResource("1_mgeev")
+id = &"pumpkin_seed"
+display_name = "Semente de Abóbora"
+description = "Sementes secas ao sol de abóbora cabotiá, ideais para culturas rasteiras em solo bem adubado."
+icon = SubResource("AtlasTexture_mqclg")
+base_buy_price = 110.0
+categories = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://b26w682151kw2"

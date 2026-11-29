@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://4qiyfdlblpur"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_e2400"]
+
+[resource]
+script = ExtResource("1_e2400")
+id = &"sol_cerrado"
+display_name = "Sol Forte do Cerrado"
+min_duration_days = 2
+max_duration_days = 5
+temperature_modifier = 2.5
+soil_moisture_modifier = -0.35
+metadata/_custom_type_script = "uid://cwamleoef0ije"

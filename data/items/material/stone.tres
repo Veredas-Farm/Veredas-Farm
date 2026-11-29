@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://brb6br4o80bdv"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_3uv04"]
+[ext_resource type="Texture2D" uid="uid://dbfisdxuhuch3" path="res://assets/sprites/Items/Material/stone.png" id="1_ul27m"]
+
+[resource]
+script = ExtResource("1_3uv04")
+id = &"stone"
+display_name = "Pedra"
+description = "Pedra bruta extraída das rochas da propriedade."
+icon = ExtResource("1_ul27m")
+base_sell_price = 5.0
+base_buy_price = 30.0
+categories = Array[int]([0, 1, 9])
+metadata/_custom_type_script = "uid://pujrss7awem2"

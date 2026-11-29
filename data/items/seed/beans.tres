@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://1p7d5hyeep3x"]
+
+[ext_resource type="Resource" uid="uid://s5fm444cv6ob" path="res://data/farming/crops/beans.tres" id="1_wdsqq"]
+[ext_resource type="Texture2D" uid="uid://dsr3jqcfhgwj1" path="res://assets/sprites/Items/Crops/seed_beans.png" id="2_w0l3t"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_74a3e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufs6i"]
+atlas = ExtResource("2_w0l3t")
+region = Rect2(224, 224, 32, 32)
+
+[resource]
+script = ExtResource("3_74a3e")
+crop_data = ExtResource("1_wdsqq")
+id = &"beans"
+display_name = "Feijão  Carioca"
+description = "Grãos rústicos colhidos na terra vermelha. Essencial para os contratos da cooperativa e também pode ser replantado."
+icon = SubResource("AtlasTexture_ufs6i")
+base_sell_price = 29.0
+base_buy_price = 32.0
+categories = Array[int]([0, 1, 3, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

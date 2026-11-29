@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://tf3ocw38bpqn"]
+
+[ext_resource type="Texture2D" uid="uid://c4us406q1dqk" path="res://assets/sprites/Items/Crops/pumpkin.png" id="1_7w6m4"]
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="2_7w6m4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_788ue"]
+atlas = ExtResource("1_7w6m4")
+region = Rect2(96, 224, 32, 32)
+
+[resource]
+script = ExtResource("2_7w6m4")
+id = &"pumpkin"
+display_name = "Abóbora Cabotiá"
+description = "Abóbora doce de casca firme, perfeita para preparar doces em compota no tacho de cobre."
+icon = SubResource("AtlasTexture_788ue")
+base_sell_price = 243.0
+base_buy_price = 270.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

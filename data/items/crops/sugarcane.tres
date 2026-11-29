@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConsumableResource" format=3 uid="uid://hl7d1ej7jbrq"]
+
+[ext_resource type="Script" uid="uid://yyc0krhia5l1" path="res://scripts/resources/items/consumable_resource.gd" id="1_bvh6l"]
+[ext_resource type="Texture2D" uid="uid://ji5l5nua4ktr" path="res://assets/sprites/Items/Crops/consumable_sugarcane.png" id="1_fvko4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqgrp"]
+atlas = ExtResource("1_fvko4")
+region = Rect2(160, 193, 32, 32)
+
+[resource]
+script = ExtResource("1_bvh6l")
+id = &"sugarcane"
+display_name = "Cana-de-Açúcar"
+description = "Colmos doces e suculentos usados no engenho para fabricar melaço, rapadura e cachaça artesanal."
+icon = SubResource("AtlasTexture_gqgrp")
+base_sell_price = 104.0
+base_buy_price = 115.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

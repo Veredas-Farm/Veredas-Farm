@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldNodeResource" format=3 uid="uid://cg32m3n0tpbfi"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_aa82t"]
+[ext_resource type="Script" uid="uid://dcd01n412snp2" path="res://scripts/resources/world/world_node_resource.gd" id="2_k3vew"]
+[ext_resource type="Resource" uid="uid://brb6br4o80bdv" path="res://data/items/material/stone.tres" id="2_pv512"]
+[ext_resource type="PackedScene" uid="uid://pedra001" path="res://scenes/natureza/pedra.tscn" id="3_pxlhm"]
+
+[resource]
+script = ExtResource("2_k3vew")
+id = &"rocha"
+display_name = "Rocha"
+scene = ExtResource("3_pxlhm")
+max_hp = 5.0
+required_tool = 4
+destroy_loot = Dictionary[ExtResource("1_aa82t"), int]({
+ExtResource("2_pv512"): 4
+})
+spawn_count = 80
+metadata/_custom_type_script = "uid://dcd01n412snp2"

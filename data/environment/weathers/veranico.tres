@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://cti2vfaslbmc8"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_pb4xe"]
+
+[resource]
+script = ExtResource("1_pb4xe")
+id = &"veranico"
+display_name = "Veranico (Estiagem)"
+weather_type = 5
+min_duration_days = 2
+max_duration_days = 5
+temperature_modifier = 4.0
+soil_moisture_modifier = -0.5
+crop_growth_modifier = 0.8
+metadata/_custom_type_script = "uid://cwamleoef0ije"

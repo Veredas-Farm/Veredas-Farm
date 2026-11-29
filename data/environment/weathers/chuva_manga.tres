@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://c8535v26crtcd"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_ubeil"]
+
+[resource]
+script = ExtResource("1_ubeil")
+id = &"chuva_manga"
+display_name = "Chuva de Manga"
+weather_type = 4
+temperature_modifier = -1.5
+soil_moisture_modifier = 0.8
+crop_growth_modifier = 1.15
+metadata/_custom_type_script = "uid://cwamleoef0ije"

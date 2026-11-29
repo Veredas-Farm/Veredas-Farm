@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://s5fm444cv6ob"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_3jsqf"]
+[ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_ye72o"]
+
+[resource]
+script = ExtResource("2_ye72o")
+metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://bfqgvmljaxjah"]
+
+[ext_resource type="Resource" uid="uid://2etjolt5bixq" path="res://data/farming/crops/cassava.tres" id="1_oear0"]
+[ext_resource type="Texture2D" uid="uid://dc0e734h8e5r2" path="res://assets/sprites/Items/Crops/seed_cassava.png" id="2_k2emm"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_a8cdm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40e4s"]
+atlas = ExtResource("2_k2emm")
+region = Rect2(96, 223, 32, 32)
+
+[resource]
+script = ExtResource("3_a8cdm")
+crop_data = ExtResource("1_oear0")
+id = &"cassava_seed"
+display_name = "Maniva"
+description = "Rama selecionada e cortada no tamanho certo, pronta para brotar vigorosamente nos sulcos da terra."
+icon = SubResource("AtlasTexture_40e4s")
+base_buy_price = 90.0
+categories = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://b26w682151kw2"

@@ -6,13 +6,30 @@ enum SeasonType {
 	DRY              # 3 meses (ex: Meses 4 a 6)
 }
 
+enum Month {
+	MONTH_1 = 1,
+	MONTH_2 = 2,
+	MONTH_3 = 3,
+	MONTH_4 = 4,
+	MONTH_5 = 5,
+	MONTH_6 = 6
+}
+
+enum FloraStage {
+	DEFAULT = 1,
+	FLOWERING = 2,
+	GREEN_FRUIT = 3,
+	FRUIT = 4,
+	DRY = 5,
+	SPROUTING = 6
+}
+
 enum GrowthStage {
 	SEED        = 0, # Semente recém-plantada no solo
 	SPROUT      = 1, # Broto / planta pequena
 	GROWING     = 2, # Em crescimento / vegetativo (planta grande)
-	MATURE      = 3, # Adulta
-	HARVESTABLE = 4, # Pronta para colheita (ou frutificando)
-	WILTED      = 5  # Murcha
+	HARVESTABLE = 3, # Pronta para colheita (ou frutificando)
+	WILTED      = 4  # Murcha
 }
 
 enum ToolActionType {

@@ -1,23 +1,15 @@
-[gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://bhdobgrl726jt"]
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://brm18sa8jfhfx"]
 
-[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_55n7v"]
-[ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_55n7v"]
-[ext_resource type="Texture2D" uid="uid://bprpsekx74qou" path="res://assets/corn_spritesheet.png" id="3_3kbpj"]
+[ext_resource type="Texture2D" uid="uid://c10u2d08eirn" path="res://assets/sprites/Farming/Crops/corn.png" id="2_jqv8q"]
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="2_tffcd"]
 
 [resource]
-script = ExtResource("2_55n7v")
-id = &"crop_milho"
-display_name = "Milho"
-spritesheet = ExtResource("3_3kbpj")
-sprite_position = Vector2(0, -15)
-days_per_stage = Dictionary[int, int]({
-0: 1,
-1: 2,
-2: 2,
-3: 0,
-4: 0
-})
-min_temperature = 16.0
-max_temperature = 38.0
-is_perennial = true
-metadata/_custom_type_script = "uid://dbwfle4nqpyk1"
+script = ExtResource("2_tffcd")
+id = &"corn"
+display_name = "Espiga de Milho"
+description = "Cresce rápido sob o sol do Cerrado. Ótimo para recuperar energia, alimentar a criação ou moer no moinho."
+icon = ExtResource("2_jqv8q")
+base_sell_price = 73.0
+base_buy_price = 81.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

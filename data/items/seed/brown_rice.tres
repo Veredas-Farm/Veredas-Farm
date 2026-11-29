@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://bv0o24rubgllg"]
+
+[ext_resource type="Resource" uid="uid://dbuw2n0x4j243" path="res://data/farming/crops/brown_rice.tres" id="1_43vlw"]
+[ext_resource type="Texture2D" uid="uid://cesfkq2yrnt3o" path="res://assets/sprites/Items/Crops/seed_brown_rice.png" id="2_77423"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_ckkmn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yndpg"]
+atlas = ExtResource("2_77423")
+region = Rect2(12, 132, 32, 32)
+
+[resource]
+script = ExtResource("3_ckkmn")
+crop_data = ExtResource("1_43vlw")
+id = &"brown_rice"
+display_name = "Arroz Integral"
+description = "Grãos nutritivos colhidos no auge da Estação Chuvosa. Serve tanto para consumo quanto para formar novas lavouras."
+icon = SubResource("AtlasTexture_yndpg")
+base_sell_price = 32.0
+base_buy_price = 35.0
+categories = Array[int]([1, 0, 3, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

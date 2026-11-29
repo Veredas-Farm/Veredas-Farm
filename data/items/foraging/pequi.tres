@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cq40xmqxss5jy"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_sjh0o"]
+[ext_resource type="Texture2D" uid="uid://cwdq0m4xijqio" path="res://assets/sprites/Items/Foraging/pequi.png" id="1_yj1ky"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gv6cn"]
+atlas = ExtResource("1_yj1ky")
+region = Rect2(192, 96, 32, 32)
+
+[resource]
+script = ExtResource("1_sjh0o")
+id = &"pequi"
+display_name = "Pequi"
+description = "Ouro do Cerrado (Estação Seca). Atrai o Lobo-guará, que afasta os javalis!"
+icon = SubResource("AtlasTexture_gv6cn")
+base_sell_price = 30.0
+base_buy_price = 0.0
+categories = Array[int]([0, 6])
+metadata/_custom_type_script = "uid://pujrss7awem2"

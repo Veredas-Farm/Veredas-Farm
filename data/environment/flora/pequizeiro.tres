@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FloraResource" format=3 uid="uid://cs1f5dt0gxdwv"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_lys0u"]
+[ext_resource type="Script" uid="uid://crlc7sv3trdx7" path="res://scripts/resources/world/flora_resource.gd" id="2_3e7sm"]
+[ext_resource type="Resource" uid="uid://chvmcfptfcwog" path="res://data/items/material/wood.tres" id="2_cmjc1"]
+[ext_resource type="PackedScene" uid="uid://b8cprd62qfua2" path="res://scenes/natureza/tree_pequi.tscn" id="2_yb008"]
+[ext_resource type="Resource" uid="uid://cq40xmqxss5jy" path="res://data/items/foraging/pequi.tres" id="3_cmjc1"]
+
+[resource]
+script = ExtResource("2_3e7sm")
+stage_by_month = Dictionary[int, int]({
+1: 2,
+2: 3,
+3: 4
+})
+drop_item = ExtResource("3_cmjc1")
+id = &"pequizeiro"
+display_name = "Pequizeiro"
+scene = ExtResource("2_yb008")
+max_hp = 8.0
+required_tool = 3
+destroy_loot = Dictionary[ExtResource("1_lys0u"), int]({
+ExtResource("2_cmjc1"): 5
+})
+spawns_in_cluster = true
+metadata/_custom_type_script = "uid://crlc7sv3trdx7"

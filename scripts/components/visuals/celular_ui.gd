@@ -648,7 +648,7 @@ func _construir_app_inventario() -> void:
 		var nome_item: String = res.display_name if (res and "display_name" in res) else (res.name if (res and "name" in res) else str(selecionado_entry["id"]))
 		var desc_item: String = res.description if (res and "description" in res) else "Item coletado ou adquirido na fazenda."
 		var icone_item: Texture2D = res.icon if (res and "icon" in res) else null
-		var pode_vender: bool = (res is ItemResource and res.is_sellable())
+		var pode_vender: bool = (res is ItemResource and res.has_category(GameEnums.CategoriesType.SELLABLE))
 		var preco_venda: int = int(res.base_sell_price) if pode_vender else 0
 		
 		var card_det = PanelContainer.new()
@@ -904,7 +904,7 @@ func _construir_app_financas() -> void:
 		vb_ext.add_child(l)
 
 # ==========================================
-# APP 3: AGROSHOP (Catálogo do DadosJogo + GameManager)
+# APP 3: AGROSHOP (Catálogo de Items + GameManager)
 # ==========================================
 func _construir_app_mercado() -> void:
 	_adicionar_cabecalho_app("AGROSHOP — INSUMOS & SEMENTES", Color("#752438"))
@@ -1156,12 +1156,12 @@ func _obter_todos_itens_compraveis() -> Array[ItemResource]:
 	var itens_compraveis: Array[ItemResource] = []
 	var ids_vistos: Dictionary = {}
 
-	var fontes_catalogo = DadosJogo.get_all_items()
+	var fontes_catalogo = ResourceRegistry.get_all_items()
 
 	for res in fontes_catalogo:
 		if res is ItemResource:
 			var item_res: ItemResource = res
-			if item_res.is_buyable() and not ids_vistos.has(item_res.id):
+			if item_res.has_category(GameEnums.CategoriesType.BUYABLE) and not ids_vistos.has(item_res.id):
 				ids_vistos[item_res.id] = true
 				itens_compraveis.append(item_res)
 

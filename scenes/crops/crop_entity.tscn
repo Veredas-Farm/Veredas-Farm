@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://c82roj3iecr0s"]
 
 [ext_resource type="Script" uid="uid://g03clpd88kfp" path="res://scripts/entities/farming/crop_entity.gd" id="1_espfx"]
+[ext_resource type="Resource" uid="uid://bhdobgrl726jt" path="res://data/farming/crops/corn.tres" id="2_5hvnb"]
 
 [node name="Area2D" type="Area2D" unique_id=1084731588]
 y_sort_enabled = true
 script = ExtResource("1_espfx")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=481872693]
-y_sort_enabled = true
-position = Vector2(-7, -20)
+crop_data = ExtResource("2_5hvnb")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=628843910]
 polygon = PackedVector2Array(16, 0, 0, -8, -16, 0, 0, 8)

@@ -46,7 +46,7 @@ func add_item(item: ItemResource, amount: int = 1) -> bool:
 
 	var remaining := amount
 
-	if item.is_stackable():
+	if item.max_stack > 1:
 		for stack in slots:
 			if stack != null and stack.item == item and not stack.is_full():
 				var space := stack.get_remaining_space()
@@ -148,7 +148,7 @@ func load_save_data(data: Array) -> void:
 			var amount: int = entry.get("amount", 0)
 
 			if slot_idx >= 0 and slot_idx < max_slots and amount > 0:
-				var item_res := DadosJogo.get_item(item_id)
+				var item_res := ResourceRegistry.get_item(item_id)
 				if item_res != null:
 					slots[slot_idx] = ItemStackResource.new(item_res, amount)
 

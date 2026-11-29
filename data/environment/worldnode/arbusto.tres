@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldNodeResource" format=3 uid="uid://bgfnk323te6cw"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_3fbs6"]
+[ext_resource type="Script" uid="uid://dcd01n412snp2" path="res://scripts/resources/world/world_node_resource.gd" id="2_35n7l"]
+[ext_resource type="Resource" uid="uid://vdu1wgon20sj" path="res://data/items/crops/grass.tres" id="2_rlrmn"]
+[ext_resource type="PackedScene" uid="uid://rbusto001" path="res://scenes/natureza/arbusto.tscn" id="2_w3mv3"]
+
+[resource]
+script = ExtResource("2_35n7l")
+id = &"arbusto"
+display_name = "Mato Verde"
+scene = ExtResource("2_w3mv3")
+max_hp = 1.0
+required_tool = 6
+destroy_loot = Dictionary[ExtResource("1_3fbs6"), int]({
+ExtResource("2_rlrmn"): 3
+})
+spawn_count = 50
+metadata/_custom_type_script = "uid://dcd01n412snp2"

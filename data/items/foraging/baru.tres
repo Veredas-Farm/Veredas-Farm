@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://e42vdis4ar8x"]
+
+[ext_resource type="Texture2D" uid="uid://b5gip16o5xo1v" path="res://assets/sprites/Items/Foraging/castanha_baru.png" id="1_56c3w"]
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_uv83e"]
+
+[resource]
+script = ExtResource("1_uv83e")
+id = &"baru"
+display_name = "Castanha de Baru"
+description = "Amêndoa nativa super nutritiva quando torrada coletada na Estação Seca."
+icon = ExtResource("1_56c3w")
+base_sell_price = 25.0
+base_buy_price = 0.0
+categories = Array[int]([0, 6])
+metadata/_custom_type_script = "uid://pujrss7awem2"

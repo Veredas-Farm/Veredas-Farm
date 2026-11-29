@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://vdu1wgon20sj"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_wromd"]
+[ext_resource type="Texture2D" uid="uid://bklu5fvnngi1" path="res://assets/sprites/Farming/Crops/grass.png" id="1_wx0kv"]
+
+[resource]
+script = ExtResource("1_wromd")
+id = &"grass"
+display_name = "Capim Fresco"
+description = "Capim verde, os animais amam comer."
+icon = ExtResource("1_wx0kv")
+base_sell_price = 11.0
+base_buy_price = 50.0
+metadata/_custom_type_script = "uid://pujrss7awem2"

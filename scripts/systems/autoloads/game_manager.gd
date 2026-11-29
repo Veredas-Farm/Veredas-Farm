@@ -24,7 +24,7 @@ var world_generator: WorldGenerator = null
 func _ready() -> void:
 	_player_money = starting_money
 	if season_configs.is_empty():
-		season_configs = DadosJogo.get_all_seasons()
+		season_configs = ResourceRegistry.get_all_seasons()
 
 func register_world_systems(
 	p_time: CicloDiaNoite,
@@ -53,9 +53,9 @@ func start_new_game() -> void:
 
 	if inventory_manager:
 		inventory_manager.clear()
-		var starting_items := DadosJogo.get_starting_items()
+		var starting_items := ResourceRegistry.get_starting_items()
 		for item_id: StringName in starting_items:
-			var item_res := DadosJogo.get_item(item_id)
+			var item_res := ResourceRegistry.get_item(item_id)
 			if item_res:
 				inventory_manager.add_item(item_res, starting_items[item_id])
 

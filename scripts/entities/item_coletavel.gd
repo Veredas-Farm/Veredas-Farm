@@ -15,12 +15,12 @@ extends Area2D
 	#call_deferred("_configurar_item")
 #
 #func _configurar_item() -> void:
-	#if DadosJogo.instancia != null:
-		#var tex = DadosJogo.instancia.obter_textura_item(item_id)
+	#if ResourceRegistry.instancia != null:
+		#var tex = ResourceRegistry.instancia.obter_textura_item(item_id)
 		#if tex != null and sprite != null:
 			#sprite.texture = tex
-		#if not DadosJogo.instancia.dia_avancou.is_connected(_on_dia_avancou):
-			#DadosJogo.instancia.dia_avancou.connect(_on_dia_avancou)
+		#if not ResourceRegistry.instancia.dia_avancou.is_connected(_on_dia_avancou):
+			#ResourceRegistry.instancia.dia_avancou.connect(_on_dia_avancou)
 #
 #func _process(delta: float) -> void:
 	#if coletado_hoje or sprite == null:
@@ -41,13 +41,13 @@ extends Area2D
 		#_coletar()
 #
 #func _coletar() -> void:
-	#if coletado_hoje or DadosJogo.instancia == null:
+	#if coletado_hoje or ResourceRegistry.instancia == null:
 		#return
-	#if DadosJogo.instancia.adicionar_item(item_id, quantidade):
+	#if ResourceRegistry.instancia.adicionar_item(item_id, quantidade):
 		#coletado_hoje = true
 		#visible = false
-		#var info = DadosJogo.instancia.obter_dados_item(item_id)
-		#DadosJogo.instancia.notificacao_celular.emit("Coletou +%d %s!" % [quantidade, info.get("nome", item_id)])
+		#var info = ResourceRegistry.instancia.obter_dados_item(item_id)
+		#ResourceRegistry.instancia.notificacao_celular.emit("Coletou +%d %s!" % [quantidade, info.get("nome", item_id)])
 #
 #func _on_dia_avancou(_dia: int, _estacao: String, _clima: String) -> void:
 	#coletado_hoje = false

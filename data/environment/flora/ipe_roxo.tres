@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FloraResource" format=3 uid="uid://bf53rks4t0k3v"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_oklvy"]
+[ext_resource type="Script" uid="uid://crlc7sv3trdx7" path="res://scripts/resources/world/flora_resource.gd" id="2_jwnbq"]
+[ext_resource type="Resource" uid="uid://chvmcfptfcwog" path="res://data/items/material/wood.tres" id="2_nvw2c"]
+[ext_resource type="PackedScene" uid="uid://n1mgkg0qfsdq" path="res://scenes/natureza/tree_ipe_roxo.tscn" id="3_t3ilu"]
+
+[resource]
+script = ExtResource("2_jwnbq")
+id = &"ipe_roxo"
+display_name = "Ipê Roxo"
+scene = ExtResource("3_t3ilu")
+max_hp = 8.0
+required_tool = 3
+destroy_loot = Dictionary[ExtResource("1_oklvy"), int]({
+ExtResource("2_nvw2c"): 8
+})
+spawns_in_cluster = true
+spawn_count = 10
+items_per_cluster = 3
+metadata/_custom_type_script = "uid://crlc7sv3trdx7"

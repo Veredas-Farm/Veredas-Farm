@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://bhdobgrl726jt"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_ab364"]
+[ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_amlll"]
+[ext_resource type="Resource" uid="uid://brm18sa8jfhfx" path="res://data/items/crops/corn.tres" id="2_lu0ja"]
+[ext_resource type="Texture2D" uid="uid://bprpsekx74qou" path="res://assets/corn_spritesheet.png" id="3_lu0ja"]
+
+[resource]
+script = ExtResource("2_amlll")
+id = &"crop_corn"
+display_name = "Pé de Milho"
+spritesheet = ExtResource("3_lu0ja")
+sprite_position = Vector2(0, -15)
+is_perennial = true
+harvest_outputs = Dictionary[ExtResource("1_ab364"), int]({
+ExtResource("2_lu0ja"): 1
+})
+metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

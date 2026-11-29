@@ -1,16 +1,20 @@
 [gd_resource type="Resource" script_class="SeasonResource" format=3 uid="uid://dvmbsjh4otqif"]
 
 [ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_jgkq3"]
-[ext_resource type="Resource" uid="uid://b57w38d2aljcj" path="res://data/environment/weathers/sunny.tres" id="2_c83yg"]
-[ext_resource type="Resource" uid="uid://datx3v5wvwt8j" path="res://data/environment/weathers/rainy.tres" id="2_cpffg"]
+[ext_resource type="Resource" uid="uid://cbriutvvdqbuj" path="res://data/environment/weathers/chuva_plantio.tres" id="2_bnscd"]
 [ext_resource type="Script" uid="uid://eri5e8db6yu2" path="res://scripts/resources/environment/season_resource.gd" id="2_nrsxn"]
+[ext_resource type="Resource" uid="uid://dssy6dm4prabi" path="res://data/environment/weathers/tempestade.tres" id="3_gc73g"]
+[ext_resource type="Resource" uid="uid://gf4hnl41odpb" path="res://data/environment/weathers/nublado.tres" id="4_e017x"]
+[ext_resource type="Resource" uid="uid://cti2vfaslbmc8" path="res://data/environment/weathers/veranico.tres" id="5_ka3jx"]
 
 [resource]
 script = ExtResource("2_nrsxn")
-base_high_temperature = 35.0
-base_low_temperature = 22.0
+base_high_temperature = 30.0
+season_type = 0
 possible_weathers = Dictionary[ExtResource("1_jgkq3"), float]({
-ExtResource("2_c83yg"): 2.0,
-ExtResource("2_cpffg"): 3.0
+ExtResource("2_bnscd"): 0.55,
+ExtResource("3_gc73g"): 0.15,
+ExtResource("4_e017x"): 0.15,
+ExtResource("5_ka3jx"): 0.15
 })
 metadata/_custom_type_script = "uid://eri5e8db6yu2"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsumableResource" format=3 uid="uid://cimv5ktbsc8mn"]
+
+[ext_resource type="Script" uid="uid://yyc0krhia5l1" path="res://scripts/resources/items/consumable_resource.gd" id="1_d1hmb"]
+[ext_resource type="Texture2D" uid="uid://bka48klu7pl6l" path="res://assets/sprites/Items/Crops/consumable_watermelon.png" id="1_ts3fy"]
+
+[resource]
+script = ExtResource("1_d1hmb")
+energy_restored = 45.0
+id = &"watemelon"
+display_name = "Melancia de Verão"
+description = "Fruta grande e refrescante da Estação Chuvosa; mata a sede e restaura bastante fôlego no campo!"
+icon = ExtResource("1_ts3fy")
+base_sell_price = 140.0
+base_buy_price = 155.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

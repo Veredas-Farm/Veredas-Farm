@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="FloraResource" format=3 uid="uid://bmtjglgey454j"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_75m12"]
+[ext_resource type="Script" uid="uid://crlc7sv3trdx7" path="res://scripts/resources/world/flora_resource.gd" id="2_gn6c7"]
+[ext_resource type="Resource" uid="uid://chvmcfptfcwog" path="res://data/items/material/wood.tres" id="2_hrna2"]
+[ext_resource type="PackedScene" uid="uid://tsb54hhjigy2" path="res://scenes/natureza/tree_cagaita.tscn" id="2_iiwv6"]
+[ext_resource type="Resource" uid="uid://c3frsefh0u50a" path="res://data/items/foraging/cagaita.tres" id="3_hrna2"]
+
+[resource]
+script = ExtResource("2_gn6c7")
+stage_by_month = Dictionary[int, int]({
+3: 2,
+4: 3,
+5: 4,
+6: 4
+})
+drop_item = ExtResource("3_hrna2")
+id = &"cagaiteira"
+display_name = "Cagaiteira"
+scene = ExtResource("2_iiwv6")
+max_hp = 8.0
+required_tool = 3
+destroy_loot = Dictionary[ExtResource("1_75m12"), int]({
+ExtResource("2_hrna2"): 3
+})
+spawns_in_cluster = true
+metadata/_custom_type_script = "uid://crlc7sv3trdx7"

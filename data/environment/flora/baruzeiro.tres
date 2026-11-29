@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FloraResource" format=3 uid="uid://btnmmkaxta8t0"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_p1m1l"]
+[ext_resource type="Script" uid="uid://crlc7sv3trdx7" path="res://scripts/resources/world/flora_resource.gd" id="2_c48xo"]
+[ext_resource type="PackedScene" uid="uid://cj1tj2gnfdokr" path="res://scenes/natureza/tree_baru.tscn" id="2_glapi"]
+[ext_resource type="Resource" uid="uid://e42vdis4ar8x" path="res://data/items/foraging/baru.tres" id="2_h3wfa"]
+[ext_resource type="Resource" uid="uid://chvmcfptfcwog" path="res://data/items/material/wood.tres" id="2_xk6na"]
+
+[resource]
+script = ExtResource("2_c48xo")
+stage_by_month = Dictionary[int, int]({
+1: 4,
+2: 4
+})
+drop_item = ExtResource("2_h3wfa")
+drop_stage = 3
+id = &"baruzeiro"
+display_name = "Baruzeiro"
+scene = ExtResource("2_glapi")
+max_hp = 8.0
+required_tool = 3
+destroy_loot = Dictionary[ExtResource("1_p1m1l"), int]({
+ExtResource("2_xk6na"): 5
+})
+spawns_in_cluster = true
+metadata/_custom_type_script = "uid://crlc7sv3trdx7"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://c6vkbmhwckm8n"]
+
+[ext_resource type="Resource" uid="uid://5yswq134pfbb" path="res://data/farming/crops/sugarcane.tres" id="1_i13w7"]
+[ext_resource type="Texture2D" uid="uid://bi8foxbcor8rl" path="res://assets/sprites/Items/Crops/seed_sugarcane.png" id="2_hllha"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_3a0wx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j8ek"]
+atlas = ExtResource("2_hllha")
+region = Rect2(32, 1, 32, 32)
+
+[resource]
+script = ExtResource("3_3a0wx")
+crop_data = ExtResource("1_i13w7")
+id = &"sugarcane_seed"
+display_name = "Tolete de Cana"
+description = "Gomo selecionado de cana-de-açúcar pronto para brotar em solo úmido e ensolarado."
+icon = SubResource("AtlasTexture_1j8ek")
+base_buy_price = 120.0
+categories = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://b26w682151kw2"

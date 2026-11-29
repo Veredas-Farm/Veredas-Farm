@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://bvvy2l1xsvrjn"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_stry3"]
+
+[resource]
+script = ExtResource("1_stry3")
+id = &"bruma_manha"
+display_name = "Bruma da Manhã (Frente Fria)"
+weather_type = 6
+temperature_modifier = -4.0
+soil_moisture_modifier = 0.1
+crop_growth_modifier = 0.95
+metadata/_custom_type_script = "uid://cwamleoef0ije"

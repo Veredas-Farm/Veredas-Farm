@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldNodeResource" format=3 uid="uid://bfstdyahry5kg"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_wjq3s"]
+[ext_resource type="PackedScene" uid="uid://bt8chgqlfyiyy" path="res://scenes/natureza/arbusto_flor.tscn" id="2_1eovo"]
+[ext_resource type="Resource" uid="uid://vdu1wgon20sj" path="res://data/items/crops/grass.tres" id="2_7jdus"]
+[ext_resource type="Script" uid="uid://dcd01n412snp2" path="res://scripts/resources/world/world_node_resource.gd" id="2_qaesf"]
+
+[resource]
+script = ExtResource("2_qaesf")
+id = &"arbusto_florido"
+display_name = "Mato Florido"
+scene = ExtResource("2_1eovo")
+max_hp = 1.0
+required_tool = 6
+destroy_loot = Dictionary[ExtResource("1_wjq3s"), int]({
+ExtResource("2_7jdus"): 3
+})
+spawn_count = 50
+metadata/_custom_type_script = "uid://dcd01n412snp2"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://yqov0jb8gw75"]
+
+[ext_resource type="Resource" uid="uid://domi3wbahx812" path="res://data/farming/crops/grass.tres" id="1_aid1f"]
+[ext_resource type="Texture2D" uid="uid://b4gj3xihe8b7p" path="res://assets/sprites/Items/Crops/seed_grass.png" id="2_kbcjr"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_2v6b6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnh72"]
+atlas = ExtResource("2_kbcjr")
+region = Rect2(96, 128, 32, 32)
+
+[resource]
+script = ExtResource("3_2v6b6")
+crop_data = ExtResource("1_aid1f")
+id = &"grass_seed"
+display_name = "Muda de Capim"
+description = "Touceira resistente para formar pasto verde e abastecer os silos de ração da fazenda."
+icon = SubResource("AtlasTexture_cnh72")
+base_buy_price = 50.0
+categories = Array[int]([1, 0, 3])
+metadata/_custom_type_script = "uid://b26w682151kw2"

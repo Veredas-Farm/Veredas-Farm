@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ToolResource" format=3 uid="uid://cblsdc04m7qr1"]
 
-[ext_resource type="Texture2D" uid="uid://dyilwecmvw8o5" path="res://assets/sprites/ferramentas.png" id="1_mj2qy"]
+[ext_resource type="Texture2D" uid="uid://dyilwecmvw8o5" path="res://assets/sprites/Items/ferramentas.png" id="1_mj2qy"]
 [ext_resource type="Script" uid="uid://cbinswwmsyhcp" path="res://scripts/resources/items/tool_resource.gd" id="2_1iciq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1iciq"]

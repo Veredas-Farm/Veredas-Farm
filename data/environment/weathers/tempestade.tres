@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://dssy6dm4prabi"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_xmrmx"]
+
+[resource]
+script = ExtResource("1_xmrmx")
+id = &"tempestade"
+display_name = "Tempestade de Verão"
+weather_type = 3
+temperature_modifier = -3.0
+soil_moisture_modifier = 1.25
+metadata/_custom_type_script = "uid://cwamleoef0ije"

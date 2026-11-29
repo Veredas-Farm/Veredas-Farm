@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsumableResource" format=3 uid="uid://yb74iuxv4g0y"]
+
+[ext_resource type="Script" uid="uid://yyc0krhia5l1" path="res://scripts/resources/items/consumable_resource.gd" id="1_36wf2"]
+[ext_resource type="Texture2D" uid="uid://dr3tmc2gdfynb" path="res://assets/sprites/Items/Foraging/buriti.png" id="1_wj7gd"]
+
+[resource]
+script = ExtResource("1_36wf2")
+energy_restored = 7.0
+id = &"buriti"
+display_name = "Buriti"
+description = "Colhido nos buritizais das veredas d'água. Sua polpa alaranjada e agridoce pode ser comida fresca para recuperar o fôlego ou usada em doces."
+icon = ExtResource("1_wj7gd")
+base_sell_price = 12.0
+base_buy_price = 0.0
+categories = Array[int]([0, 6])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

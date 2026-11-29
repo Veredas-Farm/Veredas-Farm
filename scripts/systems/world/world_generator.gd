@@ -30,7 +30,7 @@ var _occupied_positions: Array[Vector2] = []
 
 func _ready() -> void:
 	print ("Jogo iniciado!")
-	spawn_catalog = DadosJogo.get_all_world_nodes()
+	spawn_catalog = ResourceRegistry.get_all_world_nodes()
 	GameManager.register_world_systems(
 		ciclo_dia_noite,
 		weather_system,

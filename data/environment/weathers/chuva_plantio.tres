@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://cbriutvvdqbuj"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_ix3re"]
+
+[resource]
+script = ExtResource("1_ix3re")
+id = &"chuva_plantio"
+display_name = "Chuva Boa de Plantio"
+weather_type = 2
+min_duration_days = 2
+max_duration_days = 4
+temperature_modifier = -2.0
+soil_moisture_modifier = 1.0
+crop_growth_modifier = 1.25
+metadata/_custom_type_script = "uid://cwamleoef0ije"

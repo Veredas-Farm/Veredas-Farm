@@ -7,7 +7,7 @@ var current_hp: float = 100.0
 
 func _ready() -> void:
 	add_to_group("world_nodes")
-	node_data = DadosJogo.get_world_node(node_id)
+	node_data = ResourceRegistry.get_world_node(node_id)
 	if node_data:
 		current_hp = node_data.max_hp
 

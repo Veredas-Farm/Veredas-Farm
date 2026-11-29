@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ToolResource" format=3 uid="uid://magw5c3wfqu2"]
 
 [ext_resource type="Script" uid="uid://cbinswwmsyhcp" path="res://scripts/resources/items/tool_resource.gd" id="1_05isn"]
-[ext_resource type="Texture2D" uid="uid://dyilwecmvw8o5" path="res://assets/sprites/ferramentas.png" id="1_dr8ps"]
+[ext_resource type="Texture2D" uid="uid://dyilwecmvw8o5" path="res://assets/sprites/Items/ferramentas.png" id="1_dr8ps"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rptrn"]
 atlas = ExtResource("1_dr8ps")
@@ -17,5 +17,5 @@ description = "Colhe capim forrageiro e grãos para abastecer os silos de raçã
 icon = SubResource("AtlasTexture_rptrn")
 base_sell_price = 0.0
 base_buy_price = 0.0
-categories = Array[int]([1])
+categories = Array[int]([2])
 metadata/_custom_type_script = "uid://cbinswwmsyhcp"

@@ -116,45 +116,6 @@ func _ready() -> void:
 # CONSULTAS PÚBLICAS
 # =========================================================================
 
-func get_item(id: StringName) -> ItemResource:
-	return _items.get(id, null)
-	
-func get_all_items() -> Array[ItemResource]:
-	var lista: Array[ItemResource] = []
-	for items in _items.values():
-		lista.append(items)
-	return lista
-
-func get_crop(id: StringName) -> CropResource:
-	return _crops.get(id, null)
-
-func get_world_node(id: StringName) -> WorldNodeResource:
-	return _world_nodes.get(id, null)
-
-func get_all_world_nodes() -> Array[WorldNodeResource]:
-	var lista: Array[WorldNodeResource] = []
-	for node_res in _world_nodes.values():
-		lista.append(node_res)
-	return lista
-
-func get_season(type: GameEnums.SeasonType) -> SeasonResource:
-	return _seasons.get(type, null)
-
-func get_weather(id: StringName) -> WeatherEventResource:
-	return _weathers.get(id, null)
-
-func get_all_seasons() -> Dictionary[GameEnums.SeasonType, SeasonResource]:
-	return _seasons
-
-func get_starting_items() -> Dictionary[StringName, int]:
-	return {
-		&"enxada": 1,
-		&"regador": 1,
-		&"machado": 1,
-		&"picareta": 1,
-		#&"foice": 1, # sem animação para o jogador
-		&"facao": 1
-	}
 
 # =========================================================================
 # CONSTRUÇÃO DO CATÁLOGO
@@ -384,7 +345,6 @@ func _add_crop_and_seed(
 			GameEnums.GrowthStage.SEED: dias[0],
 			GameEnums.GrowthStage.SPROUT: dias[1],
 			GameEnums.GrowthStage.GROWING: dias[2],
-			GameEnums.GrowthStage.MATURE: dias[3] if dias.size() > 3 else 0,
 			GameEnums.GrowthStage.HARVESTABLE: 0
 		}
 		crop.harvest_tool = ferramenta
@@ -431,7 +391,7 @@ func _add_flora(
 	f.max_hp = hp
 	f.required_tool = ferramenta
 	f.destroy_loot = loot
-	f.stage_by_month = meses_estagios
+	#f.stage_by_month = meses_estagios
 	f.drop_item = fruto
 	f.drop_chance_per_day = chance_drop
 	f.drop_stage = estagio_drop

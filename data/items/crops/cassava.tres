@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://1yxqi8xrud8y"]
+
+[ext_resource type="Texture2D" uid="uid://da06xxktve378" path="res://assets/sprites/Items/Crops/cassava.png" id="1_muchv"]
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="2_s2cdq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vswxw"]
+atlas = ExtResource("1_muchv")
+region = Rect2(224, 0, 32, 32)
+
+[resource]
+script = ExtResource("2_s2cdq")
+id = &"cassava"
+display_name = "Raiz de Mandioca"
+description = "Raiz farta e lucrativa, base indispensável para torrar farinha e extrair polvilho na casa de farinha."
+icon = SubResource("AtlasTexture_vswxw")
+base_sell_price = 131.0
+base_buy_price = 145.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConsumableResource" format=3 uid="uid://c3frsefh0u50a"]
+
+[ext_resource type="Script" uid="uid://yyc0krhia5l1" path="res://scripts/resources/items/consumable_resource.gd" id="1_nojgk"]
+[ext_resource type="Texture2D" uid="uid://drhp41u4oc6x0" path="res://assets/sprites/Items/Foraging/cagaita.png" id="1_wffmn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ub84y"]
+atlas = ExtResource("1_wffmn")
+region = Rect2(96.5, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_nojgk")
+id = &"cagaita"
+display_name = "Cagaita"
+description = "Fruta nativa da Estação Chuvosa, excelente para geleias e sucos."
+icon = SubResource("AtlasTexture_ub84y")
+base_buy_price = 0.0
+categories = Array[int]([0, 6])
+metadata/_custom_type_script = "uid://yyc0krhia5l1"

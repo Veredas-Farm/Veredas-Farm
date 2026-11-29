@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeatherEventResource" format=3 uid="uid://gf4hnl41odpb"]
+
+[ext_resource type="Script" uid="uid://cwamleoef0ije" path="res://scripts/resources/environment/weather_event_resource.gd" id="1_1pxue"]
+
+[resource]
+script = ExtResource("1_1pxue")
+id = &"nublado"
+display_name = "Céu Nublado"
+weather_type = 1
+max_duration_days = 3
+temperature_modifier = -1.0
+soil_moisture_modifier = 0.1
+metadata/_custom_type_script = "uid://cwamleoef0ije"

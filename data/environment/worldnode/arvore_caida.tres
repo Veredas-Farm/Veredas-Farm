@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldNodeResource" format=3 uid="uid://de351spbvsbjr"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_dhvwr"]
+[ext_resource type="Script" uid="uid://dcd01n412snp2" path="res://scripts/resources/world/world_node_resource.gd" id="2_cbb51"]
+[ext_resource type="Resource" uid="uid://chvmcfptfcwog" path="res://data/items/material/wood.tres" id="2_ln1wx"]
+[ext_resource type="PackedScene" uid="uid://rvseca001" path="res://scenes/natureza/arvore_seca_caida.tscn" id="3_dw6t8"]
+
+[resource]
+script = ExtResource("2_cbb51")
+id = &"arvore_caida"
+display_name = "Árvore Seca Caída"
+scene = ExtResource("3_dw6t8")
+max_hp = 4.0
+required_tool = 3
+destroy_loot = Dictionary[ExtResource("1_dhvwr"), int]({
+ExtResource("2_ln1wx"): 3
+})
+spawn_count = 20
+metadata/_custom_type_script = "uid://dcd01n412snp2"

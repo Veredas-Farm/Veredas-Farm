@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://dgs2bfnsq5p7m"]
+
+[ext_resource type="Resource" uid="uid://ba624v5xb1ynm" path="res://data/farming/crops/watermelon.tres" id="1_eeuyw"]
+[ext_resource type="Texture2D" uid="uid://dfqqofx2u12it" path="res://assets/sprites/Items/Crops/seed_watermelon.png" id="2_k7fig"]
+[ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_2amia"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hig3q"]
+atlas = ExtResource("2_k7fig")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("3_2amia")
+crop_data = ExtResource("1_eeuyw")
+id = &"watermelon_seed"
+display_name = "Semente de Melancia"
+description = "Sementes selecionadas de melancia doce, exigem boa irrigação para crescerem grandes e suculentas."
+icon = SubResource("AtlasTexture_hig3q")
+base_buy_price = 80.0
+categories = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://b26w682151kw2"

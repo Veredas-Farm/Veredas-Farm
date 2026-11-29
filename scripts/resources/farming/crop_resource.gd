@@ -12,9 +12,8 @@ extends Resource
 	GameEnums.GrowthStage.SEED: 0,
 	GameEnums.GrowthStage.SPROUT: 1,
 	GameEnums.GrowthStage.GROWING: 2,
-	GameEnums.GrowthStage.MATURE: 3,
-	GameEnums.GrowthStage.HARVESTABLE: 4,
-	GameEnums.GrowthStage.WILTED: 5
+	GameEnums.GrowthStage.HARVESTABLE: 3,
+	GameEnums.GrowthStage.WILTED: 4
 }
 
 @export_group("Growth Stages")
@@ -22,7 +21,6 @@ extends Resource
 	GameEnums.GrowthStage.SEED: 1,
 	GameEnums.GrowthStage.SPROUT: 2,
 	GameEnums.GrowthStage.GROWING: 2,
-	GameEnums.GrowthStage.MATURE: 1,
 	GameEnums.GrowthStage.HARVESTABLE: 0
 }
 
@@ -65,9 +63,7 @@ func get_next_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthSta
 	return seq[idx + 1]
 
 func get_regrow_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthStage:
-	var seq := get_growth_sequence()
-	var idx := seq.find(current_stage)
-	return get_initial_stage() if idx <= 0 else seq[idx - 1]
+	return GameEnums.GrowthStage.GROWING
 
 func get_total_growth_days() -> int:
 	var total: int = 0
