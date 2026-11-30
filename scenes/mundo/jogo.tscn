@@ -2221,34 +2221,13 @@ script = ExtResource("15_qwg4v")
 
 [node name="StorageUI" type="Control" parent="HUD" unique_id=992637254]
 layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("13_qwg4v")
-
-[node name="Background" type="PanelContainer" parent="HUD/StorageUI" unique_id=790658521]
-custom_minimum_size = Vector2(0, 56)
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="Margin" type="MarginContainer" parent="HUD/StorageUI/Background" unique_id=1682214342]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="Slots" type="HBoxContainer" parent="HUD/StorageUI/Background/Margin" unique_id=1342421936]
-layout_mode = 2
-theme_override_constants/separation = 8
 
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cxliv")
@@ -2305,12 +2284,15 @@ polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -16
 
 [node name="DicaInteracao" type="Label" parent="Structures/Shed/Porta" unique_id=1542238718]
 visible = false
-offset_right = 40.0
-offset_bottom = 23.0
-text = "[Ação] Dormir e Salvar"
+z_index = 50
+offset_left = -195.0
+offset_top = -460.0
+offset_right = -107.0
+offset_bottom = -437.0
+scale = Vector2(0.36, 0.36)
+text = "[Ação] Abrir Armazém"
 horizontal_alignment = 1
 vertical_alignment = 1
-uppercase = true
 
 [node name="House" type="StaticBody2D" parent="Structures" unique_id=1259245802]
 y_sort_enabled = true
@@ -2342,12 +2324,15 @@ polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -16
 
 [node name="DicaInteracao" type="Label" parent="Structures/House/Porta" unique_id=2075543311]
 visible = false
-offset_right = 40.0
-offset_bottom = 23.0
-text = "[Ação] Dormir e Salvar"
+z_index = 50
+offset_left = -195.0
+offset_top = -460.0
+offset_right = -107.0
+offset_bottom = -437.0
+scale = Vector2(0.36, 0.36)
+text = "[Ação] Dormir / Salvar Dia"
 horizontal_alignment = 1
 vertical_alignment = 1
-uppercase = true
 
 [node name="Pier" type="Area2D" parent="Structures" unique_id=1847641609]
 y_sort_enabled = true
