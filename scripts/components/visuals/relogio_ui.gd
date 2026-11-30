@@ -6,6 +6,8 @@ const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 ## Mostrador do horário em placa de madeira do Cerrado no canto superior direito.
 
 @export var tamanho_fonte: int = 18
+## Mantido oculto na tela principal (horário exibido apenas dentro do VeredasOS/Celular).
+@export var mostrar_na_tela: bool = false
 
 var painel_relogio: PanelContainer
 var label_hora: Label
@@ -15,6 +17,7 @@ var ciclo: CicloDiaNoite
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = mostrar_na_tela
 	_criar_interface()
 	if get_viewport() != null and not get_viewport().size_changed.is_connected(_update_responsive_layout):
 		get_viewport().size_changed.connect(_update_responsive_layout)
@@ -45,6 +48,7 @@ func _criar_interface() -> void:
 
 	painel_relogio = PanelContainer.new()
 	painel_relogio.name = "PainelRelogio"
+	painel_relogio.visible = mostrar_na_tela
 	painel_relogio.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	painel_relogio.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	painel_relogio.grow_vertical = Control.GROW_DIRECTION_END

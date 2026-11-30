@@ -2,7 +2,7 @@ class_name CelularUI
 extends Control
 
 ## Interface em Pixel Art de Tablet/Celular ("VeredasOS") adaptável ao tamanho da janela:
-## - Modo Tablet (desktop/paisagem ampla): moldura madeira & escamas de buriti com barra lateral de navegação e grids espaçosos.
+## - Modo Tablet (desktop/paisagem ampla): moldura estilo iPhone 4 (aço escovado e vidro escuro) com barra lateral de navegação em madeira & buriti e grids espaçosos.
 ## - Modo Portátil Compacto (janelas menores/retrato): layout compacto com barra superior e seções empilhadas.
 ## Aplicativos preservados:
 ## 1. Mochila (Inventário)
@@ -14,16 +14,16 @@ extends Control
 
 const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
-# Dimensões e período de repetição (tile) de assets/sprites/UI/device_frame.png (248x248)
+# Dimensões e período de repetição (tile) de assets/sprites/UI/device_frame.png (248x248, estilo iPhone 4)
 const FRAME_CORNER_SUM: float = 104.0 # 52px + 52px
 const FRAME_TILE_W: float = 16.0
 const FRAME_TILE_H: float = 18.0
-const FRAME_BEZEL_LEFT: float = 40.0
-const FRAME_BEZEL_TOP: float = 36.0
-const FRAME_BEZEL_RIGHT: float = 40.0
-const FRAME_BEZEL_BOTTOM: float = 40.0
-const SCREEN_BG_INSET := Vector4(36.0, 32.0, 36.0, 36.0)
-const SCREEN_CONTENT_INSET := Vector4(44.0, 40.0, 44.0, 44.0)
+const FRAME_BEZEL_LEFT: float = 44.0
+const FRAME_BEZEL_TOP: float = 44.0
+const FRAME_BEZEL_RIGHT: float = 44.0
+const FRAME_BEZEL_BOTTOM: float = 44.0
+const SCREEN_BG_INSET := Vector4(38.0, 38.0, 38.0, 38.0)
+const SCREEN_CONTENT_INSET := Vector4(46.0, 46.0, 46.0, 46.0)
 
 # Estado do Celular/Tablet
 var celular_aberto: bool = false
@@ -40,7 +40,6 @@ var painel_hud: PanelContainer
 var label_hud_saldo: Label
 var barra_energia: ProgressBar
 var label_energia: Label
-var label_hud_estacao: Label
 var btn_abrir_celular: Button
 
 # Referências de nós do Dispositivo Modular
@@ -268,14 +267,14 @@ func _construir_hud_superior() -> void:
 	painel_hud.position = Vector2(16, 14)
 	painel_hud.scale = Vector2.ONE
 	var hm := int(roundf(14.0 * _hud_mult))
-	var vm := int(roundf(10.0 * _hud_mult))
+	var vm := int(roundf(8.0 * _hud_mult))
 	UITheme.style_panel(painel_hud, &"card", Vector4i(hm, vm, hm, vm))
 	add_child(painel_hud)
 	if overlay_fundo != null and is_instance_valid(overlay_fundo):
 		move_child(painel_hud, 0)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", int(roundf(6.0 * _hud_mult)))
+	vbox.add_theme_constant_override("separation", int(roundf(5.0 * _hud_mult)))
 	painel_hud.add_child(vbox)
 
 	var hbox_topo := HBoxContainer.new()
@@ -347,9 +346,6 @@ func _construir_hud_superior() -> void:
 	label_energia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hbox_energia.add_child(label_energia)
 
-	label_hud_estacao = UITheme.create_label("Dia 1 • Estação Seca • Sol do Cerrado", _hfs(13), UITheme.COLOR_TEXT_SUB, 2, UITheme.COLOR_INK, false)
-	vbox.add_child(label_hud_estacao)
-
 	_hud_mult_aplicado = _hud_mult
 	_atualizar_hud()
 
@@ -389,9 +385,9 @@ func _construir_dispositivo_modular() -> void:
 	_construir_area_meio()
 	_construir_barra_notificacao()
 
-	# 3) Moldura 9-patch externa em madeira do Cerrado e escamas de buriti
+	# 3) Moldura 9-patch externa estilo iPhone 4 (aço escovado e vidro escuro)
 	moldura_frame = UITheme.make_nine_patch_rect(&"device_frame", true)
-	moldura_frame.name = "CarcacaModularMadeiraBuriti"
+	moldura_frame.name = "CarcacaModularIPhone4"
 	moldura_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	container_celular.add_child(moldura_frame)
 
@@ -699,7 +695,7 @@ func _ajustar_escala_responsiva() -> void:
 	if absf(_hud_mult - _hud_mult_aplicado) > 0.05:
 		_construir_hud_superior()
 
-	var hud_h: float = painel_hud.get_combined_minimum_size().y if painel_hud != null else 124.0
+	var hud_h: float = painel_hud.get_combined_minimum_size().y if painel_hud != null else 96.0
 	var local_frame_w: float
 	var local_frame_h: float
 	var top_clearance: float
@@ -777,7 +773,7 @@ func _ajustar_escala_responsiva() -> void:
 		hardware_speaker_cam.size = Vector2(spk_w, spk_h)
 		hardware_speaker_cam.position = Vector2(
 			roundf((virt_w - spk_w) * 0.5),
-			roundf((bezel_t - spk_h) * 0.5)
+			roundf(21.0 * _frame_mult)
 		)
 
 	if btn_home_fisico != null:
@@ -786,11 +782,11 @@ func _ajustar_escala_responsiva() -> void:
 		if modo == "handheld_portrait":
 			btn_home_fisico.position = Vector2(
 				roundf((virt_w - home_dim) * 0.5),
-				roundf(virt_h - (bezel_b + home_dim) * 0.5)
+				roundf(virt_h - (bezel_b + home_dim) * 0.5 - 3.0 * _frame_mult)
 			)
 		else:
 			btn_home_fisico.position = Vector2(
-				roundf(virt_w - (bezel_r + home_dim) * 0.5),
+				roundf(virt_w - (bezel_r + home_dim) * 0.5 - 3.0 * _frame_mult),
 				roundf((virt_h - home_dim) * 0.5)
 			)
 
@@ -1763,8 +1759,6 @@ func _atualizar_hud() -> void:
 		label_status_saldo.text = "R$ %d,00" % saldo
 	if label_status_clima != null:
 		label_status_clima.text = resumo_clima
-	if label_hud_estacao != null:
-		label_hud_estacao.text = resumo_clima
 
 func _mostrar_notificacao(msg: String) -> void:
 	if msg != "":

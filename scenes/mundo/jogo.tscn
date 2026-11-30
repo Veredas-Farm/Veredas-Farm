@@ -2201,12 +2201,14 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="RelogioUI" type="Control" parent="HUD" unique_id=1048576959]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("13_pwkiy")
 
 [node name="CelularUI" type="Control" parent="HUD" unique_id=1848576999]
