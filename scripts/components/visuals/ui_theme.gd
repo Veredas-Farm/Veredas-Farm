@@ -5,6 +5,7 @@ extends RefCounted
 ## Used across HUD (InventoryUI, StorageUI, RelogioUI, interaction prompts) and CelularUI.
 
 const FONT_CANDIDATES: Array[String] = [
+	"res://assets/fonts/rainyhearts.ttf",
 	"res://assets/fonts/Tiny5.ttf",
 	"res://assets/fonts/PixelifySans.ttf",
 	"res://assets/fonts/pixel_ui.ttf",
@@ -277,6 +278,15 @@ static func configure_font_file(font: Font) -> Font:
 		ff.hinting = _font_hinting
 		ff.subpixel_positioning = _font_subpixel
 		ff.oversampling = 0.0
+		if ff.resource_path.ends_with("rainyhearts.ttf") and ResourceLoader.exists("res://assets/fonts/Tiny5.ttf"):
+			var fb := load("res://assets/fonts/Tiny5.ttf") as FontFile
+			if fb != null and fb != ff:
+				fb.antialiasing = _font_antialiasing
+				fb.generate_mipmaps = false
+				fb.hinting = _font_hinting
+				fb.subpixel_positioning = _font_subpixel
+				fb.oversampling = 0.0
+				ff.fallbacks = [fb]
 	return font
 
 ## Loads and caches a UI texture by asset key (returns null if not yet available).
