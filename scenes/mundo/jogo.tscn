@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://bvct33smvpnhw" path="res://assets/ensaio/entrega/terreno-agua/decor_atlas.png" id="34_0a2yt"]
 [ext_resource type="AudioStream" uid="uid://bt6hq00gvnnu6" path="res://old_assets/Music/veredas_indie2.mp3" id="34_xmfp5"]
 [ext_resource type="Texture2D" uid="uid://osjkyfa3rgdr" path="res://assets/ensaio/entrega/terreno-moss-agua/terrain_atlas.png" id="36_k5ijy"]
+[ext_resource type="Script" path="res://scripts/components/visuals/pause_menu_ui.gd" id="37_pause"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtumg"]
 atlas = ExtResource("7_7rhuj")
@@ -2201,12 +2202,14 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="RelogioUI" type="Control" parent="HUD" unique_id=1048576959]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("13_pwkiy")
 
 [node name="CelularUI" type="Control" parent="HUD" unique_id=1848576999]
@@ -2221,8 +2224,7 @@ script = ExtResource("15_qwg4v")
 
 [node name="StorageUI" type="Control" parent="HUD" unique_id=992637254]
 layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -2230,25 +2232,15 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("13_qwg4v")
 
-[node name="Background" type="PanelContainer" parent="HUD/StorageUI" unique_id=790658521]
-custom_minimum_size = Vector2(0, 56)
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+[node name="PauseMenuUI" type="Control" parent="HUD" unique_id=1992637255]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-
-[node name="Margin" type="MarginContainer" parent="HUD/StorageUI/Background" unique_id=1682214342]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="Slots" type="HBoxContainer" parent="HUD/StorageUI/Background/Margin" unique_id=1342421936]
-layout_mode = 2
-theme_override_constants/separation = 8
+script = ExtResource("37_pause")
 
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cxliv")
@@ -2305,12 +2297,15 @@ polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -16
 
 [node name="DicaInteracao" type="Label" parent="Structures/Shed/Porta" unique_id=1542238718]
 visible = false
-offset_right = 40.0
-offset_bottom = 23.0
-text = "[Ação] Dormir e Salvar"
+z_index = 50
+offset_left = -195.0
+offset_top = -460.0
+offset_right = -107.0
+offset_bottom = -437.0
+scale = Vector2(0.36, 0.36)
+text = "[Ação] Abrir Armazém"
 horizontal_alignment = 1
 vertical_alignment = 1
-uppercase = true
 
 [node name="House" type="StaticBody2D" parent="Structures" unique_id=1259245802]
 y_sort_enabled = true
@@ -2342,12 +2337,15 @@ polygon = PackedVector2Array(-164, -409, -151, -415, -133, -406, -139, -387, -16
 
 [node name="DicaInteracao" type="Label" parent="Structures/House/Porta" unique_id=2075543311]
 visible = false
-offset_right = 40.0
-offset_bottom = 23.0
-text = "[Ação] Dormir e Salvar"
+z_index = 50
+offset_left = -195.0
+offset_top = -460.0
+offset_right = -107.0
+offset_bottom = -437.0
+scale = Vector2(0.36, 0.36)
+text = "[Ação] Dormir / Salvar Dia"
 horizontal_alignment = 1
 vertical_alignment = 1
-uppercase = true
 
 [node name="Pier" type="Area2D" parent="Structures" unique_id=1847641609]
 y_sort_enabled = true
@@ -2390,6 +2388,7 @@ volume_db = 7.0
 autoplay = true
 max_distance = 500.0
 attenuation = 1.62451
+bus = &"SFX"
 parameters/looping = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1133512753]
@@ -2397,6 +2396,7 @@ stream = ExtResource("34_xmfp5")
 volume_db = -25.0
 autoplay = true
 mix_target = 2
+bus = &"Music"
 parameters/looping = true
 
 [node name="MapLayers" type="Node2D" parent="." unique_id=1585444507]
