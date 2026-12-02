@@ -273,18 +273,18 @@ static func get_font(bold: bool = false) -> Font:
 static func configure_font_file(font: Font) -> Font:
 	if font is FontFile:
 		var ff := font as FontFile
-		ff.antialiasing = _font_antialiasing
+		ff.antialiasing = _font_antialiasing as TextServer.FontAntialiasing
 		ff.generate_mipmaps = false
-		ff.hinting = _font_hinting
-		ff.subpixel_positioning = _font_subpixel
+		ff.hinting = _font_hinting as TextServer.Hinting
+		ff.subpixel_positioning = _font_subpixel as TextServer.SubpixelPositioning
 		ff.oversampling = 0.0
 		if ff.resource_path.ends_with("rainyhearts.ttf") and ResourceLoader.exists("res://assets/fonts/Tiny5.ttf"):
 			var fb := load("res://assets/fonts/Tiny5.ttf") as FontFile
 			if fb != null and fb != ff:
-				fb.antialiasing = _font_antialiasing
+				fb.antialiasing = _font_antialiasing as TextServer.FontAntialiasing
 				fb.generate_mipmaps = false
-				fb.hinting = _font_hinting
-				fb.subpixel_positioning = _font_subpixel
+				fb.hinting = _font_hinting as TextServer.Hinting
+				fb.subpixel_positioning = _font_subpixel as TextServer.SubpixelPositioning
 				fb.oversampling = 0.0
 				ff.fallbacks = [fb]
 	return font

@@ -1,7 +1,7 @@
 class_name RelogioUI
 extends Control
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
 ## Mostrador do horário em placa de madeira do Cerrado no canto superior direito.
 

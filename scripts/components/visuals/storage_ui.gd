@@ -1,7 +1,7 @@
 class_name StorageUI
 extends Control
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
 signal closed
 

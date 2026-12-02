@@ -3,8 +3,8 @@ extends Control
 
 ## Menu de pausa (Esc / P) no estilo madeira e buriti com acesso a Opções e retorno ao Menu Principal.
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
-const UserSettings = preload("res://scripts/core/user_settings.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UserSettings = preload("res://scripts/core/user_settings.gd")
 const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
 
 var _overlay: ColorRect

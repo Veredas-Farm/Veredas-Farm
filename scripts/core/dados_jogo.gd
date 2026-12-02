@@ -124,14 +124,6 @@ func _ready() -> void:
 func _build_catalog() -> void:
 	_load_tools("res://data/items/tools/")
 
-	# 2. Extrativismo do Cerrado (A.4.1) & Materiais
-	var pequi := _add_item(&"pequi", "Pequi do Cerrado", "Ouro do Cerrado (Estação Seca). Atrai o Lobo-guará, que afasta os javalis!", "res://assets/ensaio/specs/sweep/orig/icone_pequi.png", 50, 28.0, 0.0, 20.0, [GameEnums.CategoriesType.FORAGE])
-	var baru := _add_item(&"castanha_baru", "Castanha de Baru", "Amêndoa nativa super nutritiva coletada na Estação Seca.", "res://old_assets/Items/castanha_baru.png", 50, 36.0, 0.0, 26.0, [GameEnums.CategoriesType.FORAGE])
-	var cagaita := _add_item(&"cagaita", "Cagaita Silvestre", "Fruta nativa da Estação Chuvosa, excelente para geleias e sucos.", "res://old_assets/Items/cagaita.png", 50, 22.0, 0.0, 16.0, [GameEnums.CategoriesType.FORAGE])
-	_add_item(&"buriti", "Fruto de Buriti", "Colhido nas palmeiras das veredas d'água na Estação Chuvosa.", "res://old_assets/Items/buriti.png", 50, 30.0, 0.0, 22.0, [GameEnums.CategoriesType.FORAGE])
-	var madeira := _add_item(&"madeira", "Madeira do Cerrado", "Madeira rústica para construções e fogão a lenha.", "", 99, 5.0, 0.0, 0.0, [GameEnums.CategoriesType.MATERIAL])
-	var pedra := _add_item(&"pedra", "Pedra do Cerrado", "Pedra bruta extraída das rochas da propriedade.", "", 99, 4.0, 0.0, 0.0, [GameEnums.CategoriesType.MATERIAL])
-
 	# 3. Lavouras + Sementes (A.5.1)
 	var _milho := _add_item(&"milho", "Espiga de Milho", "Cresce rápido. Base para ração animal e farinha no moinho.", "res://old_assets/Items/milho.png", 99, 18.0, 8.0, 14.0, [GameEnums.CategoriesType.CROP])
 	var _feijao := _add_item(&"feijao", "Feijão da Roça", "Cultura rápida e essencial para os contratos de encomendas.", "res://old_assets/Items/feijao.png", 99, 24.0, 10.0, 15.0, [GameEnums.CategoriesType.CROP])
@@ -192,18 +184,6 @@ func _build_catalog() -> void:
 	_add_item(&"doce_compota", "Doce em Compota", "Compota artesanal preparada no tacho de cobre com frutas nativas.", "res://old_assets/Items/doce_compota.png", 50, 85.0, 0.0, 44.0, [GameEnums.CategoriesType.ARTISAN])
 	_add_item(&"farinha_mandioca", "Farinha de Mandioca", "Farinha torrada crocante produzida na casa de farinha.", "res://old_assets/Items/farinha_mandioca.png", 50, 60.0, 0.0, 25.0, [GameEnums.CategoriesType.ARTISAN])
 	_add_item(&"biofertilizante", "Biofertilizante Orgânico", "Adubo da composteira que nutre o solo sem prejudicar as abelhas nativas.", "res://old_assets/Items/biofertilizante.png", 99, 40.0, 25.0, 0.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SUPPLY])
-
-	# 5. Nós do Mundo (Árvores e Rochas para o WorldGenerator)
-	_add_flora(&"baruzeiro", "Baruzeiro", "res://scenes/natureza/tree_baru.tscn", { madeira: 5 }, { 1: 2, 2: 3 }, baru, 0.30, 3)
-	_add_flora(&"pequizeiro", "Pequizeiro", "res://scenes/natureza/tree_pequi.tscn", { madeira: 5 }, { 1: 2, 2: 3, 3: 4 }, pequi, 0.35, 4)
-	_add_flora(&"cagaiteira", "Cagaiteira", "res://scenes/natureza/tree_cagaita.tscn", { madeira: 5 }, { 4: 2, 5: 3, 6: 4 }, cagaita, 0.35, 4)
-	_add_flora(&"ipe_amarelo", "Ipê Amarelo", "res://scenes/natureza/tree_ipe_amaleo.tscn", { madeira: 5 }, { 4: 2, 5: 3, 6: 4 })
-	_add_flora(&"ipe_roxo", "Ipê Roxo", "res://scenes/natureza/tree_ipe_roxo.tscn", { madeira: 5 }, { 4: 2, 5: 3, 6: 4 })
-
-	_add_world_node(&"arbusto", "Mato Verde", "res://scenes/natureza/arbusto.tscn", 1.0, GameEnums.ToolActionType.SCYTHE, { _capim: 3 })
-	_add_world_node(&"arbusto_florido", "Mato Florido", "res://scenes/natureza/arbusto_flor.tscn", 1.0, GameEnums.ToolActionType.SCYTHE, { _capim: 3 })
-	_add_world_node(&"rocha", "Rocha do Cerrado", "res://scenes/natureza/pedra.tscn", 60.0, GameEnums.ToolActionType.PICKAXE, { pedra: 3 })
-	_add_world_node(&"arvore_caida", "Árvore Seca Caída", "res://scenes/natureza/arvore_seca_caida.tscn", 60.0, GameEnums.ToolActionType.AXE, { madeira: 3 })
 
 	# 6. Eventos Climáticos & Estações do Cerrado (Seca e Chuvosa - A.2.2 e A.4.3)
 	var sol_cerrado := _add_weather(
@@ -365,38 +345,6 @@ func _add_crop_and_seed(
 	seed_item.crop_data = crop
 	seed_item.categories = [GameEnums.CategoriesType.SEED, GameEnums.CategoriesType.SUPPLY]
 	_items[seed_item.id] = seed_item
-
-func _add_flora(
-	id: StringName,
-	nome: String,
-	cena_path: String,
-	loot: Dictionary[ItemResource, int],
-	meses_estagios: Dictionary[int, int],
-	fruto: ItemResource = null,
-	chance_drop: float = 0.0,
-	estagio_drop: int = 4,
-	em_cluster: bool = true,
-	qtd_spawn: int = 15,
-	itens_cluster: int = 8,
-	hp: float = 100.0,
-	ferramenta: GameEnums.ToolActionType = GameEnums.ToolActionType.AXE
-) -> FloraResource:
-	var f := FloraResource.new()
-	f.id = id
-	f.display_name = nome
-	f.scene = load(cena_path)
-	f.max_hp = hp
-	f.required_tool = ferramenta
-	f.destroy_loot = loot
-	#f.stage_by_month = meses_estagios
-	f.drop_item = fruto
-	f.drop_chance_per_day = chance_drop
-	f.drop_stage = estagio_drop
-	f.spawns_in_cluster = em_cluster
-	f.spawn_count = qtd_spawn
-	f.items_per_cluster = itens_cluster
-	_world_nodes[id] = f
-	return f
 
 func _add_world_node(
 	id: StringName,

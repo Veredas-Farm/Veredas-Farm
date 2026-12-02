@@ -1,6 +1,6 @@
 extends Area2D
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
 @export var storage_level: int = 1
 @export var max_slots: int = 50

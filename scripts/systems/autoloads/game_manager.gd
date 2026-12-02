@@ -21,7 +21,7 @@ var player: PlayerController = null
 var inventory_manager: InventoryManager = null
 var world_generator: WorldGenerator = null
 
-const UserSettings = preload("res://scripts/core/user_settings.gd")
+#const UserSettings = preload("res://scripts/core/user_settings.gd")
 
 func _ready() -> void:
 	UserSettings.ensure_loaded()
@@ -58,9 +58,9 @@ func start_new_game() -> void:
 
 	if inventory_manager:
 		inventory_manager.clear()
-		var starting_items := ResourceRegistry.get_starting_items()
+		var starting_items = ResourceRegistry.get_starting_items()
 		for item_id: StringName in starting_items:
-			var item_res := ResourceRegistry.get_item(item_id)
+			var item_res = ResourceRegistry.get_item(item_id)
 			if item_res:
 				inventory_manager.add_item(item_res, starting_items[item_id])
 

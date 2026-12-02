@@ -12,7 +12,7 @@ extends Control
 ## 5. Artesanal (Agroindústria Caipira)
 ## 6. Bioma Cerrado & Clima Embrapa (Dormir/Salvar)
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
 # Dimensões e período de repetição (tile) de assets/sprites/UI/device_frame.png (248x248, estilo iPhone 4)
 const FRAME_CORNER_SUM: float = 104.0 # 52px + 52px
@@ -763,7 +763,7 @@ func _ajustar_escala_responsiva() -> void:
 	painel_tela.custom_minimum_size = Vector2(scr_w, scr_h)
 
 	# Hardware overlays posicionados de acordo com a orientação (Tablet vs Portátil)
-	var bezel_t: float = FRAME_BEZEL_TOP * _frame_mult
+	var _bezel_t: float = FRAME_BEZEL_TOP * _frame_mult
 	var bezel_r: float = FRAME_BEZEL_RIGHT * _frame_mult
 	var bezel_b: float = FRAME_BEZEL_BOTTOM * _frame_mult
 
@@ -888,14 +888,14 @@ func _construir_tela_home() -> void:
 	var eh_retrato := (_modo_layout_atual == "handheld_portrait")
 	var eh_tablet := (_modo_layout_atual == "tablet")
 	var saldo := int(GameManager.get_player_money()) if GameManager else 0
-	var dia := GameManager.current_day if GameManager else 1
-	var mes := GameManager.current_month if GameManager else 1
+	var dia = GameManager.current_day if GameManager else 1
+	var mes = GameManager.current_month if GameManager else 1
 
 	var card_resumo := PanelContainer.new()
 	UITheme.style_panel(card_resumo, &"card", _iv(14, 10, 14, 10))
 	container_tela_interna.add_child(card_resumo)
 
-	var hbox_res: BoxContainer = VBoxContainer.new() if eh_retrato else HBoxContainer.new()
+	var hbox_res: BoxContainer = (VBoxContainer.new() as BoxContainer) if eh_retrato else (HBoxContainer.new() as BoxContainer)
 	hbox_res.add_theme_constant_override("separation", _sz_int(10 if eh_retrato else 14))
 	card_resumo.add_child(hbox_res)
 
@@ -1117,7 +1117,7 @@ func _construir_app_inventario() -> void:
 		card_vazio.add_child(lbl_vazio)
 		return
 
-	var split_box: BoxContainer = VBoxContainer.new() if eh_retrato else HBoxContainer.new()
+	var split_box: BoxContainer = (VBoxContainer.new() as BoxContainer) if eh_retrato else (HBoxContainer.new() as BoxContainer)
 	split_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	split_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	split_box.add_theme_constant_override("separation", _sz_int(12))
@@ -1530,11 +1530,11 @@ func _construir_app_mercado() -> void:
 			UITheme.style_slot(slot_ic, false, Vector4i(6, 6, 6, 6))
 			hb.add_child(slot_ic)
 
-			var tr := TextureRect.new()
-			_configurar_icone_pixel(tr, item_res.icon, Vector2(_sz(32.0), _sz(32.0)))
-			tr.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			slot_ic.add_child(tr)
+			var tra := TextureRect.new()
+			_configurar_icone_pixel(tra, item_res.icon, Vector2(_sz(32.0), _sz(32.0)))
+			tra.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			tra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			slot_ic.add_child(tra)
 
 		var vb_txt := VBoxContainer.new()
 		vb_txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1643,8 +1643,8 @@ func _construir_app_clima() -> void:
 	_adicionar_cabecalho_app("BIOMA CERRADO, CLIMA EMBRAPA & ROTINA" if _modo_layout_atual != "handheld_portrait" else "BIOMA CERRADO & CLIMA", "clima")
 	var eh_retrato := (_modo_layout_atual == "handheld_portrait")
 
-	var dia := GameManager.current_day if GameManager else 1
-	var mes := GameManager.current_month if GameManager else 1
+	var dia = GameManager.current_day if GameManager else 1
+	var mes = GameManager.current_month if GameManager else 1
 	var estacao := _obter_nome_estacao()
 	var clima := _obter_texto_clima()
 
@@ -1654,7 +1654,7 @@ func _construir_app_clima() -> void:
 	scroll_root.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	container_tela_interna.add_child(scroll_root)
 
-	var box_clima: BoxContainer = VBoxContainer.new() if eh_retrato else HBoxContainer.new()
+	var box_clima: BoxContainer = (VBoxContainer.new() as BoxContainer) if eh_retrato else (HBoxContainer.new() as BoxContainer)
 	box_clima.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box_clima.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box_clima.add_theme_constant_override("separation", _sz_int(8 if eh_retrato else 12))
@@ -1779,12 +1779,12 @@ func _on_inventory_changed() -> void:
 	if celular_aberto and app_atual == "inventario":
 		_renderizar_tela_atual()
 
-func _configurar_icone_pixel(tr: TextureRect, tex: Texture2D, min_size: Vector2) -> void:
-	tr.texture = tex
-	UITheme.set_pixel_crisp(tr)
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tr.custom_minimum_size = min_size
+func _configurar_icone_pixel(tra: TextureRect, tex: Texture2D, min_size: Vector2) -> void:
+	tra.texture = tex
+	UITheme.set_pixel_crisp(tra)
+	tra.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tra.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tra.custom_minimum_size = min_size
 
 func _estilizar_botao_home_hardware(btn: Button) -> void:
 	btn.add_theme_stylebox_override("normal", UITheme.make_nine_patch_style(&"device_home_normal", Vector4i(0, 0, 0, 0)))

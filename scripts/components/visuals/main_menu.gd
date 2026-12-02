@@ -4,8 +4,8 @@ extends Control
 ## Abertura animada em pixel art (câmera descendo do céu azul com feixe de luz e tucano distante)
 ## seguida da logo Veredas Farm e menu tradicional funcional.
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
-const UserSettings = preload("res://scripts/core/user_settings.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UserSettings = preload("res://scripts/core/user_settings.gd")
 
 const GAME_SCENE_PATH := "res://scenes/mundo/jogo.tscn"
 
@@ -579,9 +579,9 @@ func _criar_toggle(texto: String, on_toggled: Callable) -> CheckButton:
 
 
 func _atualizar_estado_save() -> void:
-	var tem_save := SaveManager.existe_save()
+	var tem_save = SaveManager.existe_save()
 	if tem_save:
-		var dados := SaveManager.carregar_jogo()
+		var dados = SaveManager.carregar_jogo()
 		var dia: int = int(dados.get("day", 1))
 		var mes: int = int(dados.get("month", 1))
 		var season_id: int = int(dados.get("season", GameEnums.SeasonType.DRY))

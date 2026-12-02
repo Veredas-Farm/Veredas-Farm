@@ -96,7 +96,7 @@ func _colher(player: PlayerController) -> void:
 			player.inventory.add_item(item_res, qtd)
 	
 	if crop_data.is_perennial:
-		current_stage = crop_data.get_regrow_stage(current_stage)
+		current_stage = crop_data.get_regrow_stage()
 		days_in_current_stage = 0
 		_atualizar_visual()
 	else:

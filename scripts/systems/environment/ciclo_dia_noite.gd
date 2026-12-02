@@ -8,7 +8,6 @@ static var instancia: CicloDiaNoite = null
 
 signal minuto_passou(hora: int, minuto: int)
 signal hora_passou(nova_hora: int)
-signal dia_passou(novo_dia: int)
 signal periodo_alterado(novo_periodo: String)
 signal velocidade_alterada(nova_velocidade: float)
 signal tempo_pausado_alterado(esta_pausado: bool)

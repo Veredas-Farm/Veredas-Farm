@@ -1,7 +1,7 @@
 class_name InventoryUI
 extends Control
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
 @export var inventory: InventoryManager
 @onready var slots_container: HBoxContainer = $Background/Margin/Slots

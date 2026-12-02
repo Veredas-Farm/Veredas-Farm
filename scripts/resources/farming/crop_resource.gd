@@ -62,7 +62,7 @@ func get_next_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthSta
 		return current_stage
 	return seq[idx + 1]
 
-func get_regrow_stage(current_stage: GameEnums.GrowthStage) -> GameEnums.GrowthStage:
+func get_regrow_stage() -> GameEnums.GrowthStage:
 	return GameEnums.GrowthStage.GROWING
 
 func get_total_growth_days() -> int:

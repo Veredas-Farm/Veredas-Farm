@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcl3vofr82ctk"]
 
-[ext_resource type="Script" path="res://scripts/components/visuals/main_menu.gd" id="1_mm"]
+[ext_resource type="Script" uid="uid://cxyfag6wt8dpo" path="res://scripts/components/visuals/main_menu.gd" id="1_mm"]
 
 [node name="MainMenu" type="Control" unique_id=666891205]
 layout_mode = 3

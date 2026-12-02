@@ -1,6 +1,6 @@
 extends Area2D
 
-const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
+#const UITheme = preload("res://scripts/components/visuals/ui_theme.gd")
 
 @onready var dica_label: Label = $DicaInteracao
 
