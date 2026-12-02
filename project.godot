@@ -17,7 +17,6 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]
 
-DadosJogo="*uid://chtnv0iwgqyh3"
 GlobalInputController="*uid://dp2okcnp7tdcy"
 ResourceRegistry="*uid://dbukpf1yyxxst"
 GameManager="*uid://cmy3onfsbfsoi"
@@ -33,7 +32,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-mcp/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 
