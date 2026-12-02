@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://brm18sa8jfhfx"]
 
-[ext_resource type="Texture2D" uid="uid://c10u2d08eirn" path="res://assets/sprites/Farming/Crops/corn.png" id="2_jqv8q"]
+[ext_resource type="Texture2D" uid="uid://c10u2d08eirn" path="res://assets/sprites/Items/Crops/corn.png" id="1_0mnj1"]
 [ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="2_tffcd"]
 
 [resource]
@@ -8,7 +8,7 @@ script = ExtResource("2_tffcd")
 id = &"corn"
 display_name = "Espiga de Milho"
 description = "Cresce rápido sob o sol do Cerrado. Ótimo para recuperar energia, alimentar a criação ou moer no moinho."
-icon = ExtResource("2_jqv8q")
+icon = ExtResource("1_0mnj1")
 base_sell_price = 73.0
 base_buy_price = 81.0
 categories = Array[int]([0, 1, 5])

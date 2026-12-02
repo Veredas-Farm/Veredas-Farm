@@ -10,7 +10,7 @@ var _weathers: Dictionary[StringName, WeatherEventResource] = {}
 var receitas_craft: Array[Dictionary] = [
 	{
 		"estacao": "Moinho & Casa de Farinha",
-		"ingrediente_id": &"mandioca",
+		"ingrediente_id": &"cassava",
 		"ingrediente_qtd": 1,
 		"produto_id": &"farinha_mandioca",
 		"produto_qtd": 1,
@@ -18,7 +18,7 @@ var receitas_craft: Array[Dictionary] = [
 	},
 	{
 		"estacao": "Engenho de Cana",
-		"ingrediente_id": &"cana",
+		"ingrediente_id": &"sugarcane",
 		"ingrediente_qtd": 1,
 		"produto_id": &"rapadura",
 		"produto_qtd": 1,
@@ -26,7 +26,7 @@ var receitas_craft: Array[Dictionary] = [
 	},
 	{
 		"estacao": "Alambique do Engenho",
-		"ingrediente_id": &"cana",
+		"ingrediente_id": &"sugarcane",
 		"ingrediente_qtd": 2,
 		"produto_id": &"cachaca",
 		"produto_qtd": 1,
@@ -50,7 +50,15 @@ var receitas_craft: Array[Dictionary] = [
 	},
 	{
 		"estacao": "Tacho & Fogão a Lenha",
-		"ingrediente_id": &"abobora",
+		"ingrediente_id": &"buriti",
+		"ingrediente_qtd": 1,
+		"produto_id": &"doce_compota",
+		"produto_qtd": 1,
+		"energia_custo": 5.0
+	},
+	{
+		"estacao": "Tacho & Fogão a Lenha",
+		"ingrediente_id": &"cagaita",
 		"ingrediente_qtd": 1,
 		"produto_id": &"doce_compota",
 		"produto_qtd": 1,
@@ -58,7 +66,7 @@ var receitas_craft: Array[Dictionary] = [
 	},
 	{
 		"estacao": "Composteira Orgânica",
-		"ingrediente_id": &"capim",
+		"ingrediente_id": &"grass",
 		"ingrediente_qtd": 2,
 		"produto_id": &"biofertilizante",
 		"produto_qtd": 1,
@@ -153,24 +161,24 @@ func _register_resource(res: Resource) -> void:
 
 func _build_fallback_catalog() -> void:
 	# 4. Pecuária & Agroindústria (A.5.2)
-	_add_item(&"ovos", "Ovos Caipiras", "Ovos frescos de galinha caipira e galinha-d'angola.", "res://old_assets/Items/ovos.png", 22.0, 0.0, 18.0, [GameEnums.CategoriesType.LIVESTOCK, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"leite", "Leite Fresco", "Leite puro ordenhado pela manhã, base para queijos e manteiga.", "res://old_assets/Items/leite.png", 26.0, 0.0, 20.0, [GameEnums.CategoriesType.LIVESTOCK, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"queijo_curado", "Queijo Minas Curado", "Queijo artesanal curado na tábua de madeira. Alto valor no mercado!", "res://old_assets/Items/queijo_curado.png", 80.0, 0.0, 38.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"rapadura", "Rapadura do Engenho", "Tijolo doce de cana fervida no tacho. Restaura muito fôlego no campo!", "res://old_assets/Items/rapadura.png", 65.0, 0.0, 42.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"cachaca", "Cachaça da Vereda", "Destilada no engenho da fazenda e descansada em barril de amburana.", "res://old_assets/Items/cachaca.png", 115.0, 0.0, 25.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"mel_silvestre", "Mel de Abelha Nativa", "Mel puro de florada do Cerrado, produzido sem agrotóxicos.", "res://old_assets/Items/mel_silvestre.png", 90.0, 0.0, 35.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"linguica_curada", "Linguiça Caipira Curada", "Charcutaria artesanal defumada no fogão a lenha.", "res://old_assets/Items/linguica_curada.png", 95.0, 0.0, 40.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"doce_compota", "Doce em Compota", "Compota artesanal preparada no tacho de cobre com frutas nativas.", "res://old_assets/Items/doce_compota.png", 85.0, 0.0, 44.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"farinha_mandioca", "Farinha de Mandioca", "Farinha torrada crocante produzida na casa de farinha.", "res://old_assets/Items/farinha_mandioca.png", 60.0, 0.0, 25.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
-	_add_item(&"biofertilizante", "Biofertilizante Orgânico", "Adubo da composteira que nutre o solo sem prejudicar as abelhas nativas.", "res://old_assets/Items/biofertilizante.png", 40.0, 25.0, 0.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SUPPLY, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	#_add_item(&"ovos", "Ovos Caipiras", "Ovos frescos de galinha caipira e galinha-d'angola.", "res://old_assets/Items/ovos.png", 22.0, 50.0, 0.0, [GameEnums.CategoriesType.LIVESTOCK, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"leite", "Leite Fresco", "Leite puro ordenhado pela manhã, base para queijos e manteiga.", "res://old_assets/Items/leite.png", 50.0, 45.0, 12.0, [GameEnums.CategoriesType.LIVESTOCK, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"queijo_curado", "Queijo Minas Curado", "Queijo artesanal curado na tábua de madeira. Alto valor no mercado!", "res://old_assets/Items/queijo_curado.png", 280.0, 252.0, 30.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"rapadura", "Rapadura do Engenho", "Tijolo doce de cana fervida no tacho. Restaura muito fôlego no campo!", "res://old_assets/Items/rapadura.png", 300.0, 270.0, 50.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"cachaca", "Cachaça da Vereda", "Destilada no engenho da fazenda e descansada em barril de amburana.", "res://old_assets/Items/cachaca.png", 500.0, 450.0, 3.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	#_add_item(&"mel_silvestre", "Mel de Abelha Nativa", "Mel puro de florada do Cerrado, produzido sem agrotóxicos.", "res://old_assets/Items/mel_silvestre.png", 90.0, 0.0, 35.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	#_add_item(&"linguica_curada", "Linguiça Caipira Curada", "Charcutaria artesanal defumada no fogão a lenha.", "res://old_assets/Items/linguica_curada.png", 95.0, 0.0, 40.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"doce_compota", "Doce em Compota", "Compota artesanal preparada no tacho de cobre com frutas nativas.", "res://old_assets/Items/doce_compota.png", 700.0, 640.0, 44.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"farinha_mandioca", "Farinha de Mandioca", "Farinha torrada crocante produzida na casa de farinha.", "res://old_assets/Items/farinha_mandioca.png", 245.0, 220.0, 30.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
+	_add_item(&"biofertilizante", "Biofertilizante Orgânico", "Adubo da composteira que nutre o solo sem prejudicar as abelhas nativas.", "res://old_assets/Items/biofertilizante.png", 120.0, 108.0, 0.0, [GameEnums.CategoriesType.ARTISAN, GameEnums.CategoriesType.SUPPLY, GameEnums.CategoriesType.SELLABLE, GameEnums.CategoriesType.BUYABLE])
 
 func _add_item(
 	id: StringName,
 	nome: String,
 	desc: String,
 	icone: String,
-	venda: float,
 	compra: float,
+	venda: float,
 	energia_rec: float,
 	cats: Array[GameEnums.CategoriesType]
 ) -> ItemResource:
