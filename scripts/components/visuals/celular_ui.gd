@@ -1876,26 +1876,26 @@ func _construir_app_clima() -> void:
 	lbl_eco.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb_e.add_child(lbl_eco)
 
-	var texto_dormir := "DORMIR & SALVAR (100% ENERGIA)" if eh_retrato else "DORMIR & SALVAR PROGRESSO (100% ENERGIA)"
-	var btn_dormir := UITheme.create_button(
-		texto_dormir,
-		&"buriti",
-		_fs(13),
-		UITheme.get_texture(&"icon_sleep"),
-		Color.WHITE,
-		_sz_int(18),
-		false
-	)
-	UITheme.apply_button_theme(btn_dormir, &"buriti", _fs(13), _iv(18, 12, 18, 12), Color.WHITE, _sz_int(18), false)
-	btn_dormir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn_dormir.custom_minimum_size = Vector2(0, maxf(50.0, _sz(48.0)))
-	btn_dormir.pressed.connect(func() -> void:
-		if GameManager != null:
-			GameManager.advance_day()
-			_mostrar_notificacao("Você dormiu! Novo dia iniciado e jogo salvo com sucesso.")
-			_renderizar_tela_atual()
-	)
-	vb_dir.add_child(btn_dormir)
+	#var texto_dormir := "DORMIR & SALVAR (100% ENERGIA)" if eh_retrato else "DORMIR & SALVAR PROGRESSO (100% ENERGIA)"
+	#var btn_dormir := UITheme.create_button(
+		#texto_dormir,
+		#&"buriti",
+		#_fs(13),
+		#UITheme.get_texture(&"icon_sleep"),
+		#Color.WHITE,
+		#_sz_int(18),
+		#false
+	#)
+	#UITheme.apply_button_theme(btn_dormir, &"buriti", _fs(13), _iv(18, 12, 18, 12), Color.WHITE, _sz_int(18), false)
+	#btn_dormir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	#btn_dormir.custom_minimum_size = Vector2(0, maxf(50.0, _sz(48.0)))
+	#btn_dormir.pressed.connect(func() -> void:
+		#if GameManager != null:
+			#GameManager.advance_day()
+			#_mostrar_notificacao("Você dormiu! Novo dia iniciado e jogo salvo com sucesso.")
+			#_renderizar_tela_atual()
+	#)
+	#vb_dir.add_child(btn_dormir)
 
 # ==========================================
 # UTILITÁRIOS DE ESTILO E ATUALIZAÇÃO
