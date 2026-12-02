@@ -21,7 +21,10 @@ var player: PlayerController = null
 var inventory_manager: InventoryManager = null
 var world_generator: WorldGenerator = null
 
+const UserSettings = preload("res://scripts/core/user_settings.gd")
+
 func _ready() -> void:
+	UserSettings.ensure_loaded()
 	_player_money = starting_money
 	if season_configs.is_empty():
 		season_configs = ResourceRegistry.get_all_seasons()
