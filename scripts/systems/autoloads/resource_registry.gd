@@ -80,7 +80,7 @@ var contratos_encomendas: Array[Dictionary] = [
 		"titulo": "Cooperativa Central: Feijão",
 		"item_id": &"feijao",
 		"qtd": 3,
-		"recompensa": 115,
+		"recompensa": 90,
 		"prazo_dias": 5
 	},
 	{
@@ -88,7 +88,7 @@ var contratos_encomendas: Array[Dictionary] = [
 		"titulo": "Festival Gastronômico: Pequi",
 		"item_id": &"pequi",
 		"qtd": 3,
-		"recompensa": 135,
+		"recompensa": 100,
 		"prazo_dias": 4
 	},
 	{
@@ -96,7 +96,7 @@ var contratos_encomendas: Array[Dictionary] = [
 		"titulo": "Empório de Goiânia: Queijo Curado",
 		"item_id": &"queijo_curado",
 		"qtd": 2,
-		"recompensa": 240,
+		"recompensa": 540,
 		"prazo_dias": 6
 	},
 	{
@@ -104,7 +104,7 @@ var contratos_encomendas: Array[Dictionary] = [
 		"titulo": "Feira da Roça: Rapadura",
 		"item_id": &"rapadura",
 		"qtd": 2,
-		"recompensa": 195,
+		"recompensa": 580,
 		"prazo_dias": 5
 	},
 	{
@@ -112,7 +112,7 @@ var contratos_encomendas: Array[Dictionary] = [
 		"titulo": "Lote Exportação: Soja",
 		"item_id": &"soja",
 		"qtd": 4,
-		"recompensa": 310,
+		"recompensa": 500,
 		"prazo_dias": 8
 	}
 ]
