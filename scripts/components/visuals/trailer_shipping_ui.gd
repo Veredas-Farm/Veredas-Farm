@@ -121,7 +121,7 @@ func _build_ui() -> void:
 	hbox_top.add_theme_constant_override("separation", 16)
 	vbox_root.add_child(hbox_top)
 
-	_title_label = UITheme.create_label("REMESSA A VAREJO — CARRETA DE TRANSPORTE", 18, UITheme.COLOR_GOLD, 1, UITheme.COLOR_INK, true)
+	_title_label = UITheme.create_label("REMESSA & ENCOMENDAS — CARRETA DE TRANSPORTE", 18, UITheme.COLOR_GOLD, 1, UITheme.COLOR_INK, true)
 	_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hbox_top.add_child(_title_label)
@@ -250,10 +250,16 @@ func _create_slot_node(is_from_player: bool, index: int) -> Dictionary:
 		panel.add_theme_stylebox_override("panel", _slot_hover_style)
 		var st: ItemStackResource = slot_info.current_stack
 		if st != null and st.item != null and st.amount > 0:
-			var unit_val: float = _get_item_sell_price(st.item)
-			_info_label.text = "%s (x%d) — Unit: R$ %.2f | Total: R$ %.2f" % [
-				st.item.display_name, st.amount, unit_val, unit_val * st.amount
-			]
+			var sell_val: float = TrailerEntity.get_item_retail_price(st.item)
+			if sell_val > 0.0:
+				_info_label.text = "%s (x%d) — Venda: R$ %.2f | Total: R$ %.2f" % [
+					st.item.display_name, st.amount, sell_val, sell_val * st.amount
+				]
+			else:
+				var ret_val: float = TrailerEntity.get_item_return_price(st.item)
+				_info_label.text = "%s (x%d) — Encomenda (Devolução se ficar: R$ %.2f/un.)" % [
+					st.item.display_name, st.amount, ret_val
+				]
 	)
 
 	panel.mouse_exited.connect(func() -> void:
@@ -265,8 +271,9 @@ func _create_slot_node(is_from_player: bool, index: int) -> Dictionary:
 			var st: ItemStackResource = slot_info.current_stack
 			if st == null or st.item == null or st.amount <= 0:
 				return
-			if not st.item.has_category(GameEnums.CategoriesType.SELLABLE) or _get_item_sell_price(st.item) <= 0.0:
-				_info_label.text = "Este item não pode ser vendido na carreta!"
+			# Só bloqueia embarcar (player -> carreta) itens não vendíveis; retirar (carreta -> player) sempre funciona
+			if is_from_player and (not st.item.has_category(GameEnums.CategoriesType.SELLABLE) or _get_item_sell_price(st.item) <= 0.0):
+				_info_label.text = "Este item não pode ser embarcado para venda!"
 				return
 
 			var source_inv := _player_inventory if is_from_player else _cargo_inventory
@@ -276,7 +283,7 @@ func _create_slot_node(is_from_player: bool, index: int) -> Dictionary:
 			if move_qty > 0:
 				var ok := source_inv.transfer_slot_to(index, dest_inv, move_qty)
 				if not ok:
-					_info_label.text = "Caçamba cheia!"
+					_info_label.text = "Caçamba cheia!" if is_from_player else "Mochila cheia!"
 	)
 
 	return slot_info
@@ -327,8 +334,13 @@ func _refresh_grids() -> void:
 	for i in range(_cargo_inventory.slots.size()):
 		_update_slot_visual(_cargo_slot_nodes[i], _cargo_inventory.slots[i])
 
-	var total := TrailerEntity.calculate_cargo_value(_cargo_inventory)
-	_total_value_label.text = "VALOR TOTAL DA CARGA: R$ %.2f (Saída às 17:00 | Pagamento às 07:00)" % total
+	var bd := TrailerEntity.calculate_cargo_breakdown(_cargo_inventory)
+	var retail_val: float = bd["retail"]
+	var refund_val: float = bd["refund"]
+	if refund_val > 0.0:
+		_total_value_label.text = "VENDA: R$ %.2f | DEVOLUÇÃO: R$ %.2f (Saída 17:00 | Pago 07:00)" % [retail_val, refund_val]
+	else:
+		_total_value_label.text = "VALOR TOTAL DA CARGA: R$ %.2f (Saída às 17:00 | Pagamento às 07:00)" % retail_val
 
 func _update_slot_visual(slot_data: Dictionary, stack: ItemStackResource) -> void:
 	slot_data.current_stack = stack
@@ -339,8 +351,12 @@ func _update_slot_visual(slot_data: Dictionary, stack: ItemStackResource) -> voi
 	if stack != null and stack.item != null and stack.amount > 0:
 		icon.texture = stack.item.icon
 		icon.visible = true
-		var unit_val := _get_item_sell_price(stack.item)
-		panel.tooltip_text = "%s (x%d) — Unit: R$ %.2f" % [stack.item.display_name, stack.amount, unit_val]
+		var sell_val := TrailerEntity.get_item_retail_price(stack.item)
+		if sell_val > 0.0:
+			panel.tooltip_text = "%s (x%d) — Venda: R$ %.2f" % [stack.item.display_name, stack.amount, sell_val]
+		else:
+			var ret_val := TrailerEntity.get_item_return_price(stack.item)
+			panel.tooltip_text = "%s (x%d) — Devolução: R$ %.2f" % [stack.item.display_name, stack.amount, ret_val]
 		if stack.amount > 1:
 			lbl_qty.text = str(stack.amount)
 			lbl_qty.visible = true

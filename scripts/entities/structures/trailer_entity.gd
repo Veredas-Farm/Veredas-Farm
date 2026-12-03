@@ -1,8 +1,8 @@
 class_name TrailerEntity
 extends Node2D
 
-signal cargo_shipped(total_value: float)
-signal payout_received(total_value: float)
+signal cargo_shipped(retail_value: float, refund_value: float)
+signal payout_received(retail_value: float, refund_value: float)
 
 enum TrailerState {
 	AWAY,
@@ -36,9 +36,11 @@ var _pending_day_reset: bool = false
 var _is_blocked_by_player: bool = false
 var _player_in_interact_range: bool = false
 
-# Controle financeiro: guarda o dia em que a carga saiu; paga no outro dia às 07:00
-var _pending_payout: float = 0.0
+# Controle financeiro e encomendas do AgroShop
+var _pending_retail_payout: float = 0.0
+var _pending_refund_payout: float = 0.0
 var _shipped_day: int = -1
+var _pending_orders: Array[Dictionary] = []
 
 var _shipping_ui: TrailerShippingUI = null
 
@@ -159,15 +161,12 @@ func _evaluate_schedule(current_hour: int) -> void:
 
 func start_arrival() -> void:
 	_arrived_today = true
-	_is_blocked_by_player = false
 	current_state = TrailerState.ARRIVING
 	visible = true
 	if _path_follow != null:
 		_path_follow.progress_ratio = 0.0
 	_last_pos_y = global_position.y
-	if sprite != null:
-		_update_collision_shape(sprite.animation)
-		_update_detector_shape(sprite.animation)
+	_update_movement_animation(true)
 	_refresh_player_block_state()
 
 func start_departure() -> void:
@@ -199,6 +198,7 @@ func _process_movement(delta: float) -> void:
 			if _path_follow.progress_ratio >= 1.0:
 				_path_follow.progress_ratio = 1.0
 				current_state = TrailerState.PARKED
+				_load_arriving_orders()
 				_update_movement_animation(false)
 				_update_detector_shape(&"")
 				if _player_in_interact_range and prompt_label != null:
@@ -229,38 +229,62 @@ func _process_movement(delta: float) -> void:
 func _complete_shipment() -> void:
 	if cargo_inventory == null:
 		return
-	var total_value: float = calculate_cargo_value(cargo_inventory)
+	var breakdown := calculate_cargo_breakdown(cargo_inventory)
+	var retail_val: float = breakdown["retail"]
+	var refund_val: float = breakdown["refund"]
 	cargo_inventory.clear()
-	if total_value > 0.0:
-		_pending_payout += total_value
+	if retail_val > 0.0 or refund_val > 0.0:
+		_pending_retail_payout += retail_val
+		_pending_refund_payout += refund_val
 		_shipped_day = GameManager.current_day if GameManager != null else 1
-		cargo_shipped.emit(total_value)
+		cargo_shipped.emit(retail_val, refund_val)
 
 func _check_pending_payout(current_hour: int) -> void:
-	if _pending_payout <= 0.0 or _shipped_day < 0:
+	var total_due: float = _pending_retail_payout + _pending_refund_payout
+	if total_due <= 0.0 or _shipped_day < 0:
 		return
 	var hoje: int = GameManager.current_day if GameManager != null else _shipped_day
 	if hoje != _shipped_day and current_hour >= payout_hour:
-		var amount: float = _pending_payout
-		_pending_payout = 0.0
+		var retail_amt: float = _pending_retail_payout
+		var refund_amt: float = _pending_refund_payout
+		_pending_retail_payout = 0.0
+		_pending_refund_payout = 0.0
 		_shipped_day = -1
 		if GameManager != null:
-			GameManager.add_money(amount)
-		payout_received.emit(amount)
+			GameManager.add_money(retail_amt + refund_amt)
+		payout_received.emit(retail_amt, refund_amt)
 
 static func get_item_retail_price(item: ItemResource) -> float:
 	if item == null or not item.has_category(GameEnums.CategoriesType.SELLABLE):
 		return 0.0
 	return maxf(0.0, item.base_sell_price)
 
-static func calculate_cargo_value(inv: InventoryManager) -> float:
-	if inv == null:
+static func get_item_return_price(item: ItemResource) -> float:
+	if item == null:
 		return 0.0
-	var total: float = 0.0
-	for stack in inv.slots:
-		if stack != null and stack.item != null and stack.amount > 0:
-			total += get_item_retail_price(stack.item) * float(stack.amount)
-	return total
+	if get_item_retail_price(item) > 0.0:
+		return 0.0
+	return maxf(0.0, item.base_buy_price)
+
+static func calculate_cargo_breakdown(inv: InventoryManager) -> Dictionary:
+	var retail_total: float = 0.0
+	var refund_total: float = 0.0
+	if inv != null:
+		for stack in inv.slots:
+			if stack != null and stack.item != null and stack.amount > 0:
+				var sell_p := get_item_retail_price(stack.item)
+				if sell_p > 0.0:
+					retail_total += sell_p * float(stack.amount)
+				else:
+					refund_total += get_item_return_price(stack.item) * float(stack.amount)
+	return {
+		"retail": retail_total,
+		"refund": refund_total,
+		"total": retail_total + refund_total
+	}
+
+static func calculate_cargo_value(inv: InventoryManager) -> float:
+	return float(calculate_cargo_breakdown(inv)["total"])
 
 func _pause_for_obstacle() -> void:
 	_last_pos_y = global_position.y
@@ -339,6 +363,63 @@ func _on_interact_area_exited(body: Node2D) -> void:
 			prompt_label.visible = false
 		_close_shipping_ui_if_open()
 
+func queue_agroshop_order(item: ItemResource, amount: int = 1) -> void:
+	if item == null or amount <= 0:
+		return
+	var today: int = GameManager.current_day if GameManager != null else 1
+	for order in _pending_orders:
+		if order["item_id"] == item.id and int(order["order_day"]) == today:
+			order["amount"] = int(order["amount"]) + amount
+			return
+	_pending_orders.append({
+		"item_id": item.id,
+		"amount": amount,
+		"order_day": today
+	})
+
+func get_pending_order_count(item_id: StringName) -> int:
+	var total := 0
+	for order in _pending_orders:
+		if order["item_id"] == item_id:
+			total += int(order["amount"])
+	return total
+
+func _load_arriving_orders() -> void:
+	if cargo_inventory == null or _pending_orders.is_empty():
+		return
+	var today: int = GameManager.current_day if GameManager != null else 1
+	var remaining_orders: Array[Dictionary] = []
+
+	for order in _pending_orders:
+		var order_day: int = int(order.get("order_day", today))
+		# Só chega no próximo dia em que a carreta vier
+		if today <= order_day:
+			remaining_orders.append(order)
+			continue
+
+		var item_id: StringName = StringName(order.get("item_id", &""))
+		var qty: int = int(order.get("amount", 0))
+		var item_res: ItemResource = ResourceRegistry.get_item(item_id) if ResourceRegistry != null else null
+		if item_res == null or qty <= 0:
+			continue
+
+		var loaded: int = 0
+		for _i in range(qty):
+			if cargo_inventory.add_item(item_res, 1):
+				loaded += 1
+			else:
+				break
+
+		var leftover: int = qty - loaded
+		if leftover > 0:
+			remaining_orders.append({
+				"item_id": item_id,
+				"amount": leftover,
+				"order_day": order_day
+			})
+
+	_pending_orders = remaining_orders
+
 func _is_player_node(body: Node2D) -> bool:
 	return body is PlayerController or body.is_in_group("player") or body.name == "Player"
 
@@ -353,16 +434,19 @@ func process_overnight_shipment() -> void:
 		return
 
 	if cargo_inventory != null:
-		var total_value: float = calculate_cargo_value(cargo_inventory)
-		if total_value > 0.0:
+		var breakdown := calculate_cargo_breakdown(cargo_inventory)
+		var retail_val: float = breakdown["retail"]
+		var refund_val: float = breakdown["refund"]
+		if (retail_val + refund_val) > 0.0:
 			_close_shipping_ui_if_open()
 			if prompt_label != null:
 				prompt_label.visible = false
 			cargo_inventory.clear()
-			_pending_payout += total_value
+			_pending_retail_payout += retail_val
+			_pending_refund_payout += refund_val
 			if _shipped_day < 0:
 				_shipped_day = GameManager.current_day if GameManager != null else 1
-			cargo_shipped.emit(total_value)
+			cargo_shipped.emit(retail_val, refund_val)
 
 func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
 	var blocked: bool = false
@@ -375,17 +459,20 @@ func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> vo
 		return
 
 	if cargo_inventory != null:
-		var total_value: float = calculate_cargo_value(cargo_inventory)
-		if total_value > 0.0:
+		var breakdown := calculate_cargo_breakdown(cargo_inventory)
+		var retail_val: float = breakdown["retail"]
+		var refund_val: float = breakdown["refund"]
+		if (retail_val + refund_val) > 0.0:
 			_close_shipping_ui_if_open()
 			if prompt_label != null:
 				prompt_label.visible = false
 			cargo_inventory.clear()
-			_pending_payout += total_value
+			_pending_retail_payout += retail_val
+			_pending_refund_payout += refund_val
 			if _shipped_day < 0:
 				# Como o dia acabou de virar, registra ontem como o dia de saída
 				_shipped_day = maxi(0, (GameManager.current_day if GameManager != null else 2) - 1)
-			cargo_shipped.emit(total_value)
+			cargo_shipped.emit(retail_val, refund_val)
 
 	_arrived_today = false
 	_departed_today = false
@@ -406,14 +493,32 @@ func _get_player_inventory() -> InventoryManager:
 	return null
 
 func to_save_data() -> Dictionary:
+	var serialized_orders: Array[Dictionary] = []
+	for order in _pending_orders:
+		serialized_orders.append({
+			"item_id": String(order["item_id"]),
+			"amount": int(order["amount"]),
+			"order_day": int(order["order_day"])
+		})
 	return {
 		"cargo": cargo_inventory.to_save_data() if cargo_inventory else [],
-		"pending_payout": _pending_payout,
-		"shipped_day": _shipped_day
+		"pending_retail_payout": _pending_retail_payout,
+		"pending_refund_payout": _pending_refund_payout,
+		"shipped_day": _shipped_day,
+		"pending_orders": serialized_orders
 	}
 
 func load_save_data(data: Dictionary) -> void:
 	if cargo_inventory:
 		cargo_inventory.load_save_data(data.get("cargo", []))
-	_pending_payout = float(data.get("pending_payout", 0.0))
+	_pending_retail_payout = float(data.get("pending_retail_payout", data.get("pending_payout", 0.0)))
+	_pending_refund_payout = float(data.get("pending_refund_payout", 0.0))
 	_shipped_day = int(data.get("shipped_day", -1))
+	_pending_orders.clear()
+	for raw_order in data.get("pending_orders", []):
+		if raw_order is Dictionary:
+			_pending_orders.append({
+				"item_id": StringName(raw_order.get("item_id", &"")),
+				"amount": int(raw_order.get("amount", 0)),
+				"order_day": int(raw_order.get("order_day", 1))
+			})
