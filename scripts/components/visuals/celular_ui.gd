@@ -88,6 +88,7 @@ var _ultimo_win_size: Vector2i = Vector2i.ZERO
 var _mensagem_notificacao_atual: String = "VeredasOS conectado! Selecione um aplicativo ou pressione [C / Esc]."
 
 func _ready() -> void:
+	add_to_group("celular")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UITheme.get_font()
@@ -141,6 +142,11 @@ func _conectar_sinais() -> void:
 			GameManager.day_passed.connect(_on_day_passed)
 		if not GameManager.season_changed.is_connected(_on_season_changed):
 			GameManager.season_changed.connect(_on_season_changed)
+			
+		var trailer_node := get_tree().get_first_node_in_group("trailer")
+		if trailer_node != null and trailer_node.has_signal("payout_received"):
+			if not trailer_node.payout_received.is_connected(_on_trailer_payout_received):
+				trailer_node.payout_received.connect(_on_trailer_payout_received)
 
 		if is_instance_valid(GameManager.inventory_manager):
 			var inv = GameManager.inventory_manager
@@ -1571,7 +1577,7 @@ func _construir_app_mercado() -> void:
 				GameManager.inventory_manager.add_item(item_res, 1)
 				_registrar_transacao("Compra AgroShop: 1x %s (-R$ %d)" % [nome_item, preco])
 				_mostrar_notificacao("Comprou 1x %s por R$ %d,00!" % [nome_item, preco])
-				_renderizar_tela_atual()
+				lbl_p.text = "Mochila: %d  |  R$ %d,00" % [_contar_item_inventario(id_item), preco]
 			else:
 				_mostrar_notificacao("Saldo insuficiente para comprar %s." % nome_item)
 		)
@@ -2105,6 +2111,13 @@ func _mostrar_notificacao(msg: String) -> void:
 func _on_money_changed(_new_balance: float) -> void:
 	_atualizar_hud()
 
+func _on_trailer_payout_received(total_value: float) -> void:
+	var valor_fmt := "R$ %.2f" % total_value
+	_registrar_transacao("Venda a varejo (Carreta): +%s" % valor_fmt)
+	_mostrar_notificacao("Pagamento da carreta recebido: +%s!" % valor_fmt)
+	if celular_aberto and app_atual == "financas":
+		_renderizar_tela_atual()
+		
 func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
 	_atualizar_contratos_diarios(false)
 	_atualizar_hud()
@@ -2150,3 +2163,23 @@ func _obter_todos_itens_compraveis() -> Array[ItemResource]:
 		return a.base_buy_price < b.base_buy_price
 	)
 	return itens_compraveis
+
+# ==========================================
+# UTILITÁRIOS DE PERSISTÊNCIA DE DADOS
+# ==========================================
+	
+func to_save_data() -> Dictionary:
+	return {
+		"divida_cooperativa": divida_cooperativa,
+		"divida_pronaf": divida_pronaf,
+		"historico_transacoes": historico_transacoes.duplicate()
+	}
+
+func load_save_data(data: Dictionary) -> void:
+	divida_cooperativa = int(data.get("divida_cooperativa", 0))
+	divida_pronaf = int(data.get("divida_pronaf", 0))
+	var hist: Array = data.get("historico_transacoes", [])
+	if not hist.is_empty():
+		historico_transacoes.clear()
+		for item in hist:
+			historico_transacoes.append(str(item))

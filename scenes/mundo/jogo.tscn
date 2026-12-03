@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://lywe7glmsaw1" path="res://scripts/components/visuals/relogio_ui.gd" id="13_pwkiy"]
 [ext_resource type="Script" uid="uid://bm23bel4ijwcq" path="res://scripts/components/visuals/storage_ui.gd" id="13_qwg4v"]
 [ext_resource type="Script" uid="uid://bwk44ugi8arps" path="res://scripts/components/visuals/celular_ui.gd" id="15_qwg4v"]
+[ext_resource type="Script" uid="uid://83uu6nu11ab6" path="res://scripts/components/visuals/trailer_shipping_ui.gd" id="17_k5ijy"]
 [ext_resource type="PackedScene" uid="uid://fogueira001" path="res://scenes/construcoes/fogueira.tscn" id="19_fogu"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="20_cxliv"]
 [ext_resource type="Script" uid="uid://ckpigkp530fui" path="res://scripts/entities/structures/portacasa.gd" id="20_qwg4v"]
@@ -2324,6 +2325,13 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("37_pause")
 
+[node name="TrailerUI" type="Control" parent="HUD" unique_id=1955998472]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("17_k5ijy")
+
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cxliv")
 jogador = NodePath("../Player")
@@ -2343,13 +2351,14 @@ rotates = false
 loop = false
 
 [node name="Trailer" type="Node2D" parent="Structures/PathRoad/TrailerFollow" unique_id=507816633]
+y_sort_enabled = true
 position = Vector2(-57.49936, -43.632828)
 rotation = 0.48520154
 script = ExtResource("34_gyxf5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1015632663]
 sprite_frames = SubResource("SpriteFrames_f32vv")
-animation = &"front"
+animation = &"idle"
 centered = false
 
 [node name="TrailerBody" type="StaticBody2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=569800802]
@@ -2364,6 +2373,7 @@ position = Vector2(0.08579195, 4.9992647)
 polygon = PackedVector2Array(0.46331787, 26.996033, 0.60058594, 34.994812, -0.3821411, 36.01184, -0.33068848, 39.011414, 19.872314, 50.666504, 21.871948, 50.632202, 25.87146, 50.563538, 26.854065, 49.54651, 30.870667, 50.477783, 33.87024, 50.42627, 34.852905, 49.40924, 36.8183, 47.375244, 36.801147, 46.375366, 37.766724, 44.35852, 62.539978, 30.931519, 63.556946, 31.914185, 67.556335, 31.84552, 70.55591, 31.794067, 71.538635, 30.7771, 73.48682, 27.743164, 73.41821, 23.743713, 75.40076, 22.709595, 76.383484, 21.692566, 76.33203, 18.692993, 77.33185, 18.675842, 78.34888, 19.65857, 80.34857, 19.624207, 80.33142, 18.624329, 81.3313, 18.607178, 81.19403, 10.608398, 80.19415, 10.625549, 80.09119, 4.626404, 60.922424, -5.0460815, 58.92273, -5.01178, 53.957764, -2.9262695, 49.992615, -0.85791016, 48.01007, 0.1762085, 45.04486, 2.227417, 43.045166, 2.2617188, 37.994385, -0.65197754, 33.994995, -0.583374, 22.099731, 5.621643, 21.168457, 9.638245, 20.220154, 12.654907)
 
 [node name="PlayerDetector" type="Area2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1513770535]
+visible = false
 
 [node name="DetectorFront" type="CollisionShape2D" parent="Structures/PathRoad/TrailerFollow/Trailer/PlayerDetector" unique_id=1509201259]
 position = Vector2(75.09473, 3.6887207)
@@ -2377,6 +2387,27 @@ position = Vector2(6.26709, 55.718994)
 rotation = 0.43982297
 scale = Vector2(1.0000004, 1.0000004)
 shape = SubResource("RectangleShape2D_k5ijy")
+
+[node name="CargoInventory" type="Node" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1201151234]
+script = ExtResource("11_4y63s")
+max_slots = 20
+metadata/_custom_type_script = "uid://csa1llc2ydykd"
+
+[node name="InteractionArea" type="Area2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1528718859]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/PathRoad/TrailerFollow/Trailer/InteractionArea" unique_id=1943054681]
+polygon = PackedVector2Array(-5.5872803, 24.099426, -3.2443848, 44.062134, 19.95813, 55.66577, 24.940247, 54.58008, 34.93872, 54.40851, 41.88629, 51.28882, 44.83429, 48.237793, 65.65967, 37.878967, 68.60773, 34.82794, 76.55505, 31.691101, 80.4516, 25.623352, 80.34863, 19.624268, 80.26282, 14.625, 77.16034, 8.677307, 61.956604, -3.0635376, 50.94104, -3.8746338, 44.924805, -4.7715454, 37.90869, -5.651245, 22.031128, 1.6222534, 20.203003, 11.65509)
+
+[node name="Label" type="Label" parent="Structures/PathRoad/TrailerFollow/Trailer/InteractionArea" unique_id=162730288]
+visible = false
+y_sort_enabled = true
+offset_left = -18.117458
+offset_top = -6.690117
+offset_right = 177.88254
+offset_bottom = 16.309883
+text = "\"[Ação] Carregar Carreta\""
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Fogueira" parent="Structures" unique_id=1160039514 instance=ExtResource("19_fogu")]
 position = Vector2(-46, -449)
