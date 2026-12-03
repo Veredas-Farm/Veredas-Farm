@@ -1,17 +1,21 @@
-[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://cogs28gj53r1e"]
+[gd_resource type="Resource" script_class="SeedResource" format=3 uid="uid://cle43xh0ltpea"]
 
 [ext_resource type="Resource" uid="uid://de227lklihlu6" path="res://data/farming/crops/soy.tres" id="1_rpelb"]
-[ext_resource type="Texture2D" uid="uid://ft880ke7j8jl" path="res://assets/sprites/Items/Crops/seed_soy.png" id="2_d5jqy"]
+[ext_resource type="Texture2D" uid="uid://clf384uwrwbtc" path="res://assets/sprites/Items/Crops/seed_soy.png" id="2_d5jqy"]
 [ext_resource type="Script" uid="uid://b26w682151kw2" path="res://scripts/resources/items/seed_resource.gd" id="3_u4o7b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmsvf"]
+atlas = ExtResource("2_d5jqy")
+region = Rect2(0, 0, 32, 32)
 
 [resource]
 script = ExtResource("3_u4o7b")
 crop_data = ExtResource("1_rpelb")
-id = &"soy"
-display_name = "Soja em Grãos"
-description = "Grãos dourados de alto valor comercial, muito procurados nos grandes lotes de exportação. Pode ser replantada."
-icon = ExtResource("2_d5jqy")
+id = &"soy_seed"
+display_name = "Semente de Soja"
+description = "Sementes de soja, caras, mas lucrativas."
+icon = SubResource("AtlasTexture_pmsvf")
 base_sell_price = 80.0
 base_buy_price = 200.0
-categories = Array[int]([0, 1, 5, 3])
-metadata/_custom_type_script = "uid://yyc0krhia5l1"
+categories = Array[int]([0, 1, 3])
+metadata/_custom_type_script = "uid://b26w682151kw2"

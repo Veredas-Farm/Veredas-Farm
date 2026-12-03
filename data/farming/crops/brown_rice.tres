@@ -1,8 +1,21 @@
 [gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://dbuw2n0x4j243"]
 
+[ext_resource type="PackedScene" uid="uid://c2ejoev012cnk" path="res://scenes/crops/rice.tscn" id="1_khhef"]
 [ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_qswng"]
 [ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_d5rb1"]
+[ext_resource type="Resource" uid="uid://cme3nhjfwk2qg" path="res://data/items/crops/brown_rice.tres" id="2_khhef"]
 
 [resource]
 script = ExtResource("2_d5rb1")
+id = &"brown_rice_crop"
+crop_scene = ExtResource("1_khhef")
+days_per_stage = Dictionary[int, int]({
+0: 5,
+1: 5,
+2: 5,
+3: 0
+})
+harvest_outputs = Dictionary[ExtResource("1_qswng"), int]({
+ExtResource("2_khhef"): 3
+})
 metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

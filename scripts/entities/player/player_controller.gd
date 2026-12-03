@@ -161,7 +161,6 @@ func detectar_alvo() -> Dictionary:
 	if dentro_do_alcance:
 		pos_alvo = mouse_pos
 	else:
-		# Se o mouse estiver longe demais, trava no limite máximo do alcance na direção do mouse
 		pos_alvo = global_position + vetor_para_mouse.normalized() * ALCANCE_FERRAMENTA
 
 	var alvo: Object = null
@@ -172,7 +171,8 @@ func detectar_alvo() -> Dictionary:
 		if detector.is_colliding():
 			alvo = detector.get_collider()
 			pos_alvo = detector.get_collision_point()
-
+	
+	print ("[PlayerController] Alvo da interação: ", alvo)
 	return {
 		"alvo": alvo,
 		"pos": pos_alvo,
@@ -188,6 +188,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_usar_item_equipado()
 
 	elif event.is_action_pressed("interact"):
+		print ("[PlayerController] Tentando interagir")
 		var info: Dictionary = detectar_alvo()
 		var alvo: Object = info["alvo"]
 		
@@ -208,7 +209,6 @@ func _usar_item_equipado() -> void:
 	var dentro_do_alcance: bool = info["dentro_do_alcance"]
 
 	if item is ToolResource:
-		# Atualiza a direção do personagem para olhar para onde clicou
 		dir = info["direcao"]
 		
 		var custo: float = float(item.energy_cost) if "energy_cost" in item else default_tool_energy_cost
@@ -218,7 +218,9 @@ func _usar_item_equipado() -> void:
 		consume_energy(custo)
 		animar(item.id)
 
-		if alvo != null:
+		var eh_regador = item.action_type == GameEnums.ToolActionType.WATERING_CAN
+
+		if not eh_regador and alvo != null:
 			if alvo.has_method("use_tool"):
 				alvo.use_tool(item, self)
 			elif alvo.get_parent() != null and alvo.get_parent().has_method("use_tool"):
@@ -231,8 +233,16 @@ func _usar_item_equipado() -> void:
 			restore_energy(item.energy_restored)
 			
 	elif item is SeedResource:
-		if dentro_do_alcance and terrain_layer != null and terrain_layer.has_method("plantar_semente"):
-			if terrain_layer.plantar_semente(item, pos_alvo):
+		if dentro_do_alcance and terrain_layer != null:
+			if terrain_layer.has_method("pode_plantar") and terrain_layer.pode_plantar(pos_alvo):
+				var cell: Vector2i = terrain_layer.local_to_map(terrain_layer.to_local(pos_alvo))
+				var crop := item.crop_data.crop_scene.instantiate() as CropEntity
+				if crop == null:
+					return
+				crop.global_position = terrain_layer.to_global(terrain_layer.map_to_local(cell))
+				terrain_layer.get_parent().add_child(crop)
+				crop.setup(item.crop_data, cell, terrain_layer)
+				
 				inventory.remove_item(item, 1)
 				dir = info["direcao"]
 

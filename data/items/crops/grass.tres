@@ -11,5 +11,5 @@ description = "Capim verde, os animais amam comer."
 icon = ExtResource("1_wx0kv")
 base_sell_price = 11.0
 base_buy_price = 50.0
-categories = Array[int]([0, 1])
+categories = Array[int]([0, 1, 5])
 metadata/_custom_type_script = "uid://pujrss7awem2"

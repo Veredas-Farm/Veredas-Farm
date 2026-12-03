@@ -2,18 +2,14 @@ class_name CropResource
 extends Resource
 
 @export var id: StringName = &""
-@export var display_name: String = ""
-
-@export_group("Visual & Spritesheet")
-@export var spritesheet: Texture2D
-@export var hframes: int = 6
-@export var sprite_position: Vector2 = Vector2.ZERO
-@export var stage_frames: Dictionary[GameEnums.GrowthStage, int] = {
-	GameEnums.GrowthStage.SEED: 0,
-	GameEnums.GrowthStage.SPROUT: 1,
-	GameEnums.GrowthStage.GROWING: 2,
-	GameEnums.GrowthStage.HARVESTABLE: 3,
-	GameEnums.GrowthStage.WILTED: 4
+@export var crop_scene: PackedScene
+@export_group("Visual & Scene")
+@export var stage_animations: Dictionary[GameEnums.GrowthStage, StringName] = {
+	GameEnums.GrowthStage.SEED: &"seed",
+	GameEnums.GrowthStage.SPROUT: &"sprout",
+	GameEnums.GrowthStage.GROWING: &"growing",
+	GameEnums.GrowthStage.HARVESTABLE: &"harvestable",
+	GameEnums.GrowthStage.WILTED: &"wilted",
 }
 
 @export_group("Growth Stages")
@@ -34,6 +30,9 @@ extends Resource
 @export var is_perennial: bool = false
 @export var harvest_tool: GameEnums.ToolActionType = GameEnums.ToolActionType.HAND
 @export var harvest_outputs: Dictionary[ItemResource, int] = {}
+
+func get_animation_for_stage(stage: GameEnums.GrowthStage) -> StringName:
+	return stage_animations.get(stage, &"seed")
 
 func get_harvest_results() -> Dictionary[ItemResource, int]:
 	return harvest_outputs.duplicate()

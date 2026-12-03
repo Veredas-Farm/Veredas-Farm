@@ -1,8 +1,28 @@
 [gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://domi3wbahx812"]
 
 [ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_241pe"]
+[ext_resource type="PackedScene" uid="uid://brwk86pa5n8pj" path="res://scenes/crops/grass.tscn" id="1_hq420"]
+[ext_resource type="Resource" uid="uid://vdu1wgon20sj" path="res://data/items/crops/grass.tres" id="2_hq420"]
 [ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_opeih"]
 
 [resource]
 script = ExtResource("2_opeih")
+id = &"grass_crop"
+crop_scene = ExtResource("1_hq420")
+stage_animations = Dictionary[int, StringName]({
+1: &"sprout",
+2: &"growing",
+3: &"harvestable"
+})
+days_per_stage = Dictionary[int, int]({
+1: 2,
+2: 2,
+3: 0
+})
+max_days_without_water = 10
+is_perennial = true
+harvest_tool = 5
+harvest_outputs = Dictionary[ExtResource("1_241pe"), int]({
+ExtResource("2_hq420"): 5
+})
 metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

@@ -1,10 +1,28 @@
 [gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://5yswq134pfbb"]
 
+[ext_resource type="PackedScene" uid="uid://c0kmubbfr101e" path="res://scenes/crops/sugarcane.tscn" id="1_eytnk"]
 [ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_ua7cn"]
+[ext_resource type="Resource" uid="uid://hl7d1ej7jbrq" path="res://data/items/crops/sugarcane.tres" id="2_eytnk"]
 [ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_m33vl"]
 
 [resource]
 script = ExtResource("2_m33vl")
-id = &"crop_sugarcane"
-display_name = "Pé de Cana-de-Açúcar"
+id = &"sugarcane_crop"
+crop_scene = ExtResource("1_eytnk")
+stage_animations = Dictionary[int, StringName]({
+1: &"sprout",
+2: &"growing",
+3: &"harvestable",
+4: &"wilted"
+})
+days_per_stage = Dictionary[int, int]({
+1: 10,
+2: 10,
+3: 0
+})
+is_perennial = true
+harvest_tool = 5
+harvest_outputs = Dictionary[ExtResource("1_ua7cn"), int]({
+ExtResource("2_eytnk"): 2
+})
 metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

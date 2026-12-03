@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c5u13a13mujcr"]
+
+[ext_resource type="Script" uid="uid://g03clpd88kfp" path="res://scripts/entities/farming/crop_entity.gd" id="1_ek0d3"]
+[ext_resource type="Texture2D" uid="uid://cxc3t7lkk6pls" path="res://assets/sprites/Items/Farming/beans.png" id="2_ek0d3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blmw8"]
+atlas = ExtResource("2_ek0d3")
+region = Rect2(63, 0, 21, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noaln"]
+atlas = ExtResource("2_ek0d3")
+region = Rect2(84, 0, 26, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eilp8"]
+atlas = ExtResource("2_ek0d3")
+region = Rect2(1, 3, 21, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ud3tq"]
+atlas = ExtResource("2_ek0d3")
+region = Rect2(42, 0, 21, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t63mf"]
+atlas = ExtResource("2_ek0d3")
+region = Rect2(110, 0, 18, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_noaln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blmw8")
+}],
+"loop": true,
+"name": &"growing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noaln")
+}],
+"loop": true,
+"name": &"harvestable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eilp8")
+}],
+"loop": true,
+"name": &"seed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ud3tq")
+}],
+"loop": true,
+"name": &"sprout",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t63mf")
+}],
+"loop": false,
+"name": &"wilted",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1109112529]
+script = ExtResource("1_ek0d3")
+metadata/_custom_type_script = "uid://g03clpd88kfp"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1820383703]
+position = Vector2(1, -25)
+sprite_frames = SubResource("SpriteFrames_noaln")
+animation = &"harvestable"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1845713585]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=486542903]
+y_sort_enabled = true
+polygon = PackedVector2Array(16, 0, 0, 8, -16, 0, 0, -8)

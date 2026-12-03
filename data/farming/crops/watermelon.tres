@@ -1,8 +1,21 @@
 [gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://ba624v5xb1ynm"]
 
 [ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_3eyjn"]
+[ext_resource type="PackedScene" uid="uid://xv1qeul00lv1" path="res://scenes/crops/watermelon.tscn" id="1_gclnv"]
 [ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_15cgp"]
+[ext_resource type="Resource" uid="uid://cimv5ktbsc8mn" path="res://data/items/crops/watermelon.tres" id="2_gclnv"]
 
 [resource]
 script = ExtResource("2_15cgp")
+id = &"watermelon_crop"
+crop_scene = ExtResource("1_gclnv")
+days_per_stage = Dictionary[int, int]({
+0: 2,
+1: 4,
+2: 4,
+3: 0
+})
+harvest_outputs = Dictionary[ExtResource("1_3eyjn"), int]({
+ExtResource("2_gclnv"): 1
+})
 metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

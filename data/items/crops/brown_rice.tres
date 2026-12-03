@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cme3nhjfwk2qg"]
+
+[ext_resource type="Texture2D" uid="uid://cesfkq2yrnt3o" path="res://assets/sprites/Items/Crops/seed_brown_rice.png" id="1_5wyv2"]
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_dcugd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ev28a"]
+atlas = ExtResource("1_5wyv2")
+region = Rect2(12, 132, 32, 32)
+
+[resource]
+script = ExtResource("1_dcugd")
+id = &"brown_rice"
+display_name = "Arroz Integral"
+description = "Arroz integral. Ao descascar, o arroz branco rende bastante!"
+icon = SubResource("AtlasTexture_ev28a")
+base_sell_price = 32.0
+base_buy_price = 35.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://pujrss7awem2"

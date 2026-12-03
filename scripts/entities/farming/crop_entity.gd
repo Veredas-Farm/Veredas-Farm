@@ -1,47 +1,59 @@
 class_name CropEntity
-extends Area2D
+extends Node2D
 
-@export var crop_data: CropResource
-
+var crop_data = null
 var cell_coords: Vector2i = Vector2i.ZERO
 var current_stage: GameEnums.GrowthStage = GameEnums.GrowthStage.SEED
 var days_in_current_stage: int = 0
 var days_without_water: int = 0
 var terrain_layer: TileMapLayer = null
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var interact_area: Area2D = $Area2D
 
 func _ready() -> void:
 	add_to_group("crops")
+	if GameManager != null and GameManager.has_signal("day_passed"):
+		if not GameManager.day_passed.is_connected(_on_day_passed):
+			GameManager.day_passed.connect(_on_day_passed)
+	
 	if crop_data != null:
 		current_stage = crop_data.get_initial_stage()
-		_atualizar_visual()
-	else:
-		push_warning("Sem crop_data")
+	_atualizar_visual()
 
-func setup(p_crop: CropResource, p_cell: Vector2i, p_terrain: TileMapLayer) -> void:
+func setup(p_crop, p_cell: Vector2i, p_terrain: TileMapLayer) -> void:
 	crop_data = p_crop
 	cell_coords = p_cell
 	terrain_layer = p_terrain
-	current_stage = crop_data.get_initial_stage()
+	if crop_data != null:
+		current_stage = crop_data.get_initial_stage()
 	days_in_current_stage = 0
 	days_without_water = 0
 	_atualizar_visual()
 
+func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
+	var is_raining := false # Conecte ao seu sistema de clima
+	var current_temp := 25.0 # Conecte à sua temperatura atual
+	advance_growth_day(is_raining, current_temp)
+
 func _atualizar_visual() -> void:
-	if sprite == null or crop_data == null or crop_data.spritesheet == null:
-		return
-	sprite.texture = crop_data.spritesheet
-	sprite.hframes = maxi(crop_data.hframes, 1)
-	sprite.centered = true
-	sprite.offset = Vector2.ZERO
-	sprite.position = crop_data.sprite_position
-	sprite.frame = crop_data.stage_frames.get(current_stage, 0)
+	if sprite != null and sprite.sprite_frames != null and crop_data != null:
+		var anim_name: StringName = crop_data.get_animation_for_stage(current_stage)
+		if sprite.sprite_frames.has_animation(anim_name):
+			sprite.play(anim_name)
+		elif sprite.sprite_frames.has_animation(&"default"):
+			sprite.play(&"default")
+
+	if interact_area != null:
+		var pode_interagir := current_stage in [GameEnums.GrowthStage.HARVESTABLE, GameEnums.GrowthStage.WILTED]
+		interact_area.monitoring = pode_interagir
+		interact_area.monitorable = pode_interagir
+		for child in interact_area.get_children():
+			if child is CollisionShape2D or child is CollisionPolygon2D:
+				child.set_deferred("disabled", not pode_interagir)
 
 func advance_growth_day(is_raining: bool, current_temp: float) -> void:
 	if crop_data == null or current_stage == GameEnums.GrowthStage.WILTED:
-		return
-	if current_stage == GameEnums.GrowthStage.HARVESTABLE:
 		return
 	
 	var water_received: float = 0.0
@@ -55,61 +67,62 @@ func advance_growth_day(is_raining: bool, current_temp: float) -> void:
 			_atualizar_visual()
 			return
 	
+	if current_stage == GameEnums.GrowthStage.HARVESTABLE:
+		return
+		
 	if crop_data.can_grow_today(current_temp, water_received):
 		days_in_current_stage += 1
-		var duracao := crop_data.get_stage_duration(current_stage)
+		var duracao: int = crop_data.get_stage_duration(current_stage)
 		if duracao > 0 and days_in_current_stage >= duracao:
 			days_in_current_stage = 0
 			current_stage = crop_data.get_next_stage(current_stage)
 			_atualizar_visual()
 
 func _solo_esta_molhado() -> bool:
-	if terrain_layer == null:
+	if terrain_layer == null or not terrain_layer.has_method("solo_esta_molhado"):
 		return false
-	return terrain_layer.get_cell_atlas_coords(cell_coords) == Vector2i(0, 6)
+	return terrain_layer.solo_esta_molhado(cell_coords)
 
 func interact(player: PlayerController) -> void:
+	print ("[CropEntity] Interagindo com a planta")
 	if crop_data == null:
 		return
 	if current_stage == GameEnums.GrowthStage.WILTED:
-		_liberar_celula()
+		print ("[CropEntity] Retirando planta murcha")
 		queue_free()
 		return
 	if current_stage == GameEnums.GrowthStage.HARVESTABLE and crop_data.harvest_tool == GameEnums.ToolActionType.HAND:
+		print ("[CropEntity] Tentando colher planta")
 		_colher(player)
 
 func use_tool(tool: ToolResource, player: PlayerController) -> void:
 	if crop_data == null or tool == null:
 		return
 	if current_stage == GameEnums.GrowthStage.WILTED:
-		_liberar_celula()
 		queue_free()
 		return
 	if current_stage == GameEnums.GrowthStage.HARVESTABLE and tool.action_type == crop_data.harvest_tool:
 		_colher(player)
 
 func _colher(player: PlayerController) -> void:
-	var resultados := crop_data.get_harvest_results()
+	var resultados: Dictionary = crop_data.get_harvest_results()
 	for item_res: ItemResource in resultados.keys():
 		var qtd: int = resultados[item_res]
 		if player != null and player.inventory != null:
 			player.inventory.add_item(item_res, qtd)
+			print ("[CropEntity] ", item_res.display_name, " colhido (", qtd, ")")
 	
 	if crop_data.is_perennial:
 		current_stage = crop_data.get_regrow_stage()
 		days_in_current_stage = 0
 		_atualizar_visual()
 	else:
-		_liberar_celula()
 		queue_free()
 
-func _liberar_celula() -> void:
-	if terrain_layer != null and terrain_layer.has_method("remover_plantacao"):
-		terrain_layer.remover_plantacao(cell_coords)
-		
 func to_save_data() -> Dictionary:
 	return {
 		"crop_id": String(crop_data.id) if crop_data != null else "",
+		"scene": scene_file_path,
 		"x": cell_coords.x,
 		"y": cell_coords.y,
 		"stage": current_stage,
@@ -118,7 +131,8 @@ func to_save_data() -> Dictionary:
 	}
 
 func load_save_data(data: Dictionary) -> void:
-	current_stage = data.get("stage", crop_data.get_initial_stage()) as GameEnums.GrowthStage
+	var default_stage: GameEnums.GrowthStage = crop_data.get_initial_stage() if crop_data != null else GameEnums.GrowthStage.SEED
+	current_stage = data.get("stage", default_stage) as GameEnums.GrowthStage
 	days_in_current_stage = int(data.get("days_in_stage", 0))
 	days_without_water = int(data.get("days_without_water", 0))
 	_atualizar_visual()

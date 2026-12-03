@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://brwk86pa5n8pj"]
+
+[ext_resource type="Script" uid="uid://g03clpd88kfp" path="res://scripts/entities/farming/crop_entity.gd" id="1_e2m5i"]
+[ext_resource type="Texture2D" uid="uid://cn1w4eotkpc6n" path="res://assets/sprites/Items/Farming/grass.png" id="2_d30dj"]
+[ext_resource type="Script" uid="uid://b6ogpp4nf2t2q" path="res://scripts/core/crop_area_2d.gd" id="4_pjwtc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1mvn"]
+atlas = ExtResource("2_d30dj")
+region = Rect2(22, 0, 22, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06jiw"]
+atlas = ExtResource("2_d30dj")
+region = Rect2(44, 0, 26, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rcan"]
+atlas = ExtResource("2_d30dj")
+region = Rect2(3, 0, 18, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ptfe"]
+atlas = ExtResource("2_d30dj")
+region = Rect2(70, 0, 26, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hbg3p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1mvn")
+}],
+"loop": true,
+"name": &"growing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06jiw")
+}],
+"loop": true,
+"name": &"harvestable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rcan")
+}],
+"loop": true,
+"name": &"sprout",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ptfe")
+}],
+"loop": false,
+"name": &"wilted",
+"speed": 5.0
+}]
+
+[node name="CropEntity" type="Node2D" unique_id=1486845389]
+script = ExtResource("1_e2m5i")
+metadata/_custom_type_script = "uid://g03clpd88kfp"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1751792872]
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_hbg3p")
+animation = &"wilted"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1707787774]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("4_pjwtc")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=314279163]
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(16, 0, 0, 8, -16, 0, 0, -8)

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dbteoy530k12w"]
+
+[ext_resource type="Script" uid="uid://g03clpd88kfp" path="res://scripts/entities/farming/crop_entity.gd" id="1_1ip87"]
+[ext_resource type="Texture2D" uid="uid://cpafg7qtdi55d" path="res://assets/sprites/Items/Farming/soy.png" id="2_f5ua3"]
+[ext_resource type="Script" uid="uid://b6ogpp4nf2t2q" path="res://scripts/core/crop_area_2d.gd" id="3_sqsaq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc2l3"]
+atlas = ExtResource("2_f5ua3")
+region = Rect2(36, 0, 29, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm646"]
+atlas = ExtResource("2_f5ua3")
+region = Rect2(65, 0, 32, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdorn"]
+atlas = ExtResource("2_f5ua3")
+region = Rect2(0, 7, 16, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqqoa"]
+atlas = ExtResource("2_f5ua3")
+region = Rect2(16, 0, 18, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md1wr"]
+atlas = ExtResource("2_f5ua3")
+region = Rect2(96, 0, 32, 49)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ld7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc2l3")
+}],
+"loop": true,
+"name": &"growing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm646")
+}],
+"loop": true,
+"name": &"harvestable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdorn")
+}],
+"loop": true,
+"name": &"seed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqqoa")
+}],
+"loop": true,
+"name": &"sprout",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md1wr")
+}],
+"loop": false,
+"name": &"wilted",
+"speed": 5.0
+}]
+
+[node name="CropEntity" type="Node2D" unique_id=1349372446]
+script = ExtResource("1_1ip87")
+metadata/_custom_type_script = "uid://g03clpd88kfp"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=610298554]
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_8ld7a")
+animation = &"seed"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1809320986]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_sqsaq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1011871743]
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(16, 0, 0, 8, -16, 0, 0, -8)

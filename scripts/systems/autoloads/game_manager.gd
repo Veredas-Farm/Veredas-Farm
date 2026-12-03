@@ -13,7 +13,7 @@ const MONTHS_PER_YEAR: int = 6
 var current_season: GameEnums.SeasonType = GameEnums.SeasonType.DRY
 var current_month: int = 1
 var current_day: int = 1
-var _player_money: float = 500.0
+var _player_money: float = 10000.0
 
 var time_manager: CicloDiaNoite = null
 var weather_system: WeatherSystem = null

@@ -1,8 +1,21 @@
 [gd_resource type="Resource" script_class="CropResource" format=3 uid="uid://brnt4lel6co8d"]
 
+[ext_resource type="PackedScene" uid="uid://bvjcjs1tcety3" path="res://scenes/crops/pumpkin.tscn" id="1_6jfnl"]
 [ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_n7ira"]
 [ext_resource type="Script" uid="uid://dbwfle4nqpyk1" path="res://scripts/resources/farming/crop_resource.gd" id="2_06fkj"]
+[ext_resource type="Resource" uid="uid://tf3ocw38bpqn" path="res://data/items/crops/pumpkin.tres" id="2_6jfnl"]
 
 [resource]
 script = ExtResource("2_06fkj")
+id = &"pumpkin_crop"
+crop_scene = ExtResource("1_6jfnl")
+days_per_stage = Dictionary[int, int]({
+0: 4,
+1: 4,
+2: 4,
+3: 0
+})
+harvest_outputs = Dictionary[ExtResource("1_n7ira"), int]({
+ExtResource("2_6jfnl"): 1
+})
 metadata/_custom_type_script = "uid://dbwfle4nqpyk1"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://4eimr5srm2n2"]
+
+[ext_resource type="Texture2D" uid="uid://dsr3jqcfhgwj1" path="res://assets/sprites/Items/Crops/seed_beans.png" id="1_mjqw6"]
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_rvddd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6wdm"]
+atlas = ExtResource("1_mjqw6")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_rvddd")
+id = &"beans"
+display_name = "Feijão Carioca"
+description = "Feijão carioca fresquinho"
+icon = SubResource("AtlasTexture_s6wdm")
+base_sell_price = 29.0
+base_buy_price = 32.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://pujrss7awem2"

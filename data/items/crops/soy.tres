@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dgve3s0trlga4"]
+
+[ext_resource type="Script" uid="uid://pujrss7awem2" path="res://scripts/resources/items/item_resource.gd" id="1_avv1x"]
+[ext_resource type="Texture2D" uid="uid://bf512xjpb5vmu" path="res://assets/sprites/Items/Crops/soy.png" id="1_gpe2a"]
+
+[resource]
+script = ExtResource("1_avv1x")
+id = &"soy"
+display_name = "Soja em Grãos"
+description = "Semente de alto valor comercial"
+icon = ExtResource("1_gpe2a")
+base_sell_price = 80.0
+base_buy_price = 200.0
+categories = Array[int]([0, 1, 5])
+metadata/_custom_type_script = "uid://pujrss7awem2"

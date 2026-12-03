@@ -134,7 +134,7 @@ static func _obter_todos_itens_compraveis() -> Array[ItemResource]:
 	var itens_compraveis: Array[ItemResource] = []
 	var ids_vistos: Dictionary = {}
 	for res in ResourceRegistry.get_all_items():
-		if res is ItemResource:
+		if res is ItemResource and res.has_category(GameEnums.CategoriesType.SEED):
 			var item_res: ItemResource = res
 			if item_res.has_category(GameEnums.CategoriesType.BUYABLE) and not ids_vistos.has(item_res.id):
 				ids_vistos[item_res.id] = true

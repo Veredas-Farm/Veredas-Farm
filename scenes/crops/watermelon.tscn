@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://xv1qeul00lv1"]
+
+[ext_resource type="Script" uid="uid://g03clpd88kfp" path="res://scripts/entities/farming/crop_entity.gd" id="1_muyhb"]
+[ext_resource type="Texture2D" uid="uid://cl5hi4ym152tj" path="res://assets/sprites/Items/Farming/watermelon.png" id="2_lif4d"]
+[ext_resource type="Script" uid="uid://b6ogpp4nf2t2q" path="res://scripts/core/crop_area_2d.gd" id="3_mxjid"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53mm3"]
+atlas = ExtResource("2_lif4d")
+region = Rect2(44, 0, 26, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1spyj"]
+atlas = ExtResource("2_lif4d")
+region = Rect2(70, 0, 32, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42wvr"]
+atlas = ExtResource("2_lif4d")
+region = Rect2(6, 0, 17, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28ohy"]
+atlas = ExtResource("2_lif4d")
+region = Rect2(24, 0, 17, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r1ne"]
+atlas = ExtResource("2_lif4d")
+region = Rect2(103, 0, 24, 27)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xxs5t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53mm3")
+}],
+"loop": true,
+"name": &"growing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1spyj")
+}],
+"loop": true,
+"name": &"harvestable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42wvr")
+}],
+"loop": true,
+"name": &"seed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28ohy")
+}],
+"loop": true,
+"name": &"sprout",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r1ne")
+}],
+"loop": false,
+"name": &"wilted",
+"speed": 5.0
+}]
+
+[node name="CropEntity" type="Node2D" unique_id=2086202613]
+script = ExtResource("1_muyhb")
+metadata/_custom_type_script = "uid://g03clpd88kfp"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2000081896]
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_xxs5t")
+animation = &"wilted"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1648269604]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_mxjid")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=347027396]
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(16, 0, 0, 8, -16, 0, 0, -8)
