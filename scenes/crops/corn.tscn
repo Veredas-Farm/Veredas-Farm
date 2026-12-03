@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgn0xr84w5yyt"]
 
 [ext_resource type="Script" uid="uid://g03clpd88kfp" path="res://scripts/entities/farming/crop_entity.gd" id="1_fps8n"]
-[ext_resource type="Texture2D" uid="uid://fanypr8kvot8" path="res://assets/sprites/Items/Farming/corn.png" id="2_g1oav"]
+[ext_resource type="Texture2D" uid="uid://bvkfsbal47erx" path="res://assets/sprites/Items/Farming/corn.png" id="2_g1oav"]
 [ext_resource type="Script" uid="uid://b6ogpp4nf2t2q" path="res://scripts/core/crop_area_2d.gd" id="4_fps8n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1oav"]
@@ -14,7 +14,7 @@ region = Rect2(72, 0, 23, 51)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipi26"]
 atlas = ExtResource("2_g1oav")
-region = Rect2(0, 0, 23, 51)
+region = Rect2(0, 2, 25, 57)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ct3r6"]
 atlas = ExtResource("2_g1oav")
@@ -73,9 +73,10 @@ script = ExtResource("1_fps8n")
 metadata/_custom_type_script = "uid://g03clpd88kfp"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=577516309]
-position = Vector2(0, -18)
+y_sort_enabled = true
+position = Vector2(0, -15)
 sprite_frames = SubResource("SpriteFrames_aqh8a")
-animation = &"wilted"
+animation = &"seed"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1889682618]
 collision_layer = 2

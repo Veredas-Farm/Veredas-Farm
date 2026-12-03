@@ -101,7 +101,7 @@ func _secar_solo_do_dia() -> void:
 			var src_id := get_cell_source_id(cell)
 			set_cell(cell, src_id, TILE_TERRA_ARADA)
 
-func collect_save_data() -> Array[Dictionary]:
+func collect_save_data() -> Dictionary:
 	var dados_solo: Array[Dictionary] = []
 	for cell in get_used_cells():
 		var atlas := get_cell_atlas_coords(cell)
@@ -111,16 +111,63 @@ func collect_save_data() -> Array[Dictionary]:
 				"y": cell.y,
 				"source_id": get_cell_source_id(cell)
 			})
-	return dados_solo
 
-func restore_soil(saved_soil: Array) -> void:
+	var dados_plantas: Array[Dictionary] = []
+	for node in get_tree().get_nodes_in_group("crops"):
+		if node is CropEntity and is_instance_valid(node) and not node.is_queued_for_deletion():
+			dados_plantas.append(node.to_save_data())
+
+	return {
+		"soil": dados_solo,
+		"crops": dados_plantas
+	}
+
+func restore_soil(saved_data: Variant) -> void:
+	var saved_soil: Array = []
+	var saved_crops: Array = []
+
+	if typeof(saved_data) == TYPE_ARRAY:
+		saved_soil = saved_data
+	elif typeof(saved_data) == TYPE_DICTIONARY:
+		saved_soil = saved_data.get("soil", [])
+		saved_crops = saved_data.get("crops", [])
+
 	for entry in saved_soil:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
 		var cell := Vector2i(int(entry.get("x", 0)), int(entry.get("y", 0)))
 		var src_id := int(entry.get("source_id", 0))
-		
+
 		if decor_layer != null and decor_layer.get_cell_source_id(cell) != -1:
 			decor_layer.erase_cell(cell)
-		
+
 		set_cell(cell, src_id, TILE_TERRA_ARADA)
+
+	for node in get_tree().get_nodes_in_group("crops"):
+		if is_instance_valid(node):
+			node.queue_free()
+
+	for entry in saved_crops:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+
+		var crop_id := StringName(str(entry.get("crop_id", "")))
+		var crop_res: CropResource = ResourceRegistry.get_crop(crop_id)
+		if crop_res == null:
+			push_warning("[FarmSoilLayer] CropResource não encontrado ao carregar save: " + str(crop_id))
+			continue
+
+		var scene_path := str(entry.get("scene", ""))
+		var packed_scene: PackedScene = load(scene_path) if scene_path != "" and ResourceLoader.exists(scene_path) else crop_res.crop_scene
+		if packed_scene == null:
+			continue
+
+		var crop := packed_scene.instantiate() as CropEntity
+		if crop == null:
+			continue
+
+		var cell := Vector2i(int(entry.get("x", 0)), int(entry.get("y", 0)))
+		crop.global_position = to_global(map_to_local(cell))
+		get_parent().add_child(crop)
+		crop.setup(crop_res, cell, self)
+		crop.load_save_data(entry)

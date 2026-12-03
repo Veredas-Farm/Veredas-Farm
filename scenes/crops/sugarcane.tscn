@@ -56,13 +56,15 @@ animations = [{
 }]
 
 [node name="CropEntity" type="Node2D" unique_id=1453198134]
+y_sort_enabled = true
 script = ExtResource("1_sb2gv")
 metadata/_custom_type_script = "uid://g03clpd88kfp"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=548601153]
-position = Vector2(0, -9)
+y_sort_enabled = true
+position = Vector2(-1, -15)
 sprite_frames = SubResource("SpriteFrames_chjqu")
-animation = &"wilted"
+animation = &"sprout"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1900642861]
 collision_layer = 2

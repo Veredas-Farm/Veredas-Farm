@@ -67,10 +67,12 @@ animations = [{
 }]
 
 [node name="Node2D" type="Node2D" unique_id=1109112529]
+y_sort_enabled = true
 script = ExtResource("1_ek0d3")
 metadata/_custom_type_script = "uid://g03clpd88kfp"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1820383703]
+y_sort_enabled = true
 position = Vector2(1, -25)
 sprite_frames = SubResource("SpriteFrames_noaln")
 animation = &"harvestable"

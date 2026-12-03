@@ -12,9 +12,9 @@ region = Rect2(36, 0, 29, 49)
 atlas = ExtResource("2_f5ua3")
 region = Rect2(65, 0, 32, 49)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mdorn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ip87"]
 atlas = ExtResource("2_f5ua3")
-region = Rect2(0, 7, 16, 49)
+region = Rect2(0, 0, 16, 54)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sqqoa"]
 atlas = ExtResource("2_f5ua3")
@@ -44,7 +44,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mdorn")
+"texture": SubResource("AtlasTexture_1ip87")
 }],
 "loop": true,
 "name": &"seed",
@@ -68,11 +68,13 @@ animations = [{
 }]
 
 [node name="CropEntity" type="Node2D" unique_id=1349372446]
+y_sort_enabled = true
 script = ExtResource("1_1ip87")
 metadata/_custom_type_script = "uid://g03clpd88kfp"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=610298554]
-position = Vector2(0, -9)
+y_sort_enabled = true
+position = Vector2(0, -17)
 sprite_frames = SubResource("SpriteFrames_8ld7a")
 animation = &"seed"
 
