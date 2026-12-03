@@ -42,7 +42,7 @@ const MINUTOS_TOTAIS_DIA: float = 1440.0 # 24 horas * 60 minutos
 
 @export_group("Depuração")
 ## Habilita teclas de atalho de debug (F1: mudar velocidade, F2: +1h, F3: +6h, F4: pausar)
-@export var debug_atalhos_ativos: bool = true
+@export var debug_atalhos_ativos: bool = false
 
 # Variáveis internas de tempo
 var minutos_do_dia: float = 0.0
