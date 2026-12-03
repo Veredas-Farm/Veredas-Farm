@@ -1166,8 +1166,6 @@ func _construir_app_inventario() -> void:
 		var nome_item: String = res.display_name if (res and "display_name" in res and res.display_name != "") else (res.name if (res and "name" in res) else str(selecionado_entry["id"]))
 		var desc_item: String = res.description if (res and "description" in res and res.description != "") else "Item coletado ou adquirido na fazenda."
 		var icone_item: Texture2D = res.icon if (res and "icon" in res) else null
-		var pode_vender: bool = (res is ItemResource and res.has_category(GameEnums.CategoriesType.SELLABLE))
-		var preco_venda: int = int(res.base_sell_price) if pode_vender else 0
 
 		var card_det := PanelContainer.new()
 		card_det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1226,34 +1224,86 @@ func _construir_app_inventario() -> void:
 		lbl_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox_d.add_child(lbl_desc)
 
-		if preco_venda > 0 and is_instance_valid(GameManager.inventory_manager):
-			var btn_vender := UITheme.create_button(
-				"Vender 1x (+R$ %d)" % preco_venda,
-				&"buriti",
-				_fs(14),
-				UITheme.get_texture(&"icon_coin"),
-				Color.WHITE,
-				_sz_int(18),
-				false
-			)
-			UITheme.apply_button_theme(btn_vender, &"buriti", _fs(14), _iv(20, 12, 20, 12), Color.WHITE, _sz_int(18), false)
-			btn_vender.custom_minimum_size = Vector2(0, maxf(48.0, _sz(46.0)))
-			btn_vender.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			btn_vender.pressed.connect(func() -> void:
-				var inv = GameManager.inventory_manager
-				var removido := false
-				if inv.has_method("remove_item"):
-					removido = inv.remove_item(res, 1)
-				elif inv.has_method("remove_item_by_id"):
-					removido = inv.remove_item_by_id(item_selecionado_id, 1)
-				if removido:
-					GameManager.add_money(preco_venda)
-					_registrar_transacao("Venda de 1x %s (+R$ %d)" % [nome_item, preco_venda])
-					_mostrar_notificacao("Vendido 1x %s por R$ %d,00!" % [nome_item, preco_venda])
-					_renderizar_tela_atual()
-			)
-			vbox_d.add_child(btn_vender)
+		# Informações específicas por tipo de item (Ferramenta, Consumível, Valor de Venda)
+		var atributos := _obter_linhas_atributos_item(res)
+		if not atributos.is_empty():
+			var card_attr := PanelContainer.new()
+			UITheme.style_panel(card_attr, &"plaque", _iv(10, 8, 10, 8))
+			vbox_d.add_child(card_attr)
 
+			var vb_attr := VBoxContainer.new()
+			vb_attr.add_theme_constant_override("separation", _sz_int(4))
+			card_attr.add_child(vb_attr)
+
+			for info: Dictionary in atributos:
+				var lbl_attr := UITheme.create_label(
+					info["texto"],
+					_fs(12),
+					info["cor"],
+					2,
+					UITheme.COLOR_INK,
+					false
+				)
+				lbl_attr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				vb_attr.add_child(lbl_attr)
+
+func _obter_linhas_atributos_item(res: Resource) -> Array[Dictionary]:
+	var linhas: Array[Dictionary] = []
+	if res == null:
+		return linhas
+
+	# 1. Ferramenta (ToolResource)
+	if res is ToolResource:
+		var tool_res := res as ToolResource
+		var desc_acao := _obter_descricao_acao_ferramenta(tool_res.action_type)
+		if desc_acao != "":
+			linhas.append({
+				"texto": "Função: %s (Nível %d)" % [desc_acao, tool_res.power_level],
+				"cor": UITheme.COLOR_WATER
+			})
+		linhas.append({
+			"texto": "Custo de Uso: -%.0f Energia" % tool_res.energy_cost,
+			"cor": UITheme.COLOR_BURITI_EMBER
+		})
+
+	# 2. Consumível (ConsumableResource)
+	if res is ConsumableResource:
+		var cons_res := res as ConsumableResource
+		linhas.append({
+			"texto": "Consumível: Recupera +%.0f de Energia" % cons_res.energy_restored,
+			"cor": UITheme.COLOR_LEAF
+		})
+
+	# 3. Vendável (ItemResource com categoria SELLABLE)
+	if res is ItemResource:
+		var item_res := res as ItemResource
+		if item_res.has_category(GameEnums.CategoriesType.SELLABLE) and item_res.base_sell_price > 0.0:
+			linhas.append({
+				"texto": "Valor de Venda (Carreta): R$ %.2f / un." % item_res.base_sell_price,
+				"cor": UITheme.COLOR_GOLD
+			})
+
+	return linhas
+
+func _obter_descricao_acao_ferramenta(action_type: GameEnums.ToolActionType) -> String:
+	match action_type:
+		GameEnums.ToolActionType.HOE:
+			return "Ara a terra para plantio"
+		GameEnums.ToolActionType.WATERING_CAN:
+			return "Irriga o solo arado"
+		GameEnums.ToolActionType.AXE:
+			return "Corta árvores e madeira"
+		GameEnums.ToolActionType.PICKAXE:
+			return "Quebra pedras e rochas"
+		GameEnums.ToolActionType.SCYTHE:
+			return "Limpa o mato"
+		GameEnums.ToolActionType.MACHETE:
+			return "Limpa o mato e colhe cana-de-açúcar"
+		GameEnums.ToolActionType.HAND:
+			return "Manuseio manual"
+		_:
+			return ""
+			
 func _criar_botao_slot_celular(entry: Dictionary, indice: int) -> Button:
 	var id_item: StringName = entry["id"]
 	var qtd: int = entry["qtd"]
