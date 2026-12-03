@@ -69,6 +69,11 @@ func start_new_game() -> void:
 	money_changed.emit(_player_money)
 
 func advance_day(pular_para_manha: bool = false) -> void:
+	if pular_para_manha:
+		var trailer_node := get_tree().get_first_node_in_group("trailer")
+		if trailer_node != null and trailer_node.has_method("process_overnight_shipment"):
+			trailer_node.process_overnight_shipment()
+
 	current_day += 1
 	if current_day > DAYS_PER_MONTH:
 		current_day = 1
@@ -107,6 +112,8 @@ func get_player_money() -> float:
 func save_current_game() -> void:
 	var terrain := world_generator.terrain_layer if world_generator else null
 	var storage_node := get_tree().get_first_node_in_group("storage")
+	var trailer_node := get_tree().get_first_node_in_group("trailer")
+	var celular_node := get_tree().get_first_node_in_group("celular")
 	
 	var save_data := {
 		"day": current_day,
@@ -118,7 +125,9 @@ func save_current_game() -> void:
 		"weather": weather_system.to_save_data() if weather_system else {},
 		"world_nodes": world_generator.collect_save_data() if world_generator else [],
 		"soil": terrain.collect_save_data() if (terrain and terrain.has_method("collect_save_data")) else [],
-		"crops": terrain.collect_crops_save_data() if (terrain and terrain.has_method("collect_crops_save_data")) else []
+		"crops": terrain.collect_crops_save_data() if (terrain and terrain.has_method("collect_crops_save_data")) else [],
+		"trailer": trailer_node.to_save_data() if (trailer_node and trailer_node.has_method("to_save_data")) else {},
+		"financas": celular_node.to_save_data() if (celular_node and celular_node.has_method("to_save_data")) else {}
 	}
 	SaveManager.salvar_jogo(save_data)
 
@@ -151,7 +160,14 @@ func load_saved_game() -> void:
 				terrain.restore_soil(data.get("soil", []))
 			if terrain.has_method("restore_crops"):
 				terrain.restore_crops(data.get("crops", []))
-
+	var trailer_node := get_tree().get_first_node_in_group("trailer")
+	if trailer_node and trailer_node.has_method("load_save_data"):
+		trailer_node.load_save_data(data.get("trailer", {}))
+		
+	var celular_node := get_tree().get_first_node_in_group("celular")
+	if celular_node and celular_node.has_method("load_save_data"):
+		celular_node.load_save_data(data.get("financas", {}))
+		
 	money_changed.emit(_player_money)
 
 func _on_day_passed(pular_para_manha: bool = false) -> void:

@@ -19,19 +19,25 @@
 [ext_resource type="Script" uid="uid://lywe7glmsaw1" path="res://scripts/components/visuals/relogio_ui.gd" id="13_pwkiy"]
 [ext_resource type="Script" uid="uid://bm23bel4ijwcq" path="res://scripts/components/visuals/storage_ui.gd" id="13_qwg4v"]
 [ext_resource type="Script" uid="uid://bwk44ugi8arps" path="res://scripts/components/visuals/celular_ui.gd" id="15_qwg4v"]
+[ext_resource type="Script" uid="uid://83uu6nu11ab6" path="res://scripts/components/visuals/trailer_shipping_ui.gd" id="17_k5ijy"]
 [ext_resource type="PackedScene" uid="uid://fogueira001" path="res://scenes/construcoes/fogueira.tscn" id="19_fogu"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="20_cxliv"]
 [ext_resource type="Script" uid="uid://ckpigkp530fui" path="res://scripts/entities/structures/portacasa.gd" id="20_qwg4v"]
 [ext_resource type="Script" uid="uid://cg204glf7543r" path="res://scripts/entities/structures/portaarmazem.gd" id="21_pwkiy"]
+[ext_resource type="AudioStream" uid="uid://y1k4fc6drn80" path="res://assets/audio/sfx/trailer/car_honk.mp3" id="22_6664y"]
+[ext_resource type="AudioStream" uid="uid://c5mrym22uv11h" path="res://assets/audio/sfx/trailer/drivingondirtroad.mp3" id="23_f32vv"]
 [ext_resource type="Script" uid="uid://cmp2p3vqgqe4a" path="res://scripts/entities/structures/pier.gd" id="24_0a2yt"]
 [ext_resource type="Script" uid="uid://bgel6xifru351" path="res://scripts/systems/world/FarmSoilManager.gd" id="25_4y63s"]
 [ext_resource type="AudioStream" uid="uid://dhy1pcmyk48ap" path="res://assets/audio/sfx/environment/amb_vereda_water.mp3" id="28_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://dp6b1bnws6ne6" path="res://assets/sprites/barbed_wire_fence-spritesheet/barbed_wire_fence.png" id="29_cxliv"]
 [ext_resource type="Script" uid="uid://dkxtmcglwvp7y" path="res://scripts/systems/environment/weather_system.gd" id="33_pwkiy"]
 [ext_resource type="Texture2D" uid="uid://bvct33smvpnhw" path="res://assets/ensaio/entrega/terreno-agua/decor_atlas.png" id="34_0a2yt"]
+[ext_resource type="Script" uid="uid://b2ofrmoenmw5w" path="res://scripts/entities/structures/trailer_entity.gd" id="34_gyxf5"]
+[ext_resource type="Texture2D" uid="uid://by6ee8b3blrru" path="res://assets/sprites/carreta_indo.png" id="34_k5ijy"]
 [ext_resource type="AudioStream" uid="uid://bt6hq00gvnnu6" path="res://old_assets/Music/veredas_indie2.mp3" id="34_xmfp5"]
+[ext_resource type="Texture2D" uid="uid://bex0lpqn5k408" path="res://assets/sprites/carreta_vindo.png" id="35_6664y"]
 [ext_resource type="Texture2D" uid="uid://osjkyfa3rgdr" path="res://assets/ensaio/entrega/terreno-moss-agua/terrain_atlas.png" id="36_k5ijy"]
-[ext_resource type="Script" path="res://scripts/components/visuals/pause_menu_ui.gd" id="37_pause"]
+[ext_resource type="Script" uid="uid://8xeuv2h7uefx" path="res://scripts/components/visuals/pause_menu_ui.gd" id="37_pause"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtumg"]
 atlas = ExtResource("7_7rhuj")
@@ -680,6 +686,85 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nr8wp"]
 size = Vector2(13, 6)
+
+[sub_resource type="Curve2D" id="Curve2D_k5ijy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -554, 893, 0, 0, 0, 0, 579, 320)
+}
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0884l"]
+atlas = ExtResource("34_k5ijy")
+region = Rect2(81, 0, 81, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wowa"]
+atlas = ExtResource("34_k5ijy")
+region = Rect2(0, 114, 81, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nhbb"]
+atlas = ExtResource("34_k5ijy")
+region = Rect2(81, 114, 81, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v376w"]
+atlas = ExtResource("35_6664y")
+region = Rect2(81, 0, 81, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r823f"]
+atlas = ExtResource("35_6664y")
+region = Rect2(162, 0, 81, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r352b"]
+atlas = ExtResource("35_6664y")
+region = Rect2(243, 0, 81, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyxf5"]
+atlas = ExtResource("35_6664y")
+region = Rect2(0, 0, 81, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f32vv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0884l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wowa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nhbb")
+}],
+"loop": false,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v376w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r823f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r352b")
+}],
+"loop": false,
+"name": &"front",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gyxf5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyxf5"]
+size = Vector2(28.408035, 12.730835)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k5ijy"]
+size = Vector2(34.4377, 13.133057)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
 atlas = ExtResource("5_mtw28")
@@ -2242,13 +2327,98 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("37_pause")
 
+[node name="TrailerUI" type="Control" parent="HUD" unique_id=1955998472]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("17_k5ijy")
+
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cxliv")
 jogador = NodePath("../Player")
+debug_atalhos_ativos = true
 
 [node name="Structures" type="Node2D" parent="." unique_id=664282454]
 y_sort_enabled = true
 position = Vector2(725, 684)
+
+[node name="PathRoad" type="Path2D" parent="Structures" unique_id=1741966542]
+position = Vector2(-786, -651)
+curve = SubResource("Curve2D_k5ijy")
+
+[node name="TrailerFollow" type="PathFollow2D" parent="Structures/PathRoad" unique_id=20986714]
+position = Vector2(-554, 893)
+rotation = -0.4680423
+rotates = false
+loop = false
+
+[node name="Trailer" type="Node2D" parent="Structures/PathRoad/TrailerFollow" unique_id=507816633]
+y_sort_enabled = true
+position = Vector2(-57.49936, -43.632828)
+rotation = 0.48520154
+script = ExtResource("34_gyxf5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1015632663]
+sprite_frames = SubResource("SpriteFrames_f32vv")
+animation = &"idle"
+centered = false
+
+[node name="TrailerBody" type="StaticBody2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=569800802]
+visible = false
+
+[node name="CollisionFront" type="CollisionPolygon2D" parent="Structures/PathRoad/TrailerFollow/Trailer/TrailerBody" unique_id=269262222]
+visible = false
+polygon = PackedVector2Array(-0.5366211, 27.013184, -0.3135376, 40.01123, 0.7034912, 40.993958, 19.872253, 50.666504, 21.871948, 50.632202, 23.837402, 48.598145, 26.836914, 48.54669, 28.87091, 50.512085, 35.869934, 50.391968, 38.80078, 46.341064, 38.74933, 43.341553, 40.749084, 43.30719, 62.55713, 31.931335, 63.539795, 30.914368, 65.53949, 30.880005, 70.53876, 30.79425, 72.50409, 28.760132, 72.46979, 26.760437, 76.400635, 22.692444, 76.33197, 18.693054, 75.33209, 18.710205, 75.211975, 11.711182, 73.19513, 10.7456665, 71.17828, 9.780151, 69.17859, 9.814453, 69.14429, 7.8147583, 68.11005, 5.8322144, 65.07617, 3.8839722, 61.04248, 1.9528809, 59.025635, 0.9873657, 52.026672, 1.1074829, 52.043823, 2.1072998, 48.044373, 2.1759033, 47.044556, 2.1931152, 44.027832, 1.244751, 41.01111, 0.29632568, 36.01184, 0.3821411, 27.081787, 4.5360107, 26.167725, 9.552429, 25.21936, 12.569092, 25.253662, 14.568848)
+
+[node name="CollisionBack" type="CollisionPolygon2D" parent="Structures/PathRoad/TrailerFollow/Trailer/TrailerBody" unique_id=227902294]
+position = Vector2(0.08579195, 4.9992647)
+polygon = PackedVector2Array(0.46331787, 26.996033, 0.60058594, 34.994812, -0.3821411, 36.01184, -0.33068848, 39.011414, 19.872314, 50.666504, 21.871948, 50.632202, 25.87146, 50.563538, 26.854065, 49.54651, 30.870667, 50.477783, 33.87024, 50.42627, 34.852905, 49.40924, 36.8183, 47.375244, 36.801147, 46.375366, 37.766724, 44.35852, 62.539978, 30.931519, 63.556946, 31.914185, 67.556335, 31.84552, 70.55591, 31.794067, 71.538635, 30.7771, 73.48682, 27.743164, 73.41821, 23.743713, 75.40076, 22.709595, 76.383484, 21.692566, 76.33203, 18.692993, 77.33185, 18.675842, 78.34888, 19.65857, 80.34857, 19.624207, 80.33142, 18.624329, 81.3313, 18.607178, 81.19403, 10.608398, 80.19415, 10.625549, 80.09119, 4.626404, 60.922424, -5.0460815, 58.92273, -5.01178, 53.957764, -2.9262695, 49.992615, -0.85791016, 48.01007, 0.1762085, 45.04486, 2.227417, 43.045166, 2.2617188, 37.994385, -0.65197754, 33.994995, -0.583374, 22.099731, 5.621643, 21.168457, 9.638245, 20.220154, 12.654907)
+
+[node name="PlayerDetector" type="Area2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1513770535]
+visible = false
+
+[node name="DetectorFront" type="CollisionShape2D" parent="Structures/PathRoad/TrailerFollow/Trailer/PlayerDetector" unique_id=1509201259]
+position = Vector2(75.09473, 3.6887207)
+rotation = 0.7033677
+scale = Vector2(1.0000005, 1.0000005)
+shape = SubResource("RectangleShape2D_gyxf5")
+
+[node name="DetectorBack" type="CollisionShape2D" parent="Structures/PathRoad/TrailerFollow/Trailer/PlayerDetector" unique_id=850050767]
+visible = false
+position = Vector2(6.26709, 55.718994)
+rotation = 0.43982297
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_k5ijy")
+
+[node name="CargoInventory" type="Node" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1201151234]
+script = ExtResource("11_4y63s")
+max_slots = 20
+metadata/_custom_type_script = "uid://csa1llc2ydykd"
+
+[node name="InteractionArea" type="Area2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=1528718859]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/PathRoad/TrailerFollow/Trailer/InteractionArea" unique_id=1943054681]
+polygon = PackedVector2Array(-5.5872803, 24.099426, -3.2443848, 44.062134, 19.95813, 55.66577, 24.940247, 54.58008, 34.93872, 54.40851, 41.88629, 51.28882, 44.83429, 48.237793, 65.65967, 37.878967, 68.60773, 34.82794, 76.55505, 31.691101, 80.4516, 25.623352, 80.34863, 19.624268, 80.26282, 14.625, 77.16034, 8.677307, 61.956604, -3.0635376, 50.94104, -3.8746338, 44.924805, -4.7715454, 37.90869, -5.651245, 22.031128, 1.6222534, 20.203003, 11.65509)
+
+[node name="Label" type="Label" parent="Structures/PathRoad/TrailerFollow/Trailer/InteractionArea" unique_id=162730288]
+visible = false
+y_sort_enabled = true
+offset_left = -18.117458
+offset_top = -6.690117
+offset_right = 177.88254
+offset_bottom = 16.309883
+text = "\"[Ação] Carregar Carreta\""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sfxHorn" type="AudioStreamPlayer2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=272928374]
+stream = ExtResource("22_6664y")
+max_distance = 3000.0
+
+[node name="sfxEngine" type="AudioStreamPlayer2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=927515649]
+stream = ExtResource("23_f32vv")
+max_distance = 442.0
 
 [node name="Fogueira" parent="Structures" unique_id=1160039514 instance=ExtResource("19_fogu")]
 position = Vector2(-46, -449)
