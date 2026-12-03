@@ -525,7 +525,9 @@ func _construir_modais() -> void:
 		"• Chuva forte: Franco Gonzalez (donrain)\n" +
 		"• Chuva leve: DRAGON-STUDIO\n" +
 		"• Passos na grama: Semen Surin (sspsurvival) e soumages\n" +
-		"• Vento: storegraphic\n\n" +
+		"• Vento: storegraphic\n" +
+		"• Carro andando: spinopel\n" +
+		"• Buzina: DRAGON-STUDIO\n\n" +
 		"Freesound (Creative Commons 0):\n" +
 		"• Plantio de sementes: CAT-FOX_ALEX\n" +
 		"• Passos na grama: Zeinel\n" +

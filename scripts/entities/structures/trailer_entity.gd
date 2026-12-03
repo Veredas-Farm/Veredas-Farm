@@ -26,6 +26,8 @@ enum TrailerState {
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var prompt_label: Label = $InteractionArea/Label
 @onready var cargo_inventory: InventoryManager = $CargoInventory
+@onready var sfx_horn: AudioStreamPlayer2D = $sfxHorn
+@onready var sfx_engine: AudioStreamPlayer2D = $sfxEngine
 
 var current_state: TrailerState = TrailerState.AWAY
 var _path_follow: PathFollow2D
@@ -168,6 +170,7 @@ func start_arrival() -> void:
 	_last_pos_y = global_position.y
 	_update_movement_animation(true)
 	_refresh_player_block_state()
+	_update_engine(true)
 
 func start_departure() -> void:
 	_close_shipping_ui_if_open()
@@ -181,6 +184,8 @@ func start_departure() -> void:
 	if sprite != null:
 		_update_detector_shape(sprite.animation)
 	_refresh_player_block_state()
+	
+	_update_engine(true)
 
 func _process_movement(delta: float) -> void:
 	if _path_follow == null:
@@ -192,6 +197,7 @@ func _process_movement(delta: float) -> void:
 				_pause_for_obstacle()
 				return
 
+			_update_engine(true)
 			_path_follow.progress += speed * delta
 			_update_movement_animation(true)
 
@@ -199,6 +205,9 @@ func _process_movement(delta: float) -> void:
 				_path_follow.progress_ratio = 1.0
 				current_state = TrailerState.PARKED
 				_load_arriving_orders()
+				_update_engine(false)
+				if sfx_horn != null:
+					sfx_horn.play() # Toca a buzina ao finalizar e estacionar
 				_update_movement_animation(false)
 				_update_detector_shape(&"")
 				if _player_in_interact_range and prompt_label != null:
@@ -286,10 +295,21 @@ static func calculate_cargo_breakdown(inv: InventoryManager) -> Dictionary:
 static func calculate_cargo_value(inv: InventoryManager) -> float:
 	return float(calculate_cargo_breakdown(inv)["total"])
 
+func _update_engine(andando: bool) -> void:
+	if sfx_engine == null:
+		return
+	if andando:
+		if not sfx_engine.playing:
+			sfx_engine.play()
+	else:
+		if sfx_engine.playing:
+			sfx_engine.stop()
+
 func _pause_for_obstacle() -> void:
 	_last_pos_y = global_position.y
 	if sprite != null and sprite.is_playing():
 		sprite.pause()
+	_update_engine(false)
 
 func _update_movement_animation(is_moving: bool) -> void:
 	if sprite == null or sprite.sprite_frames == null:

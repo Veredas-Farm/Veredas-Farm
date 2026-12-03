@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="20_cxliv"]
 [ext_resource type="Script" uid="uid://ckpigkp530fui" path="res://scripts/entities/structures/portacasa.gd" id="20_qwg4v"]
 [ext_resource type="Script" uid="uid://cg204glf7543r" path="res://scripts/entities/structures/portaarmazem.gd" id="21_pwkiy"]
+[ext_resource type="AudioStream" uid="uid://y1k4fc6drn80" path="res://assets/audio/sfx/trailer/car_honk.mp3" id="22_6664y"]
+[ext_resource type="AudioStream" uid="uid://c5mrym22uv11h" path="res://assets/audio/sfx/trailer/drivingondirtroad.mp3" id="23_f32vv"]
 [ext_resource type="Script" uid="uid://cmp2p3vqgqe4a" path="res://scripts/entities/structures/pier.gd" id="24_0a2yt"]
 [ext_resource type="Script" uid="uid://bgel6xifru351" path="res://scripts/systems/world/FarmSoilManager.gd" id="25_4y63s"]
 [ext_resource type="AudioStream" uid="uid://dhy1pcmyk48ap" path="res://assets/audio/sfx/environment/amb_vereda_water.mp3" id="28_pwkiy"]
@@ -2335,6 +2337,7 @@ script = ExtResource("17_k5ijy")
 [node name="CicloDiaNoite" type="CanvasModulate" parent="." unique_id=406682024 node_paths=PackedStringArray("jogador")]
 script = ExtResource("13_cxliv")
 jogador = NodePath("../Player")
+debug_atalhos_ativos = true
 
 [node name="Structures" type="Node2D" parent="." unique_id=664282454]
 y_sort_enabled = true
@@ -2408,6 +2411,14 @@ offset_bottom = 16.309883
 text = "\"[Ação] Carregar Carreta\""
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="sfxHorn" type="AudioStreamPlayer2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=272928374]
+stream = ExtResource("22_6664y")
+max_distance = 3000.0
+
+[node name="sfxEngine" type="AudioStreamPlayer2D" parent="Structures/PathRoad/TrailerFollow/Trailer" unique_id=927515649]
+stream = ExtResource("23_f32vv")
+max_distance = 442.0
 
 [node name="Fogueira" parent="Structures" unique_id=1160039514 instance=ExtResource("19_fogu")]
 position = Vector2(-46, -449)
