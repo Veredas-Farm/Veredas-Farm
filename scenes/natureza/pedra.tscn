@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pedra001"]
 
 [ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_rffxr"]
-[ext_resource type="Texture2D" uid="uid://cnes1uiyfq3sf" path="res://assets/sprites/Natureza/rocha_01.png" id="2_rffxr"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/rocha_01.png" id="2_rffxr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ped"]
 radius = 8.999989

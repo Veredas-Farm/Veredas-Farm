@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt8chgqlfyiyy"]
 
-[ext_resource type="Texture2D" uid="uid://mdcytmtns4q6" path="res://assets/sprites/Natureza/arbusto_florido.png" id="1_3d463"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arbusto_florido.png" id="1_3d463"]
 [ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_ql42g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3d463"]

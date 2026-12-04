@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://n1mgkg0qfsdq"]
 
 [ext_resource type="Script" uid="uid://c7qenj763ywy2" path="res://scripts/entities/nature/flora_entity.gd" id="1_vmnua"]
-[ext_resource type="Texture2D" uid="uid://crhanp4tm4dmd" path="res://assets/sprites/Natureza/arvore_ipe_roxo_verde_repix.png" id="2_ntk6j"]
-[ext_resource type="Texture2D" uid="uid://bht7g6u3jgsk0" path="res://assets/sprites/Natureza/arvore_ipe_roxo_seco_repix.png" id="3_4p1ag"]
-[ext_resource type="Texture2D" uid="uid://b4ja4a5fs6ax8" path="res://assets/sprites/Natureza/arvore_ipe_roxo_florido_repix.png" id="4_ywpp1"]
-[ext_resource type="Texture2D" uid="uid://vq5bo1trtbi" path="res://assets/sprites/Natureza/arvore_ipe_roxo_brotando_repix.png" id="6_yjiw2"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_ipe_roxo_verde_repix.png" id="2_ntk6j"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_ipe_roxo_seco_repix.png" id="3_4p1ag"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_ipe_roxo_florido_repix.png" id="4_ywpp1"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_ipe_roxo_brotando_repix.png" id="6_yjiw2"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="7_ajhn0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_33f0y"]

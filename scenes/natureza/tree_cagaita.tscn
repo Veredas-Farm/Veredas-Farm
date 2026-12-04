@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://tsb54hhjigy2"]
 
 [ext_resource type="Script" uid="uid://c7qenj763ywy2" path="res://scripts/entities/nature/flora_entity.gd" id="1_bxjje"]
-[ext_resource type="Texture2D" uid="uid://b4a7olcebg4k5" path="res://assets/ensaio/entrega/objetos/fases/arvore_cagaita_folhada_repix.png" id="2_rwjab"]
-[ext_resource type="Texture2D" uid="uid://bbdc5qt3pwkrp" path="res://assets/ensaio/entrega/objetos/fases/arvore_cagaita_florida_repix.png" id="3_ej5sg"]
-[ext_resource type="Texture2D" uid="uid://dnqt2rftoeu7q" path="res://assets/ensaio/entrega/objetos/fases/arvore_cagaita_maduro_repix.png" id="4_rcuxn"]
-[ext_resource type="Texture2D" uid="uid://dyaxymbojbpxh" path="res://assets/ensaio/entrega/objetos/fases/arvore_cagaita_fruto_verde_repix.png" id="5_okwvt"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_cagaita_folhada_repix.png" id="2_rwjab"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_cagaita_florida_repix.png" id="3_ej5sg"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_cagaita_maduro_repix.png" id="4_rcuxn"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_cagaita_fruto_verde_repix.png" id="5_okwvt"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="6_rwjab"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_f7dd8"]

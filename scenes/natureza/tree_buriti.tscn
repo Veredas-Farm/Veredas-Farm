@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yb01f6r8matb"]
 
 [ext_resource type="Script" uid="uid://c7qenj763ywy2" path="res://scripts/entities/nature/flora_entity.gd" id="1_dmj6o"]
-[ext_resource type="Texture2D" uid="uid://c8uuinxoiasm0" path="res://assets/arvore_buruti.png" id="2_h3ohw"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_buruti.png" id="2_h3ohw"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="4_31ln4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5pcvf"]

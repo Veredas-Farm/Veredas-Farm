@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://rvseca001"]
 
-[ext_resource type="Texture2D" uid="uid://bphjj3bswnrom" path="res://assets/sprites/Natureza/arvore_seca_caida.png" id="1_0dh5y"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_seca_caida.png" id="1_0dh5y"]
 [ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_ty58k"]
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=369423503]
 y_sort_enabled = true
 script = ExtResource("1_ty58k")
-node_id = &"arvore_seca"
+node_id = &"arvore_caida"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=764291207]
 texture_filter = 1

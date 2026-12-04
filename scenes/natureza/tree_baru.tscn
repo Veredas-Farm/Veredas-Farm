@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cj1tj2gnfdokr"]
 
-[ext_resource type="Texture2D" uid="uid://38wu7tfivqdc" path="res://assets/ensaio/entrega/objetos/fases/arvore_baru_folhado_repix.png" id="1_b4qt8"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_baru_folhado_repix.png" id="1_b4qt8"]
 [ext_resource type="Script" uid="uid://c7qenj763ywy2" path="res://scripts/entities/nature/flora_entity.gd" id="1_k32xu"]
-[ext_resource type="Texture2D" uid="uid://di72k0n0t6381" path="res://assets/ensaio/entrega/objetos/fases/arvore_baru_florida_repix.png" id="3_w7xeq"]
-[ext_resource type="Texture2D" uid="uid://b4bstb6eklfvi" path="res://assets/ensaio/entrega/objetos/fases/arvore_baru_maduro_repix.png" id="4_vp7xp"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_baru_florida_repix.png" id="3_w7xeq"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_baru_maduro_repix.png" id="4_vp7xp"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="5_k32xu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xd4jp"]

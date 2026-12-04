@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b8cprd62qfua2"]
 
 [ext_resource type="Script" uid="uid://c7qenj763ywy2" path="res://scripts/entities/nature/flora_entity.gd" id="1_jt84a"]
-[ext_resource type="Texture2D" uid="uid://c3ae6gdyyd1fh" path="res://assets/ensaio/entrega/objetos/fases/arvore_pequi_folhada_repix.png" id="2_mpp8t"]
-[ext_resource type="Texture2D" uid="uid://bu7lqssxhoolh" path="res://assets/ensaio/entrega/objetos/fases/arvore_pequi_florida_repix.png" id="3_ua05o"]
-[ext_resource type="Texture2D" uid="uid://cbtrtrnet4niq" path="res://assets/ensaio/entrega/objetos/fases/arvore_pequi_maduro_repix.png" id="4_n8n6s"]
-[ext_resource type="Texture2D" uid="uid://b8tsv3p76doym" path="res://assets/ensaio/entrega/objetos/fases/arvore_pequi_fruto_verde_repix.png" id="5_7rgt3"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_pequi_folhada_repix.png" id="2_mpp8t"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_pequi_florida_repix.png" id="3_ua05o"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_pequi_maduro_repix.png" id="4_n8n6s"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arvore_pequi_fruto_verde_repix.png" id="5_7rgt3"]
 [ext_resource type="Script" uid="uid://bnlh0gvo616e" path="res://scripts/components/visuals/opacity.gd" id="6_ua05o"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oikjo"]

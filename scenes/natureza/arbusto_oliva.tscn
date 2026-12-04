@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ch8f6fpjcdv5n" path="res://scripts/entities/nature/world_node_entity.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ensaio/entrega/flora-splash/arbusto_oliva.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pe"]
+radius = 10.0
+
+[node name="ArbustoOliva" type="Area2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_script")
+node_id = &"arbusto_oliva"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -13)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_pe")
