@@ -270,16 +270,25 @@ func animar(nome: String) -> void:
 		anim = nome
 	else:
 		var sufixo: String
+		var eh_diagonal: bool = movimento and absf(dir.x) > 0.25 and absf(dir.y) > 0.25
 
-		if dir.y > 0:
+		if eh_diagonal:
+			var diag_sufixo: String = "down_diag" if dir.y > 0.0 else "up_diag"
+			if sprite.sprite_frames.has_animation(nome + "_" + diag_sufixo):
+				sufixo = diag_sufixo
+				sprite.flip_h = dir.x < 0.0
+			else:
+				sufixo = "down" if dir.y > 0.0 else "up"
+				sprite.flip_h = false
+		elif absf(dir.y) > absf(dir.x):
+			sufixo = "down" if dir.y > 0.0 else "up"
+			sprite.flip_h = false
+		elif absf(dir.x) > 0.01:
+			sufixo = "side"
+			sprite.flip_h = dir.x < 0.0
+		else:
 			sufixo = "down"
 			sprite.flip_h = false
-		elif dir.y < 0:
-			sufixo = "up"
-			sprite.flip_h = false
-		else:
-			sufixo = "side"
-			sprite.flip_h = dir.x < 0
 
 		anim = nome + "_" + sufixo
 
