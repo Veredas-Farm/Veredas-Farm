@@ -4,12 +4,12 @@ extends Control
 const FRAME_CORNER_SUM: float = 104.0
 const FRAME_TILE_W: float = 16.0
 const FRAME_TILE_H: float = 18.0
-const FRAME_BEZEL_LEFT: float = 44.0
-const FRAME_BEZEL_TOP: float = 44.0
-const FRAME_BEZEL_RIGHT: float = 44.0
-const FRAME_BEZEL_BOTTOM: float = 44.0
-const SCREEN_BG_INSET := Vector4(38.0, 38.0, 38.0, 38.0)
-const SCREEN_CONTENT_INSET := Vector4(46.0, 46.0, 46.0, 46.0)
+const FRAME_BEZEL_LEFT: float = 40.0
+const FRAME_BEZEL_TOP: float = 36.0
+const FRAME_BEZEL_RIGHT: float = 40.0
+const FRAME_BEZEL_BOTTOM: float = 40.0
+const SCREEN_BG_INSET := Vector4(36.0, 32.0, 36.0, 36.0)
+const SCREEN_CONTENT_INSET := Vector4(44.0, 40.0, 44.0, 44.0)
 
 var celular_aberto: bool = false
 var app_atual: String = "home"
@@ -795,15 +795,15 @@ func _ajustar_escala_responsiva() -> void:
 	if hardware_speaker_cam != null:
 		var spk_w: float = 49.0 * layout.frame_mult
 		hardware_speaker_cam.size = Vector2(spk_w, 17.0 * layout.frame_mult)
-		hardware_speaker_cam.position = Vector2(roundf((virt_w - spk_w) * 0.5), roundf(21.0 * layout.frame_mult))
+		hardware_speaker_cam.position = Vector2(roundf((virt_w - spk_w) * 0.5), roundf(10.0 * layout.frame_mult))
 
 	if btn_home_fisico != null:
 		var home_dim: float = 34.0 * layout.frame_mult
 		btn_home_fisico.size = Vector2(home_dim, home_dim)
 		if modo == "handheld_portrait":
-			btn_home_fisico.position = Vector2(roundf((virt_w - home_dim) * 0.5), roundf(virt_h - (FRAME_BEZEL_BOTTOM * layout.frame_mult + home_dim) * 0.5 - 3.0 * layout.frame_mult))
+			btn_home_fisico.position = Vector2(roundf((virt_w - home_dim) * 0.5), roundf(virt_h - (FRAME_BEZEL_BOTTOM * layout.frame_mult + home_dim) * 0.5))
 		else:
-			btn_home_fisico.position = Vector2(roundf(virt_w - (FRAME_BEZEL_RIGHT * layout.frame_mult + home_dim) * 0.5 - 3.0 * layout.frame_mult), roundf((virt_h - home_dim) * 0.5))
+			btn_home_fisico.position = Vector2(roundf(virt_w - (FRAME_BEZEL_RIGHT * layout.frame_mult + home_dim) * 0.5), roundf((virt_h - home_dim) * 0.5))
 
 	var eh_tablet := (modo == "tablet")
 	var eh_retrato := (modo == "handheld_portrait")
