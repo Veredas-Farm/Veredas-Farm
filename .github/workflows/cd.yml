@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 env:
   GODOT_VERSION: "4.6.3"
@@ -13,11 +14,159 @@ env:
   ITCH_GAME_SLUG: "veredas-farm"
 
 jobs:
-  export-linux:
-    name: "Build Linux"
+  check-runner:
+    name: "Verificar Runner Self-Hosted"
+    runs-on: ubuntu-latest
+    outputs:
+      use_self_hosted: ${{ steps.check.outputs.use_self_hosted }}
+    steps:
+      - name: Consultar disponibilidade do runner self-hosted
+        id: check
+        env:
+          CHECK_TOKEN: ${{ secrets.RUNNER_CHECK_TOKEN || secrets.ASSETS_PAT || github.token }}
+        run: |
+          ONLINE=0
+          for URL in \
+            "https://api.github.com/repos/${{ github.repository }}/actions/runners" \
+            "https://api.github.com/orgs/${{ github.repository_owner }}/actions/runners"; do
+            RESP=$(curl -sS -H "Authorization: Bearer $CHECK_TOKEN" -H "Accept: application/vnd.github+json" "$URL" || true)
+            CNT=$(echo "$RESP" | jq '[.runners[]? | select(.status == "online")] | length' 2>/dev/null || echo 0)
+            if [ "$CNT" -gt 0 ]; then
+              ONLINE=1
+              break
+            fi
+          done
+
+          if [ "$ONLINE" -eq 1 ]; then
+            echo "Runner self-hosted online encontrado."
+            echo "use_self_hosted=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nenhum runner self-hosted online (ou sem permissão para consultar). Usando fallback 100% GitHub."
+            echo "use_self_hosted=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-deploy-self-hosted:
+    name: "Build & Deploy (Self-Hosted Direto)"
+    needs: check-runner
+    if: needs.check-runner.outputs.use_self_hosted == 'true'
     runs-on: self-hosted
     container:
       image: barichello/godot-ci:4.6.3
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+          token: ${{ secrets.ASSETS_PAT }}
+
+      - name: Configurar Templates de Exportação e Ferramentas
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          apt-get update && apt-get install -y zip unzip curl
+
+      - name: Compilar e Compactar Linux
+        run: |
+          mkdir -v -p build/linux
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
+          cd "$EXPORT_DIR/linux"
+          zip -r ../../VeredasFarm-Linux-x64.zip .
+
+      - name: Compilar e Compactar Windows
+        run: |
+          mkdir -v -p build/windows
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/$EXPORT_NAME.exe"
+          cd "$EXPORT_DIR/windows"
+          zip -r ../../VeredasFarm-Windows-x64.zip .
+
+      - name: Compilar e Compactar Web
+        run: |
+          mkdir -v -p build/web
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
+          cd "$EXPORT_DIR/web"
+          zip -r ../../VeredasFarm-Web.zip .
+
+      - name: Compilar macOS
+        run: |
+          mkdir -v -p build/macos
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/macos/VeredasFarm-macOS.zip"
+
+      - name: Gerar Tag Única
+        id: tag
+        run: echo "TAG_NAME=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Criar Release no GitHub (Linux, Windows e macOS)
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ steps.tag.outputs.TAG_NAME }}
+          name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
+          body: "Release automática contendo os executáveis para Linux, Windows e macOS."
+          artifacts: "VeredasFarm-Linux-x64.zip,VeredasFarm-Windows-x64.zip,build/macos/VeredasFarm-macOS.zip"
+          draft: false
+          prerelease: false
+
+      - name: Instalar Butler (URL Oficial do Broth)
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -o butler.zip
+          chmod +x butler
+
+      - name: Publicar Versão Web no itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCHIO_BUTLER_API_KEY }}
+        run: |
+          ./butler push VeredasFarm-Web.zip ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_SLUG }}:html5
+
+  prepare-github-release:
+    name: "Preparar Release Draft (Fallback GitHub)"
+    needs: check-runner
+    if: needs.check-runner.outputs.use_self_hosted != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      release_id: ${{ steps.release.outputs.release_id }}
+    steps:
+      - name: Criar Draft Release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG_NAME="v1.0.${{ github.run_number }}"
+          RELEASE_ID=$(gh api "repos/${{ github.repository }}/releases" \
+            -f tag_name="$TAG_NAME" \
+            -f name="Release $TAG_NAME" \
+            -f body="Release automática contendo os executáveis para Linux, Windows e macOS." \
+            -F draft=true \
+            -F prerelease=false \
+            --jq .id)
+          echo "tag_name=$TAG_NAME" >> "$GITHUB_OUTPUT"
+          echo "release_id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
+
+  export-linux:
+    name: "Build Linux (GitHub)"
+    needs: [check-runner, prepare-github-release]
+    if: needs.check-runner.outputs.use_self_hosted != 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.6.3
+    permissions:
+      contents: write
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -40,24 +189,27 @@ jobs:
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "Linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
 
-      - name: Compactar build em ZIP
+      - name: Compactar e Enviar Direto para Release
         run: |
-          apt-get update && apt-get install -y zip
+          apt-get update && apt-get install -y zip curl
           cd build/linux
           zip -r ../../VeredasFarm-Linux-x64.zip .
-
-      - name: Upload do Artefato Linux
-        uses: actions/upload-artifact@v4
-        with:
-          name: VeredasFarm-Linux-x64
-          path: VeredasFarm-Linux-x64.zip
-          retention-days: 1
+          cd ../..
+          curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @VeredasFarm-Linux-x64.zip \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ needs.prepare-github-release.outputs.release_id }}/assets?name=VeredasFarm-Linux-x64.zip"
 
   export-windows:
-    name: "Build Windows"
-    runs-on: self-hosted
+    name: "Build Windows (GitHub)"
+    needs: [check-runner, prepare-github-release]
+    if: needs.check-runner.outputs.use_self_hosted != 'true'
+    runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.6.3
+    permissions:
+      contents: write
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -80,22 +232,23 @@ jobs:
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/$EXPORT_NAME.exe"
 
-      - name: Compactar build Windows em ZIP
+      - name: Compactar e Enviar Direto para Release
         run: |
-          apt-get update && apt-get install -y zip
+          apt-get update && apt-get install -y zip curl
           cd build/windows
           zip -r ../../VeredasFarm-Windows-x64.zip .
-
-      - name: Upload do Artefato Windows
-        uses: actions/upload-artifact@v4
-        with:
-          name: VeredasFarm-Windows-x64
-          path: VeredasFarm-Windows-x64.zip
-          retention-days: 1
+          cd ../..
+          curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @VeredasFarm-Windows-x64.zip \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ needs.prepare-github-release.outputs.release_id }}/assets?name=VeredasFarm-Windows-x64.zip"
 
   export-web:
-    name: "Build Web"
-    runs-on: self-hosted
+    name: "Build & Deploy Web (GitHub)"
+    needs: [check-runner, prepare-github-release]
+    if: needs.check-runner.outputs.use_self_hosted != 'true'
+    runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.6.3
     steps:
@@ -120,24 +273,28 @@ jobs:
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
 
-      - name: Compactar build Web em ZIP
+      - name: Compactar e Publicar no itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCHIO_BUTLER_API_KEY }}
         run: |
-          apt-get update && apt-get install -y zip
+          apt-get update && apt-get install -y zip unzip curl
           cd build/web
           zip -r ../../VeredasFarm-Web.zip .
-
-      - name: Upload do Artefato Web
-        uses: actions/upload-artifact@v4
-        with:
-          name: VeredasFarm-Web
-          path: VeredasFarm-Web.zip
-          retention-days: 1
+          cd ../..
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -o butler.zip
+          chmod +x butler
+          ./butler push VeredasFarm-Web.zip ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_SLUG }}:html5
 
   export-macos:
-    name: "Build macOS"
-    runs-on: self-hosted
+    name: "Build macOS (GitHub)"
+    needs: [check-runner, prepare-github-release]
+    if: needs.check-runner.outputs.use_self_hosted != 'true'
+    runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.6.3
+    permissions:
+      contents: write
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -160,68 +317,25 @@ jobs:
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/macos/VeredasFarm-macOS.zip"
 
-      - name: Upload do Artefato macOS
-        uses: actions/upload-artifact@v4
-        with:
-          name: VeredasFarm-macOS
-          path: build/macos/VeredasFarm-macOS.zip
-          retention-days: 1
+      - name: Enviar Direto para Release
+        run: |
+          apt-get update && apt-get install -y curl
+          curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @build/macos/VeredasFarm-macOS.zip \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ needs.prepare-github-release.outputs.release_id }}/assets?name=VeredasFarm-macOS.zip"
 
-  deploy-and-release:
-    name: "Release no GitHub e Deploy Web no itch.io"
-    needs: [export-linux, export-windows, export-web, export-macos]
-    runs-on: self-hosted
+  publish-github-release:
+    name: "Publicar Release (Fallback GitHub)"
+    needs: [check-runner, prepare-github-release, export-linux, export-windows, export-web, export-macos]
+    if: needs.check-runner.outputs.use_self_hosted != 'true'
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - name: Baixar Build do Linux
-        uses: actions/download-artifact@v4
-        with:
-          name: VeredasFarm-Linux-x64
-          path: .
-
-      - name: Baixar Build do Windows
-        uses: actions/download-artifact@v4
-        with:
-          name: VeredasFarm-Windows-x64
-          path: .
-
-      - name: Baixar Build do Web
-        uses: actions/download-artifact@v4
-        with:
-          name: VeredasFarm-Web
-          path: .
-
-      - name: Baixar Build do macOS
-        uses: actions/download-artifact@v4
-        with:
-          name: VeredasFarm-macOS
-          path: .
-
-      - name: Gerar Tag Única
-        id: tag
-        run: echo "TAG_NAME=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
-
-      - name: Criar Release no GitHub (Linux, Windows e macOS)
-        uses: ncipollo/release-action@v1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ steps.tag.outputs.TAG_NAME }}
-          name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
-          body: "Release automática contendo os executáveis para Linux, Windows e macOS."
-          artifacts: "VeredasFarm-Linux-x64.zip,VeredasFarm-Windows-x64.zip,VeredasFarm-macOS.zip"
-          draft: false
-          prerelease: false
-
-      - name: Instalar Butler (URL Oficial do Broth)
-        run: |
-          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
-          unzip -o butler.zip
-          chmod +x butler
-
-      - name: Publicar Versão Web no itch.io
+      - name: Publicar Draft Release
         env:
-          BUTLER_API_KEY: ${{ secrets.ITCHIO_BUTLER_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./butler push VeredasFarm-Web.zip ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_SLUG }}:html5
+          gh api -X PATCH "repos/${{ github.repository }}/releases/${{ needs.prepare-github-release.outputs.release_id }}" -F draft=false
