@@ -87,6 +87,7 @@ var _chk_skip_intro: CheckButton
 # Áudio
 var _music_player: AudioStreamPlayer
 var _birds_player: AudioStreamPlayer
+var _web_audio_started: bool = false
 
 
 func _ready() -> void:
@@ -117,6 +118,10 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if OS.has_feature("web") and not _web_audio_started:
+		if (event is InputEventMouseButton and event.pressed) or (event is InputEventKey and event.pressed and not event.echo) or (event is InputEventScreenTouch and event.pressed):
+			_iniciar_audio_web()
+
 	if _transitioning:
 		return
 
@@ -253,7 +258,7 @@ func _construir_audio() -> void:
 	if _music_player.stream is AudioStreamMP3:
 		(_music_player.stream as AudioStreamMP3).loop = true
 	add_child(_music_player)
-	if DisplayServer.get_name() != "headless":
+	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		_music_player.play()
 
 	_birds_player = AudioStreamPlayer.new()
@@ -264,7 +269,17 @@ func _construir_audio() -> void:
 	if _birds_player.stream is AudioStreamMP3:
 		(_birds_player.stream as AudioStreamMP3).loop = true
 	add_child(_birds_player)
-	if DisplayServer.get_name() != "headless":
+	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		_birds_player.play()
+
+
+func _iniciar_audio_web() -> void:
+	if _web_audio_started or DisplayServer.get_name() == "headless":
+		return
+	_web_audio_started = true
+	if is_instance_valid(_music_player) and not _music_player.playing:
+		_music_player.play()
+	if is_instance_valid(_birds_player) and not _birds_player.playing:
 		_birds_player.play()
 
 
