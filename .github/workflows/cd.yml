@@ -1,5 +1,3 @@
-runs-on: self-hosted
-
 name: "Deploy Pipeline"
 
 on:
@@ -17,7 +15,7 @@ env:
 jobs:
   export-linux:
     name: "Build Linux"
-    runs-on: ubuntu-24.04
+    runs-on: self-hosted
     container:
       image: barichello/godot-ci:4.6.3
     steps:
@@ -56,7 +54,7 @@ jobs:
 
   export-windows:
     name: "Build Windows"
-    runs-on: ubuntu-24.04
+    runs-on: self-hosted
     container:
       image: barichello/godot-ci:4.6.3
     steps:
@@ -95,7 +93,7 @@ jobs:
 
   export-web:
     name: "Build Web"
-    runs-on: ubuntu-24.04
+    runs-on: self-hosted
     container:
       image: barichello/godot-ci:4.6.3
     steps:
@@ -132,10 +130,43 @@ jobs:
           name: VeredasFarm-Web
           path: VeredasFarm-Web.zip
 
+  export-macos:
+    name: "Build macOS"
+    runs-on: self-hosted
+    container:
+      image: barichello/godot-ci:4.6.3
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+          token: ${{ secrets.ASSETS_PAT }}
+
+      - name: Configurar Templates de Exportação
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Compilar para macOS
+        run: |
+          mkdir -v -p build/macos
+          EXPORT_DIR="$(readlink -f build)"
+          cd $PROJECT_PATH
+          godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/macos/VeredasFarm-macOS.zip"
+
+      - name: Upload do Artefato macOS
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeredasFarm-macOS
+          path: build/macos/VeredasFarm-macOS.zip
+
   deploy-and-release:
     name: "Release no GitHub e Deploy Web no itch.io"
-    needs: [export-linux, export-windows, export-web]
-    runs-on: ubuntu-latest
+    needs: [export-linux, export-windows, export-web, export-macos]
+    runs-on: self-hosted
     permissions:
       contents: write
 
@@ -158,25 +189,31 @@ jobs:
           name: VeredasFarm-Web
           path: .
 
+      - name: Baixar Build do macOS
+        uses: actions/download-artifact@v4
+        with:
+          name: VeredasFarm-macOS
+          path: .
+
       - name: Gerar Tag Única
         id: tag
         run: echo "TAG_NAME=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
 
-      - name: Criar Release no GitHub (Linux e Windows)
+      - name: Criar Release no GitHub (Linux, Windows e macOS)
         uses: ncipollo/release-action@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ steps.tag.outputs.TAG_NAME }}
           name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
-          body: "Release automática contendo os executáveis para Linux e Windows."
-          artifacts: "VeredasFarm-Linux-x64.zip,VeredasFarm-Windows-x64.zip"
+          body: "Release automática contendo os executáveis para Linux, Windows e macOS."
+          artifacts: "VeredasFarm-Linux-x64.zip,VeredasFarm-Windows-x64.zip,VeredasFarm-macOS.zip"
           draft: false
           prerelease: false
 
       - name: Instalar Butler (URL Oficial do Broth)
         run: |
           curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
-          unzip butler.zip
+          unzip -o butler.zip
           chmod +x butler
 
       - name: Publicar Versão Web no itch.io
