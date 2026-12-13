@@ -20,6 +20,10 @@ boot_splash/use_filter=false
 boot_splash/image="res://assets/sprites/UI/game_icon.png"
 config/icon="res://assets/sprites/UI/game_icon.png"
 
+[audio]
+
+general/default_playback_type.web=0
+
 [autoload]
 
 GlobalInputController="*uid://dp2okcnp7tdcy"
