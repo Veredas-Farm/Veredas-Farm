@@ -58,7 +58,7 @@ func _get_cached_scene(scene_path: String) -> PackedScene:
 	if scene_path == "":
 		return null
 	if not _scene_cache.has(scene_path):
-		_scene_cache[scene_path] = load(scene_path)
+		_scene_cache[scene_path] = load(scene_path) as PackedScene if ResourceLoader.exists(scene_path) else null
 	return _scene_cache[scene_path]
 
 func collect_save_data() -> Array[Dictionary]:
