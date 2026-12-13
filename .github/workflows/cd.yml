@@ -72,37 +72,30 @@ jobs:
 
       - name: Compilar e Compactar Linux
         run: |
-          mkdir -v -p build/linux
-          EXPORT_DIR="$(readlink -f build)"
+          mkdir -v -p /tmp/veredas-build/linux
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "Linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
-          cd "$EXPORT_DIR/linux"
-          zip -r ../../VeredasFarm-Linux-x64.zip .
+          godot --headless --verbose --export-release "Linux" "/tmp/veredas-build/linux/$EXPORT_NAME.x86_64"
+          (cd /tmp/veredas-build/linux && zip -r "$GITHUB_WORKSPACE/VeredasFarm-Linux-x64.zip" .)
 
       - name: Compilar e Compactar Windows
         run: |
-          mkdir -v -p build/windows
-          EXPORT_DIR="$(readlink -f build)"
+          mkdir -v -p /tmp/veredas-build/windows
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/$EXPORT_NAME.exe"
-          cd "$EXPORT_DIR/windows"
-          zip -r ../../VeredasFarm-Windows-x64.zip .
+          godot --headless --verbose --export-release "Windows Desktop" "/tmp/veredas-build/windows/$EXPORT_NAME.exe"
+          (cd /tmp/veredas-build/windows && zip -r "$GITHUB_WORKSPACE/VeredasFarm-Windows-x64.zip" .)
 
       - name: Compilar e Compactar Web
         run: |
-          mkdir -v -p build/web
-          EXPORT_DIR="$(readlink -f build)"
+          mkdir -v -p /tmp/veredas-build/web
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
-          cd "$EXPORT_DIR/web"
-          zip -r ../../VeredasFarm-Web.zip .
+          godot --headless --verbose --export-release "Web" "/tmp/veredas-build/web/index.html"
+          (cd /tmp/veredas-build/web && zip -r "$GITHUB_WORKSPACE/VeredasFarm-Web.zip" .)
 
       - name: Compilar macOS
         run: |
-          mkdir -v -p build/macos
-          EXPORT_DIR="$(readlink -f build)"
+          mkdir -v -p /tmp/veredas-build/macos
           cd $PROJECT_PATH
-          godot --headless --verbose --export-release "macOS" "$EXPORT_DIR/macos/VeredasFarm-macOS.zip"
+          godot --headless --verbose --export-release "macOS" "$GITHUB_WORKSPACE/VeredasFarm-macOS.zip"
 
       - name: Gerar Tag Única
         id: tag
@@ -115,7 +108,7 @@ jobs:
           tag: ${{ steps.tag.outputs.TAG_NAME }}
           name: "Release ${{ steps.tag.outputs.TAG_NAME }}"
           body: "Release automática contendo os executáveis para Linux, Windows e macOS."
-          artifacts: "VeredasFarm-Linux-x64.zip,VeredasFarm-Windows-x64.zip,build/macos/VeredasFarm-macOS.zip"
+          artifacts: "VeredasFarm-Linux-x64.zip,VeredasFarm-Windows-x64.zip,VeredasFarm-macOS.zip"
           draft: false
           prerelease: false
 
