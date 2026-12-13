@@ -1,3 +1,5 @@
+runs-on: self-hosted
+
 name: "Deploy Pipeline"
 
 on:
