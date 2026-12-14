@@ -43,6 +43,8 @@ animations = [{
 }]
 
 [node name="Node2D" type="StaticBody2D" unique_id=1518929130]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_vmnua")
 node_id = &"ipe_roxo"
 metadata/_custom_type_script = "uid://c7qenj763ywy2"

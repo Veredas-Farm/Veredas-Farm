@@ -35,6 +35,8 @@ animations = [{
 
 [node name="TreeBaru" type="StaticBody2D" unique_id=833077906]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_k32xu")
 node_id = &"baruzeiro"
 

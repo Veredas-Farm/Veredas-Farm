@@ -18,16 +18,6 @@ func _ready() -> void:
 func _get_flora_data() -> FloraResource:
 	return node_data as FloraResource
 
-func _get_foraging_container() -> Node:
-	var container := get_tree().get_first_node_in_group("foraging_container")
-	if container != null:
-		return container
-	if get_tree().current_scene != null:
-		container = get_tree().current_scene.find_child("Foraging", true, false)
-		if container != null:
-			return container
-	return get_parent()
-
 func update_season_stage(current_month: int) -> void:
 	var flora_data := _get_flora_data()
 	if flora_data and not flora_data.stage_by_month.is_empty():

@@ -44,6 +44,8 @@ animations = [{
 
 [node name="TreeCagaita" type="StaticBody2D" unique_id=1256184577]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_bxjje")
 node_id = &"cagaiteira"
 

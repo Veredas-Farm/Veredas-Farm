@@ -27,7 +27,8 @@ enum Estado {
 @onready var footsteps: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var inventory: InventoryManager = $InventoryManager
 
-const ALCANCE: float = 24.0
+const ALCANCE: float = 22.0
+const ALCANCE_MOUSE: float = 22.0
 const TEMPO_DESMAIO: float = 1.5
 const STEP_INTERVAL: float = 0.35
 
@@ -147,39 +148,32 @@ func _atualizar_detector() -> void:
 		return
 	detector.target_position = dir * ALCANCE
 
-const ALCANCE_FERRAMENTA: float = 36.0 # Raio em pixels ao redor do player onde o mouse alcança
-
 func detectar_alvo() -> Dictionary:
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var vetor_para_mouse: Vector2 = mouse_pos - global_position
 	var distancia: float = vetor_para_mouse.length()
-	
-	var pos_alvo: Vector2
-	var delta_iso := Vector2(vetor_para_mouse.x * 0.5, vetor_para_mouse.y)
-	var dentro_do_alcance: bool = delta_iso.length() <= 24.0
-	
-	if dentro_do_alcance:
-		pos_alvo = mouse_pos
-	else:
-		pos_alvo = global_position + vetor_para_mouse.normalized() * ALCANCE_FERRAMENTA
+	var dentro_do_alcance: bool = distancia <= ALCANCE_MOUSE
+	var direcao: Vector2 = vetor_para_mouse.normalized() if distancia > 0.01 else dir
+
+	var pos_alvo: Vector2 = mouse_pos if dentro_do_alcance else global_position + direcao * ALCANCE_MOUSE
 
 	var alvo: Object = null
 	if detector != null:
-		detector.target_position = pos_alvo - global_position
+		detector.target_position = pos_alvo - detector.global_position
 		detector.force_raycast_update()
 
 		if detector.is_colliding():
-			alvo = detector.get_collider()
-			pos_alvo = detector.get_collision_point()
-	
-	print ("[PlayerController] Alvo da interação: ", alvo)
+			var col := detector.get_collider()
+			if col != self:
+				alvo = col
+
 	return {
 		"alvo": alvo,
 		"pos": pos_alvo,
 		"dentro_do_alcance": dentro_do_alcance,
-		"direcao": vetor_para_mouse.normalized() if distancia > 0.1 else dir
+		"direcao": direcao
 	}
-	
+
 func _unhandled_input(event: InputEvent) -> void:
 	if estado != Estado.LIVRE:
 		return
@@ -188,7 +182,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_usar_item_equipado()
 
 	elif event.is_action_pressed("interact"):
-		print ("[PlayerController] Tentando interagir")
 		var info: Dictionary = detectar_alvo()
 		var alvo: Object = info["alvo"]
 		
@@ -222,7 +215,7 @@ func _usar_item_equipado() -> void:
 		if delay_impacto > 0.0:
 			await get_tree().create_timer(delay_impacto).timeout
 
-		var eh_regador = item.action_type == GameEnums.ToolActionType.WATERING_CAN
+		var eh_regador: bool = item.action_type == GameEnums.ToolActionType.WATERING_CAN
 
 		if not eh_regador and alvo != null:
 			if alvo.has_method("use_tool"):

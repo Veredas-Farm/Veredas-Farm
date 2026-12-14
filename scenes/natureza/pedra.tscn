@@ -9,6 +9,8 @@ height = 20.0
 
 [node name="Pedra" type="StaticBody2D" unique_id=1623203121]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_rffxr")
 node_id = &"rocha"
 

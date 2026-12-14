@@ -5,8 +5,10 @@
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=369423503]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_ty58k")
-node_id = &"arvore_seca"
+node_id = &"arvore_caida"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=764291207]
 texture_filter = 1

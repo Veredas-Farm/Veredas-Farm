@@ -9,6 +9,8 @@ radius = 12.0
 [node name="Arbusto" type="Area2D" unique_id=1728211080]
 y_sort_enabled = true
 texture_filter = 1
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_8mn6o")
 node_id = &"arbusto"
 

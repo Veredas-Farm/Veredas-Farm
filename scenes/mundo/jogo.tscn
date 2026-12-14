@@ -3283,7 +3283,7 @@ position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_nr8wp")
 
 [node name="RayCast2D" type="RayCast2D" parent="Player" unique_id=1302031687]
-collision_mask = 3
+collision_mask = 2
 collide_with_areas = true
 
 [node name="InventoryManager" type="Node" parent="Player" unique_id=299470371]

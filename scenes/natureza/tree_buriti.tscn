@@ -20,6 +20,8 @@ size = Vector2(5, 10)
 
 [node name="FloraEntity" type="Area2D" unique_id=248120832]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_dmj6o")
 stage_animations = Array[StringName]([&"default"])
 node_id = &"buritizeiro1"
