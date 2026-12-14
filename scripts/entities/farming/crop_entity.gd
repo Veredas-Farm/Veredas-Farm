@@ -1,6 +1,7 @@
 class_name CropEntity
 extends Node2D
 
+const DROPPED_ITEM_SCENE: PackedScene = preload("res://scenes/itens/item_coletavel.tscn")
 var crop_data = null
 var cell_coords: Vector2i = Vector2i.ZERO
 var current_stage: GameEnums.GrowthStage = GameEnums.GrowthStage.SEED
@@ -104,14 +105,33 @@ func use_tool(tool: ToolResource, player: PlayerController) -> void:
 	if current_stage == GameEnums.GrowthStage.HARVESTABLE and tool.action_type == crop_data.harvest_tool:
 		_colher(player)
 
-func _colher(player: PlayerController) -> void:
+func _colher(_player: PlayerController = null) -> void:
+	if crop_data == null or DROPPED_ITEM_SCENE == null:
+		return
+
 	var resultados: Dictionary = crop_data.get_harvest_results()
+	var container: Node = get_parent() if get_parent() != null else get_tree().current_scene
+	var drop_index: int = 0
+
 	for item_res: ItemResource in resultados.keys():
-		var qtd: int = resultados[item_res]
-		if player != null and player.inventory != null:
-			player.inventory.add_item(item_res, qtd)
-			print ("[CropEntity] ", item_res.display_name, " colhido (", qtd, ")")
-	
+		if item_res == null:
+			continue
+		var qtd: int = int(resultados[item_res])
+		if qtd <= 0:
+			continue
+
+		var drop := DROPPED_ITEM_SCENE.instantiate() as DroppedItem
+		if drop == null:
+			continue
+
+		var angle := float(drop_index) * 2.1
+		var dist := 0.0 if drop_index == 0 else 12.0
+		drop.global_position = global_position + Vector2(cos(angle), sin(angle) * 0.6) * dist
+		drop.setup(item_res, qtd)
+		container.add_child(drop)
+		drop_index += 1
+		print("[CropEntity] ", item_res.display_name, " dropado (", qtd, ")")
+
 	if crop_data.is_perennial:
 		current_stage = crop_data.get_regrow_stage()
 		days_in_current_stage = 0

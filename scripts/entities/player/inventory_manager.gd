@@ -40,11 +40,12 @@ func get_equipped_item() -> ItemResource:
 	var stack := slots[selected_slot_index]
 	return stack.item if stack != null else null
 
-func add_item(item: ItemResource, amount: int = 1) -> bool:
+func add_item(item: ItemResource, amount: int = 1) -> int:
 	if item == null or amount <= 0:
-		return false
+		return 0
 
 	var remaining := amount
+	var added_total: int = 0
 
 	if item.max_stack > 1:
 		for stack in slots:
@@ -53,21 +54,24 @@ func add_item(item: ItemResource, amount: int = 1) -> bool:
 				var to_add := mini(remaining, space)
 				stack.amount += to_add
 				remaining -= to_add
+				added_total += to_add
 				if remaining == 0:
 					inventory_updated.emit()
-					return true
+					return added_total
 
 	for i in range(max_slots):
 		if slots[i] == null:
 			var to_add := mini(remaining, item.max_stack)
 			slots[i] = ItemStackResource.new(item, to_add)
 			remaining -= to_add
+			added_total += to_add
 			if remaining == 0:
 				inventory_updated.emit()
-				return true
+				return added_total
 
-	inventory_updated.emit()
-	return remaining == 0
+	if added_total > 0:
+		inventory_updated.emit()
+	return added_total
 
 func consume_selected_item(amount: int = 1) -> bool:
 	var stack := slots[selected_slot_index]
@@ -121,8 +125,9 @@ func transfer_slot_to(slot_index: int, target_inventory: InventoryManager, amoun
 	if qty_to_move <= 0:
 		return false
 		
-	if target_inventory.add_item(stack.item, qty_to_move):
-		stack.amount -= qty_to_move
+	var added: int = target_inventory.add_item(stack.item, qty_to_move)
+	if added > 0:
+		stack.amount -= added
 		if stack.amount <= 0:
 			slots[slot_index] = null
 		inventory_updated.emit()

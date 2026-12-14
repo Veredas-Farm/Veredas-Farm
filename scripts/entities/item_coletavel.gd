@@ -11,6 +11,7 @@ var _float_time: float = 0.0
 var _base_y: float = -8.0
 var _can_pickup: bool = false
 var _collected: bool = false
+var _is_collecting: bool = false
 
 func _ready() -> void:
 	y_sort_enabled = true
@@ -42,29 +43,39 @@ func _process(delta: float) -> void:
 	sprite.position.y = _base_y + sin(_float_time) * 1.5
 
 func _on_body_entered(body: Node) -> void:
-	if not _can_pickup or _collected:
+	if not _can_pickup or _collected or _is_collecting:
 		return
 	if body is PlayerController or body.is_in_group("player"):
 		_collect(body)
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if not _can_pickup or _collected:
+	if not _can_pickup or _collected or _is_collecting:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_collect(GameManager.player)
+		if GameManager.player != null:
+			_collect(GameManager.player)
 
 func _collect(collector: Node) -> void:
-	if _collected or item_data == null:
+	if _collected or _is_collecting or item_data == null or collector == null or amount <= 0:
 		return
-	if _try_add_to_inventory(collector):
+	_is_collecting = true
+
+	var added: int = _try_add_to_inventory(collector)
+	if added >= amount:
 		_collected = true
 		queue_free()
+	elif added > 0:
+		amount -= added
+		_is_collecting = false
+	else:
+		# Inventário cheio: mantém o item no chão sem remover
+		_is_collecting = false
 
-func _try_add_to_inventory(collector: Node) -> bool:
-	if collector and collector.has_method("add_item"):
-		return collector.add_item(item_data, amount)
-	if collector and "inventory" in collector and collector.inventory.has_method("add_item"):
-		return collector.inventory.add_item(item_data, amount)
+func _try_add_to_inventory(collector: Node) -> int:
+	if collector.has_method("add_item"):
+		return int(collector.add_item(item_data, amount))
+	if "inventory" in collector and collector.inventory != null and collector.inventory.has_method("add_item"):
+		return int(collector.inventory.add_item(item_data, amount))
 	if GameManager.has_method("add_item"):
-		return GameManager.add_item(item_data, amount)
-	return false
+		return int(GameManager.add_item(item_data, amount))
+	return 0
