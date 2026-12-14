@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌾 Veredas Farm
+![sprites/menu/logo_veredas_farm.png](https://github.com/Veredas-Farm/Veredas-Assets/blob/main/sprites/menu/logo_veredas_farm.png)
 
 **Um simulador de fazenda aconchegante em pixel art isométrico ambientado no Cerrado brasileiro.**
 
