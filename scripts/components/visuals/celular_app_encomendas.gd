@@ -10,7 +10,9 @@ static func construir(celular: CelularUI, container: Control, layout: CelularLay
 		func() -> void: celular.fechar_celular()
 	)
 
-	if celular.contratos_ativos.is_empty():
+	var contratos: Array[Dictionary] = GameManager.contratos_ativos if GameManager != null else []
+
+	if contratos.is_empty():
 		celular.construir_cartao_informativo(
 			"encomendas",
 			"Nenhum Contrato Ativo Hoje",
@@ -32,8 +34,8 @@ static func construir(celular: CelularUI, container: Control, layout: CelularLay
 	grid.add_theme_constant_override("v_separation", layout.sz_int(10))
 	scroll.add_child(grid)
 
-	for i in range(celular.contratos_ativos.size()):
-		var contrato: Dictionary = celular.contratos_ativos[i]
+	for i in range(contratos.size()):
+		var contrato: Dictionary = contratos[i]
 		var titulo: String = str(contrato.get("titulo", "Encomenda Regional"))
 		var item_id: StringName = StringName(contrato.get("item_id", &""))
 		var qtd_nec: int = int(contrato.get("qtd", 1))
@@ -89,53 +91,8 @@ static func construir(celular: CelularUI, container: Control, layout: CelularLay
 
 		var cor_qtd: Color = UITheme.COLOR_LEAF if pode_entregar else UITheme.COLOR_TEXT_SUB
 		var lbl_req := UITheme.create_label(
-			"Entrega: %s (%d/%d)" % [nome_item, qtd_mochila, qtd_nec],
+			"Solicitado: %s (%d/%d na mochila)" % [nome_item, qtd_mochila, qtd_nec],
 			layout.fs(12), cor_qtd, 2, UITheme.COLOR_INK, false
 		)
 		lbl_req.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb_txt.add_child(lbl_req)
-
-		var variante_btn: StringName = &"buriti" if pode_entregar else &"wood"
-		var btn_entregar := UITheme.create_button("Entregar", variante_btn, layout.fs(13), null, Color.WHITE, 0, false)
-		UITheme.apply_button_theme(btn_entregar, variante_btn, layout.fs(13), layout.iv(16, 12, 16, 12), Color.WHITE, 0, false)
-		btn_entregar.custom_minimum_size = Vector2(layout.sz(112.0), maxf(48.0, layout.sz(46.0)))
-		btn_entregar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		btn_entregar.disabled = not pode_entregar
-		var idx_contrato := i
-		btn_entregar.pressed.connect(func() -> void:
-			_entregar_contrato(celular, idx_contrato, item_res, nome_item)
-		)
-		hb.add_child(btn_entregar)
-
-static func _entregar_contrato(celular: CelularUI, indice: int, item_res: ItemResource, nome_item: String) -> void:
-	if indice < 0 or indice >= celular.contratos_ativos.size():
-		return
-	if GameManager == null or not is_instance_valid(GameManager.inventory_manager):
-		return
-
-	var contrato: Dictionary = celular.contratos_ativos[indice]
-	var item_id: StringName = StringName(contrato.get("item_id", &""))
-	var qtd_nec: int = int(contrato.get("qtd", 1))
-	var recompensa: int = int(contrato.get("recompensa", 100))
-	var titulo: String = str(contrato.get("titulo", "Contrato"))
-
-	if celular.contar_item_inventario(item_id) < qtd_nec:
-		celular.mostrar_notificacao("Falta %s para concluir %s." % [nome_item, titulo])
-		return
-
-	var inv: InventoryManager = GameManager.inventory_manager
-	var removido := false
-	if item_res != null and inv.has_method("remove_item"):
-		removido = inv.remove_item(item_res, qtd_nec)
-	elif inv.has_method("remove_item_by_id"):
-		removido = inv.remove_item_by_id(item_id, qtd_nec)
-
-	if not removido:
-		celular.mostrar_notificacao("Não foi possível entregar %s da mochila." % nome_item)
-		return
-
-	GameManager.add_money(float(recompensa))
-	celular.contratos_ativos.remove_at(indice)
-	celular.registrar_transacao("Contrato concluído: %s (+R$ %d)" % [titulo, recompensa])
-	celular.mostrar_notificacao("Encomenda entregue! Recebeu R$ %d,00." % recompensa)
-	celular.atualizar_tela_atual()

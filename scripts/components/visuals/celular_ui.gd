@@ -18,7 +18,6 @@ var item_selecionado_id: StringName = &""
 var divida_cooperativa: int = 0
 var divida_pronaf: int = 0
 var historico_transacoes: Array[String] = ["Conta rural aberta no VeredasOS."]
-var contratos_ativos: Array[Dictionary] = []
 
 var layout := CelularLayoutHelper.new()
 
@@ -122,6 +121,8 @@ func _conectar_sinais() -> void:
 			GameManager.day_passed.connect(_on_day_passed)
 		if not GameManager.season_changed.is_connected(_on_season_changed):
 			GameManager.season_changed.connect(_on_season_changed)
+		if GameManager.has_signal("contracts_changed") and not GameManager.contracts_changed.is_connected(_on_contracts_changed):
+			GameManager.contracts_changed.connect(_on_contracts_changed)
 
 		var trailer_node := get_tree().get_first_node_in_group("trailer")
 		if trailer_node != null and trailer_node.has_signal("payout_received"):
@@ -133,7 +134,6 @@ func _conectar_sinais() -> void:
 			if inv.has_signal("inventory_updated") and not inv.inventory_updated.is_connected(_on_inventory_changed):
 				inv.inventory_updated.connect(_on_inventory_changed)
 
-		_atualizar_contratos_diarios(true)
 		_atualizar_hud()
 
 func _input(event: InputEvent) -> void:
@@ -866,48 +866,6 @@ func _atualizar_hud() -> void:
 	if label_status_clima != null:
 		label_status_clima.text = "Dia %d • %s • %s" % [GameManager.current_day, obter_nome_estacao(), obter_texto_clima()]
 
-func _atualizar_contratos_diarios(inicial: bool = false) -> void:
-	if ResourceRegistry == null or not ("contratos_encomendas" in ResourceRegistry):
-		return
-	var catalogo: Array[Dictionary] = ResourceRegistry.contratos_encomendas
-	if catalogo.is_empty():
-		return
-
-	if not inicial:
-		for i in range(contratos_ativos.size() - 1, -1, -1):
-			var dias_rest: int = int(contratos_ativos[i].get("dias_restantes", 1)) - 1
-			if dias_rest <= 0:
-				contratos_ativos.remove_at(i)
-			else:
-				contratos_ativos[i]["dias_restantes"] = dias_rest
-
-	if contratos_ativos.size() >= 3:
-		return
-
-	var ids_ativos: Dictionary = {}
-	for c in contratos_ativos:
-		ids_ativos[c.get("id", &"")] = true
-
-	var candidatos: Array[Dictionary] = []
-	for modelo in catalogo:
-		var cid: StringName = StringName(modelo.get("id", &""))
-		if not ids_ativos.has(cid):
-			candidatos.append(modelo)
-	candidatos.shuffle()
-
-	if inicial and not candidatos.is_empty():
-		var escolhido: Dictionary = candidatos.pop_front().duplicate(true)
-		escolhido["dias_restantes"] = int(escolhido.get("prazo_dias", 5))
-		contratos_ativos.append(escolhido)
-
-	for cand in candidatos:
-		if contratos_ativos.size() >= 3:
-			break
-		if randf() <= 0.45:
-			var novo_contrato: Dictionary = cand.duplicate(true)
-			novo_contrato["dias_restantes"] = int(novo_contrato.get("prazo_dias", 5))
-			contratos_ativos.append(novo_contrato)
-
 func _on_money_changed(_new_balance: float) -> void:
 	_atualizar_hud()
 
@@ -920,16 +878,19 @@ func _on_trailer_payout_received(retail_value: float, refund_value: float) -> vo
 		atualizar_tela_atual()
 
 func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
-	_atualizar_contratos_diarios(false)
 	_atualizar_hud()
-	if celular_aberto and (app_atual == "encomendas" or app_atual == "mercado"):
+	if celular_aberto and app_atual == "mercado":
+		atualizar_tela_atual()
+
+func _on_contracts_changed() -> void:
+	if celular_aberto and app_atual == "encomendas":
 		atualizar_tela_atual()
 
 func _on_season_changed(_new_season: GameEnums.SeasonType) -> void:
 	_atualizar_hud()
 
 func _on_inventory_changed() -> void:
-	if celular_aberto and app_atual == "inventario":
+	if celular_aberto and (app_atual == "inventario" or app_atual == "encomendas"):
 		atualizar_tela_atual()
 
 func to_save_data() -> Dictionary:

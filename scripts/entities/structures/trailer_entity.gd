@@ -146,11 +146,112 @@ func open_shipping_ui() -> void:
 		return
 	if prompt_label != null:
 		prompt_label.visible = false
-	ui.open(player_inv, cargo_inventory)
+	ui.open(player_inv, cargo_inventory, self)
 
 func _close_shipping_ui_if_open() -> void:
 	if _shipping_ui != null and is_instance_valid(_shipping_ui) and _shipping_ui.visible:
 		_shipping_ui.close()
+
+# ==========================================
+# CONTRATOS VIA GAMEMANAGER
+# ==========================================
+func get_contracts() -> Array[Dictionary]:
+	return GameManager.contratos_ativos if GameManager != null else []
+
+func deliver_contract(index: int) -> bool:
+	if current_state != TrailerState.PARKED or GameManager == null:
+		return false
+	var player_inv := _get_player_inventory()
+	if player_inv == null:
+		return false
+	var lista: Array[Dictionary] = GameManager.contratos_ativos
+	if index < 0 or index >= lista.size():
+		return false
+
+	var contrato: Dictionary = lista[index]
+	if bool(contrato.get("entregue", false)):
+		return false
+
+	var item_id: StringName = StringName(contrato.get("item_id", &""))
+	var qtd_nec: int = int(contrato.get("qtd", 1))
+	var recompensa: float = float(contrato.get("recompensa", 100))
+
+	if item_id == &"" or qtd_nec <= 0:
+		return false
+
+	var item_res: ItemResource = ResourceRegistry.get_item(item_id) if ResourceRegistry != null else null
+	if item_res == null or not player_inv.has_item(item_res, qtd_nec):
+		return false
+
+	if not player_inv.remove_item(item_res, qtd_nec):
+		return false
+
+	contrato["entregue"] = true
+	contrato["item_id_entregue"] = item_id
+	contrato["qtd_entregue"] = qtd_nec
+	contrato["recompensa_entregue"] = recompensa
+	lista[index] = contrato
+
+	_pending_retail_payout += recompensa
+	if _shipped_day < 0:
+		_shipped_day = GameManager.current_day
+
+	GameManager.contracts_changed.emit()
+	cargo_shipped.emit(recompensa, 0.0)
+	return true
+
+func cancel_contract_delivery(index: int) -> bool:
+	if current_state != TrailerState.PARKED or GameManager == null:
+		return false
+	var player_inv := _get_player_inventory()
+	if player_inv == null:
+		return false
+	var lista: Array[Dictionary] = GameManager.contratos_ativos
+	if index < 0 or index >= lista.size():
+		return false
+
+	var contrato: Dictionary = lista[index]
+	if not bool(contrato.get("entregue", false)):
+		return false
+
+	var item_id: StringName = StringName(contrato.get("item_id_entregue", contrato.get("item_id", &"")))
+	var qtd_devolver: int = int(contrato.get("qtd_entregue", contrato.get("qtd", 1)))
+	var recompensa: float = float(contrato.get("recompensa_entregue", contrato.get("recompensa", 0.0)))
+
+	var item_res: ItemResource = ResourceRegistry.get_item(item_id) if ResourceRegistry != null else null
+	if item_res == null or qtd_devolver <= 0:
+		return false
+
+	var adicionados: int = player_inv.add_item(item_res, qtd_devolver)
+	if adicionados < qtd_devolver:
+		if adicionados > 0:
+			player_inv.remove_item(item_res, adicionados)
+		return false
+
+	contrato["entregue"] = false
+	contrato.erase("item_id_entregue")
+	contrato.erase("qtd_entregue")
+	contrato.erase("recompensa_entregue")
+	lista[index] = contrato
+
+	_pending_retail_payout = maxf(0.0, _pending_retail_payout - recompensa)
+	if _pending_retail_payout <= 0.0 and _pending_refund_payout <= 0.0:
+		_shipped_day = -1
+
+	GameManager.contracts_changed.emit()
+	return true
+
+func _consume_delivered_contracts() -> void:
+	if GameManager == null:
+		return
+	var lista: Array[Dictionary] = GameManager.contratos_ativos
+	var mudou := false
+	for i in range(lista.size() - 1, -1, -1):
+		if bool(lista[i].get("entregue", false)):
+			lista.remove_at(i)
+			mudou = true
+	if mudou:
+		GameManager.contracts_changed.emit()
 
 func _evaluate_schedule(current_hour: int) -> void:
 	if _pending_day_reset or current_state == TrailerState.DEPARTING:
@@ -184,7 +285,7 @@ func start_departure() -> void:
 	if sprite != null:
 		_update_detector_shape(sprite.animation)
 	_refresh_player_block_state()
-	
+
 	_update_engine(true)
 
 func _process_movement(delta: float) -> void:
@@ -207,7 +308,7 @@ func _process_movement(delta: float) -> void:
 				_load_arriving_orders()
 				_update_engine(false)
 				if sfx_horn != null:
-					sfx_horn.play() # Toca a buzina ao finalizar e estacionar
+					sfx_horn.play()
 				_update_movement_animation(false)
 				_update_detector_shape(&"")
 				if _player_in_interact_range and prompt_label != null:
@@ -229,13 +330,13 @@ func _process_movement(delta: float) -> void:
 				_update_detector_shape(&"")
 				_complete_shipment()
 
-				# Se o dia virou enquanto estava bloqueada/saindo, consome o reset agora e NÃO volta hoje
 				if _pending_day_reset:
 					_pending_day_reset = false
 					_arrived_today = true
 					_departed_today = true
 
 func _complete_shipment() -> void:
+	_consume_delivered_contracts()
 	if cargo_inventory == null:
 		return
 	var breakdown := calculate_cargo_breakdown(cargo_inventory)
@@ -245,7 +346,8 @@ func _complete_shipment() -> void:
 	if retail_val > 0.0 or refund_val > 0.0:
 		_pending_retail_payout += retail_val
 		_pending_refund_payout += refund_val
-		_shipped_day = GameManager.current_day if GameManager != null else 1
+		if _shipped_day < 0:
+			_shipped_day = GameManager.current_day if GameManager != null else 1
 		cargo_shipped.emit(retail_val, refund_val)
 
 func _check_pending_payout(current_hour: int) -> void:
@@ -412,7 +514,6 @@ func _load_arriving_orders() -> void:
 
 	for order in _pending_orders:
 		var order_day: int = int(order.get("order_day", today))
-		# Só chega no próximo dia em que a carreta vier
 		if today <= order_day:
 			remaining_orders.append(order)
 			continue
@@ -425,8 +526,9 @@ func _load_arriving_orders() -> void:
 
 		var loaded: int = 0
 		for _i in range(qty):
-			if cargo_inventory.add_item(item_res, 1):
-				loaded += 1
+			var added: int = cargo_inventory.add_item(item_res, 1)
+			if added > 0:
+				loaded += added
 			else:
 				break
 
@@ -453,6 +555,7 @@ func process_overnight_shipment() -> void:
 		_pending_day_reset = true
 		return
 
+	_consume_delivered_contracts()
 	if cargo_inventory != null:
 		var breakdown := calculate_cargo_breakdown(cargo_inventory)
 		var retail_val: float = breakdown["retail"]
@@ -469,6 +572,8 @@ func process_overnight_shipment() -> void:
 			cargo_shipped.emit(retail_val, refund_val)
 
 func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> void:
+	_consume_delivered_contracts()
+
 	var blocked: bool = false
 	if current_state == TrailerState.ARRIVING or current_state == TrailerState.DEPARTING:
 		_refresh_player_block_state()
@@ -490,7 +595,6 @@ func _on_day_passed(_day: int, _month: int, _season: GameEnums.SeasonType) -> vo
 			_pending_retail_payout += retail_val
 			_pending_refund_payout += refund_val
 			if _shipped_day < 0:
-				# Como o dia acabou de virar, registra ontem como o dia de saída
 				_shipped_day = maxi(0, (GameManager.current_day if GameManager != null else 2) - 1)
 			cargo_shipped.emit(retail_val, refund_val)
 

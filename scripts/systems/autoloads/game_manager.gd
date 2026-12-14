@@ -3,9 +3,11 @@ extends Node
 signal day_passed(day: int, month: int, season: GameEnums.SeasonType)
 signal season_changed(new_season: GameEnums.SeasonType)
 signal money_changed(new_balance: float)
+signal contracts_changed
 
 const DAYS_PER_MONTH: int = 10
 const MONTHS_PER_YEAR: int = 6
+const MAX_ACTIVE_CONTRACTS: int = 3
 
 @export var season_configs: Dictionary[GameEnums.SeasonType, SeasonResource] = {}
 @export var starting_money: float = 500.0
@@ -14,6 +16,7 @@ var current_season: GameEnums.SeasonType = GameEnums.SeasonType.DRY
 var current_month: int = 1
 var current_day: int = 1
 var _player_money: float = 10000.0
+var contratos_ativos: Array[Dictionary] = []
 
 var time_manager: CicloDiaNoite = null
 var weather_system: WeatherSystem = null
@@ -64,6 +67,9 @@ func start_new_game() -> void:
 			if item_res:
 				inventory_manager.add_item(item_res, starting_items[item_id])
 
+	contratos_ativos.clear()
+	atualizar_contratos_diarios(true)
+
 	world_generator.generate_new_world()
 	weather_system.roll_daily_weather(season_configs.get(current_season))
 	money_changed.emit(_player_money)
@@ -109,6 +115,77 @@ func spend_money(amount: float) -> bool:
 func get_player_money() -> float:
 	return _player_money
 
+# ==========================================
+# CONTRATOS DE ENCOMENDAS
+# ==========================================
+func atualizar_contratos_diarios(inicial: bool = false) -> void:
+	if ResourceRegistry == null or not ("contratos_encomendas" in ResourceRegistry):
+		return
+	var catalogo: Array[Dictionary] = ResourceRegistry.contratos_encomendas
+	if catalogo.is_empty():
+		return
+
+	if not inicial:
+		for i in range(contratos_ativos.size() - 1, -1, -1):
+			var dias_rest: int = int(contratos_ativos[i].get("dias_restantes", 1)) - 1
+			if dias_rest <= 0:
+				contratos_ativos.remove_at(i)
+			else:
+				contratos_ativos[i]["dias_restantes"] = dias_rest
+
+	if contratos_ativos.size() >= MAX_ACTIVE_CONTRACTS:
+		contracts_changed.emit()
+		return
+
+	var ids_ativos: Dictionary = {}
+	for c in contratos_ativos:
+		ids_ativos[c.get("id", &"")] = true
+
+	var candidatos: Array[Dictionary] = []
+	for modelo in catalogo:
+		var cid: StringName = StringName(modelo.get("id", &""))
+		if not ids_ativos.has(cid):
+			candidatos.append(modelo)
+	candidatos.shuffle()
+
+	if inicial and not candidatos.is_empty():
+		var escolhido: Dictionary = candidatos.pop_front().duplicate(true)
+		escolhido["dias_restantes"] = int(escolhido.get("prazo_dias", 5))
+		contratos_ativos.append(escolhido)
+
+	for cand in candidatos:
+		if contratos_ativos.size() >= MAX_ACTIVE_CONTRACTS:
+			break
+		if randf() <= 0.45:
+			var novo_contrato: Dictionary = cand.duplicate(true)
+			novo_contrato["dias_restantes"] = int(novo_contrato.get("prazo_dias", 5))
+			contratos_ativos.append(novo_contrato)
+
+	contracts_changed.emit()
+
+func remove_contract_at(index: int) -> bool:
+	if index < 0 or index >= contratos_ativos.size():
+		return false
+	contratos_ativos.remove_at(index)
+	contracts_changed.emit()
+	return true
+
+func _serialize_contracts() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for c in contratos_ativos:
+		out.append(c.duplicate(true))
+	return out
+
+func _deserialize_contracts(raw_list: Array) -> void:
+	contratos_ativos.clear()
+	for raw in raw_list:
+		if raw is Dictionary:
+			contratos_ativos.append(raw.duplicate(true))
+	if contratos_ativos.is_empty():
+		atualizar_contratos_diarios(true)
+	else:
+		contracts_changed.emit()
+
 func save_current_game() -> void:
 	var terrain := world_generator.terrain_layer if world_generator else null
 	var storage_node := get_tree().get_first_node_in_group("storage")
@@ -120,6 +197,7 @@ func save_current_game() -> void:
 		"month": current_month,
 		"season": current_season,
 		"money": _player_money,
+		"contracts": _serialize_contracts(),
 		"inventory": inventory_manager.to_save_data() if inventory_manager else [],
 		"storage": storage_node.to_save_data() if (storage_node and storage_node.has_method("to_save_data")) else {},
 		"weather": weather_system.to_save_data() if weather_system else {},
@@ -141,6 +219,7 @@ func load_saved_game() -> void:
 	current_month = data.get("month", 1)
 	current_season = data.get("season", _resolve_season_for_month(current_month))
 	_player_money = data.get("money", starting_money)
+	_deserialize_contracts(data.get("contracts", []))
 	
 	if inventory_manager:
 		inventory_manager.load_save_data(data.get("inventory", []))
@@ -171,6 +250,8 @@ func load_saved_game() -> void:
 	money_changed.emit(_player_money)
 
 func _on_day_passed(pular_para_manha: bool = false) -> void:
+	atualizar_contratos_diarios(false)
+
 	var season_res: SeasonResource = season_configs.get(current_season)
 	if weather_system:
 		weather_system.roll_daily_weather(season_res)
