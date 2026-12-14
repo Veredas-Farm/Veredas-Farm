@@ -9,7 +9,8 @@ region = Rect2(64, 32, 32, 32)
 
 [resource]
 script = ExtResource("1_kk7kt")
-action_type = 1
+action_type = 6
+power_level = 5
 id = &"facao"
 display_name = "Facão"
 description = "Corta cana-de-açúcar, limpa arbustos e abre caminho no mato fechado."

@@ -11,6 +11,7 @@ region = Rect2(32, 32, 32, 32)
 script = ExtResource("1_01wgb")
 action_type = 4
 energy_cost = 5.0
+power_level = 3
 id = &"picareta"
 display_name = "Picareta de Aço"
 description = "Quebra rochas para abrir área de cultivo e obter pedra de construção."

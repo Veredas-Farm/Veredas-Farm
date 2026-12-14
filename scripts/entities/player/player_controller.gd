@@ -217,6 +217,10 @@ func _usar_item_equipado() -> void:
 		
 		consume_energy(custo)
 		animar(item.id)
+		
+		var delay_impacto: float = _get_duracao_animacao_acao(item.id) * 0.8
+		if delay_impacto > 0.0:
+			await get_tree().create_timer(delay_impacto).timeout
 
 		var eh_regador = item.action_type == GameEnums.ToolActionType.WATERING_CAN
 
@@ -245,6 +249,31 @@ func _usar_item_equipado() -> void:
 				
 				inventory.remove_item(item, 1)
 				dir = info["direcao"]
+
+func _get_duracao_animacao_acao(nome: String) -> float:
+	if sprite == null or sprite.sprite_frames == null:
+		return 0.0
+
+	var sufixo: String
+	if absf(dir.y) > absf(dir.x):
+		sufixo = "down" if dir.y > 0.0 else "up"
+	elif absf(dir.x) > 0.01:
+		sufixo = "side"
+	else:
+		sufixo = "down"
+
+	var anim: String = nome + "_" + sufixo
+	if not sprite.sprite_frames.has_animation(anim):
+		return 0.0
+
+	var frame_count: int = sprite.sprite_frames.get_frame_count(anim)
+	var fps: float = sprite.sprite_frames.get_animation_speed(anim)
+	var eff_fps: float = fps * absf(sprite.get_playing_speed())
+
+	if frame_count <= 0 or eff_fps <= 0.0:
+		return 0.0
+
+	return float(frame_count) / eff_fps
 
 func _tentar_interagir(alvo: Object) -> void:
 	if alvo.has_method("interact"):

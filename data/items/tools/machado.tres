@@ -11,6 +11,7 @@ region = Rect2(64, 0, 32, 32)
 script = ExtResource("1_ka3vo")
 action_type = 3
 energy_cost = 5.0
+power_level = 3
 id = &"machado"
 display_name = "Machado Caipiria"
 description = "Corta lenha seca e limpa galhos mantendo árvores nativas em pé."
